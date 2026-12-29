@@ -21,6 +21,10 @@ setup(
         "3d": read_requirements("3d-requirements.txt"),
     },
     packages=find_packages(exclude=("tests", "tests.*", "docs", "docs.*")),
+    include_package_data=True,
+    package_data={
+        "spateo.preprocessing.referee": ["models/*.json"],
+    },
     python_requires=">=3.10,<3.13",
     classifiers=[
         "Development Status :: 4 - Beta",
@@ -37,7 +41,7 @@ setup(
     long_description=long_description,
     long_description_content_type="text/markdown",
     license="BSD-3-Clause",
-    url="https://github.com/gmhhhhhh-929/spateo-release",
+    url="https://github.com/zfginucas/spateo-release",
     keywords=[
         "spatial-transcriptomics",
         "stereo-seq",

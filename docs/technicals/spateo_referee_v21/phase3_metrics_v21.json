@@ -1,0 +1,4659 @@
+{
+  "run_id": "phase3_blind_v21",
+  "timestamp": "2026-12-10 11:50:44",
+  "elapsed_sec": 493.7,
+  "pool_split_sha256": "6842ae1e59f534229c6a8707bcc9b4b40f509257a8c555a5f30bc5c9967d6f6e",
+  "models_version": "v21",
+  "head_a_sha256": "65e28842472f6a21354600b97f2ebd66910ab7ee0cea6c12103eb38eef29d687",
+  "head_b1_sha256": "360012904d9ecb93c15bcb53c3d37057120f2080d3850666a4fe83023bcedb17",
+  "head_b2_sha256": "be20a6f14033fac4840053dacc1149bf1a61cba338be5fc02514aecc0f925610",
+  "pool_b_n_series": 71,
+  "pool_b_summary": {
+    "Abl_NoGlobalTrend": {
+      "n_target_rows": 1355,
+      "severe_single_excl_recall": 0.5895,
+      "severe_single_any_recall": 0.7711,
+      "compound_excl_recall": 0.1692,
+      "compound_any_recall": 0.6769,
+      "consec3_excl_recall": 0.6248,
+      "consec3_any_recall": 0.7524,
+      "d_local_flag_recall": 0.1692,
+      "c_swap_flag_recall": 0.6154,
+      "c_swap_false_excl": 0.0,
+      "c_foreign_flag_recall": 0.9538,
+      "hard_neg_spec_excl": 0.9947,
+      "hard_neg_spec_any": 0.9632,
+      "exact_collateral_excl_rate": 0.00055,
+      "exact_collateral_any_rate": 0.00488,
+      "mean_mask_dice": null,
+      "mean_realized_3d_gain": 0.17421,
+      "pos_trial_3d_gain": 0.37666,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 65,
+          "excl_rate": 0.1692,
+          "any_rate": 0.6769,
+          "coll_excl": 0.0
+        },
+        "CONSEC_D": {
+          "n": 180,
+          "excl_rate": 0.8667,
+          "any_rate": 0.9389,
+          "coll_excl": 0.00083
+        },
+        "CONSEC_E": {
+          "n": 165,
+          "excl_rate": 0.503,
+          "any_rate": 0.7758,
+          "coll_excl": 0.0
+        },
+        "CONSEC_M": {
+          "n": 180,
+          "excl_rate": 0.4944,
+          "any_rate": 0.5444,
+          "coll_excl": 0.00273
+        },
+        "C_foreign": {
+          "n": 65,
+          "excl_rate": 0.0,
+          "any_rate": 0.9538,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 65,
+          "excl_rate": 0.0,
+          "any_rate": 0.6154,
+          "coll_excl": 0.0
+        },
+        "D_global": {
+          "n": 130,
+          "excl_rate": 0.4692,
+          "any_rate": 0.5231,
+          "coll_excl": 0.0
+        },
+        "D_local": {
+          "n": 65,
+          "excl_rate": 0.0462,
+          "any_rate": 0.1692,
+          "coll_excl": 0.0
+        },
+        "E_global": {
+          "n": 120,
+          "excl_rate": 0.325,
+          "any_rate": 0.4833,
+          "coll_excl": 0.0
+        },
+        "E_local": {
+          "n": 60,
+          "excl_rate": 0.05,
+          "any_rate": 0.2,
+          "coll_excl": 0.0
+        },
+        "M_frag": {
+          "n": 65,
+          "excl_rate": 0.7692,
+          "any_rate": 0.8308,
+          "coll_excl": 0.0
+        },
+        "M_hole": {
+          "n": 65,
+          "excl_rate": 0.3231,
+          "any_rate": 0.6615,
+          "coll_excl": 0.0
+        },
+        "M_missing": {
+          "n": 130,
+          "excl_rate": 0.3923,
+          "any_rate": 0.5,
+          "coll_excl": 0.00081
+        }
+      }
+    },
+    "Abl_NoPeeling": {
+      "n_target_rows": 1355,
+      "severe_single_excl_recall": 0.6026,
+      "severe_single_any_recall": 0.7711,
+      "compound_excl_recall": 0.2154,
+      "compound_any_recall": 0.6923,
+      "consec3_excl_recall": 0.661,
+      "consec3_any_recall": 0.8971,
+      "d_local_flag_recall": 0.1846,
+      "c_swap_flag_recall": 0.6154,
+      "c_swap_false_excl": 0.0,
+      "c_foreign_flag_recall": 0.9538,
+      "hard_neg_spec_excl": 0.9947,
+      "hard_neg_spec_any": 0.9526,
+      "exact_collateral_excl_rate": 0.00033,
+      "exact_collateral_any_rate": 0.00737,
+      "mean_mask_dice": null,
+      "mean_realized_3d_gain": 0.179,
+      "pos_trial_3d_gain": 0.38665,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 65,
+          "excl_rate": 0.2154,
+          "any_rate": 0.6923,
+          "coll_excl": 0.0
+        },
+        "CONSEC_D": {
+          "n": 180,
+          "excl_rate": 0.8667,
+          "any_rate": 0.9667,
+          "coll_excl": 0.0
+        },
+        "CONSEC_E": {
+          "n": 165,
+          "excl_rate": 0.5273,
+          "any_rate": 0.9091,
+          "coll_excl": 0.0
+        },
+        "CONSEC_M": {
+          "n": 180,
+          "excl_rate": 0.5778,
+          "any_rate": 0.8167,
+          "coll_excl": 0.00182
+        },
+        "C_foreign": {
+          "n": 65,
+          "excl_rate": 0.0,
+          "any_rate": 0.9538,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 65,
+          "excl_rate": 0.0,
+          "any_rate": 0.6154,
+          "coll_excl": 0.0
+        },
+        "D_global": {
+          "n": 130,
+          "excl_rate": 0.4846,
+          "any_rate": 0.5385,
+          "coll_excl": 0.00023
+        },
+        "D_local": {
+          "n": 65,
+          "excl_rate": 0.0462,
+          "any_rate": 0.1846,
+          "coll_excl": 0.0
+        },
+        "E_global": {
+          "n": 120,
+          "excl_rate": 0.3417,
+          "any_rate": 0.4833,
+          "coll_excl": 0.0
+        },
+        "E_local": {
+          "n": 60,
+          "excl_rate": 0.05,
+          "any_rate": 0.2,
+          "coll_excl": 0.0
+        },
+        "M_frag": {
+          "n": 65,
+          "excl_rate": 0.7692,
+          "any_rate": 0.8308,
+          "coll_excl": 0.0
+        },
+        "M_hole": {
+          "n": 65,
+          "excl_rate": 0.3231,
+          "any_rate": 0.6615,
+          "coll_excl": 0.0
+        },
+        "M_missing": {
+          "n": 130,
+          "excl_rate": 0.4,
+          "any_rate": 0.5,
+          "coll_excl": 0.00067
+        }
+      }
+    },
+    "B0_Scater_SingleSlice": {
+      "n_target_rows": 1355,
+      "severe_single_excl_recall": 0.1395,
+      "severe_single_any_recall": 0.3263,
+      "compound_excl_recall": 0.0308,
+      "compound_any_recall": 0.3846,
+      "consec3_excl_recall": 0.2724,
+      "consec3_any_recall": 0.5924,
+      "d_local_flag_recall": 0.0308,
+      "c_swap_flag_recall": 0.0,
+      "c_swap_false_excl": 0.0,
+      "c_foreign_flag_recall": 0.0,
+      "hard_neg_spec_excl": 1.0,
+      "hard_neg_spec_any": 0.9632,
+      "exact_collateral_excl_rate": 3e-05,
+      "exact_collateral_any_rate": 2e-05,
+      "mean_mask_dice": null,
+      "mean_realized_3d_gain": 0.01174,
+      "pos_trial_3d_gain": 0.03481,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 65,
+          "excl_rate": 0.0308,
+          "any_rate": 0.3846,
+          "coll_excl": 0.0
+        },
+        "CONSEC_D": {
+          "n": 180,
+          "excl_rate": 0.1167,
+          "any_rate": 0.7611,
+          "coll_excl": 0.0
+        },
+        "CONSEC_E": {
+          "n": 165,
+          "excl_rate": 0.7333,
+          "any_rate": 0.9697,
+          "coll_excl": 0.0
+        },
+        "CONSEC_M": {
+          "n": 180,
+          "excl_rate": 0.0056,
+          "any_rate": 0.0778,
+          "coll_excl": 0.0
+        },
+        "C_foreign": {
+          "n": 65,
+          "excl_rate": 0.0,
+          "any_rate": 0.0,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 65,
+          "excl_rate": 0.0,
+          "any_rate": 0.0,
+          "coll_excl": 0.00032
+        },
+        "D_global": {
+          "n": 130,
+          "excl_rate": 0.0462,
+          "any_rate": 0.4308,
+          "coll_excl": 0.0
+        },
+        "D_local": {
+          "n": 65,
+          "excl_rate": 0.0,
+          "any_rate": 0.0308,
+          "coll_excl": 0.0
+        },
+        "E_global": {
+          "n": 120,
+          "excl_rate": 0.3917,
+          "any_rate": 0.525,
+          "coll_excl": 0.0
+        },
+        "E_local": {
+          "n": 60,
+          "excl_rate": 0.0,
+          "any_rate": 0.05,
+          "coll_excl": 0.0
+        },
+        "M_frag": {
+          "n": 65,
+          "excl_rate": 0.0,
+          "any_rate": 0.0154,
+          "coll_excl": 0.0
+        },
+        "M_hole": {
+          "n": 65,
+          "excl_rate": 0.0,
+          "any_rate": 0.0154,
+          "coll_excl": 0.0
+        },
+        "M_missing": {
+          "n": 130,
+          "excl_rate": 0.0,
+          "any_rate": 0.0538,
+          "coll_excl": 0.00016
+        }
+      }
+    },
+    "B1_Series_MAD": {
+      "n_target_rows": 1355,
+      "severe_single_excl_recall": 0.4263,
+      "severe_single_any_recall": 0.5026,
+      "compound_excl_recall": 0.4923,
+      "compound_any_recall": 0.6615,
+      "consec3_excl_recall": 0.4514,
+      "consec3_any_recall": 0.6019,
+      "d_local_flag_recall": 0.1846,
+      "c_swap_flag_recall": 0.0,
+      "c_swap_false_excl": 0.0,
+      "c_foreign_flag_recall": 0.0308,
+      "hard_neg_spec_excl": 0.9263,
+      "hard_neg_spec_any": 0.9105,
+      "exact_collateral_excl_rate": 0.00391,
+      "exact_collateral_any_rate": 0.00535,
+      "mean_mask_dice": null,
+      "mean_realized_3d_gain": 0.13096,
+      "pos_trial_3d_gain": 0.29297,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 65,
+          "excl_rate": 0.4923,
+          "any_rate": 0.6615,
+          "coll_excl": 0.00477
+        },
+        "CONSEC_D": {
+          "n": 180,
+          "excl_rate": 0.8,
+          "any_rate": 0.9,
+          "coll_excl": 0.0152
+        },
+        "CONSEC_E": {
+          "n": 165,
+          "excl_rate": 0.4606,
+          "any_rate": 0.7455,
+          "coll_excl": 0.0
+        },
+        "CONSEC_M": {
+          "n": 180,
+          "excl_rate": 0.0944,
+          "any_rate": 0.1722,
+          "coll_excl": 0.00303
+        },
+        "C_foreign": {
+          "n": 65,
+          "excl_rate": 0.0154,
+          "any_rate": 0.0308,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 65,
+          "excl_rate": 0.0,
+          "any_rate": 0.0,
+          "coll_excl": 0.00036
+        },
+        "D_global": {
+          "n": 130,
+          "excl_rate": 0.5154,
+          "any_rate": 0.5615,
+          "coll_excl": 0.00461
+        },
+        "D_local": {
+          "n": 65,
+          "excl_rate": 0.1385,
+          "any_rate": 0.1846,
+          "coll_excl": 0.00258
+        },
+        "E_global": {
+          "n": 120,
+          "excl_rate": 0.3417,
+          "any_rate": 0.4667,
+          "coll_excl": 0.0
+        },
+        "E_local": {
+          "n": 60,
+          "excl_rate": 0.0333,
+          "any_rate": 0.05,
+          "coll_excl": 0.0
+        },
+        "M_frag": {
+          "n": 65,
+          "excl_rate": 0.7538,
+          "any_rate": 0.7538,
+          "coll_excl": 0.00301
+        },
+        "M_hole": {
+          "n": 65,
+          "excl_rate": 0.0769,
+          "any_rate": 0.1231,
+          "coll_excl": 0.00397
+        },
+        "M_missing": {
+          "n": 130,
+          "excl_rate": 0.0923,
+          "any_rate": 0.1462,
+          "coll_excl": 0.00361
+        }
+      }
+    },
+    "B2_Neighbor_Raw": {
+      "n_target_rows": 1355,
+      "severe_single_excl_recall": 0.7974,
+      "severe_single_any_recall": 0.8605,
+      "compound_excl_recall": 1.0,
+      "compound_any_recall": 1.0,
+      "consec3_excl_recall": 0.7162,
+      "consec3_any_recall": 0.8038,
+      "d_local_flag_recall": 0.5538,
+      "c_swap_flag_recall": 0.6769,
+      "c_swap_false_excl": 0.3692,
+      "c_foreign_flag_recall": 0.9846,
+      "hard_neg_spec_excl": 0.4474,
+      "hard_neg_spec_any": 0.3579,
+      "exact_collateral_excl_rate": 0.00525,
+      "exact_collateral_any_rate": 0.01344,
+      "mean_mask_dice": null,
+      "mean_realized_3d_gain": 0.22168,
+      "pos_trial_3d_gain": 0.52856,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 65,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.01122
+        },
+        "CONSEC_D": {
+          "n": 180,
+          "excl_rate": 0.7611,
+          "any_rate": 0.8278,
+          "coll_excl": 0.009
+        },
+        "CONSEC_E": {
+          "n": 165,
+          "excl_rate": 0.697,
+          "any_rate": 0.7879,
+          "coll_excl": 0.0
+        },
+        "CONSEC_M": {
+          "n": 180,
+          "excl_rate": 0.6889,
+          "any_rate": 0.7944,
+          "coll_excl": 0.00734
+        },
+        "C_foreign": {
+          "n": 65,
+          "excl_rate": 0.3538,
+          "any_rate": 0.9846,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 65,
+          "excl_rate": 0.3692,
+          "any_rate": 0.6769,
+          "coll_excl": 0.00487
+        },
+        "D_global": {
+          "n": 130,
+          "excl_rate": 0.7923,
+          "any_rate": 0.8462,
+          "coll_excl": 0.01
+        },
+        "D_local": {
+          "n": 65,
+          "excl_rate": 0.4308,
+          "any_rate": 0.5538,
+          "coll_excl": 0.00259
+        },
+        "E_global": {
+          "n": 120,
+          "excl_rate": 0.8417,
+          "any_rate": 0.875,
+          "coll_excl": 0.00476
+        },
+        "E_local": {
+          "n": 60,
+          "excl_rate": 0.4667,
+          "any_rate": 0.6833,
+          "coll_excl": 0.00139
+        },
+        "M_frag": {
+          "n": 65,
+          "excl_rate": 0.8615,
+          "any_rate": 0.9231,
+          "coll_excl": 0.00591
+        },
+        "M_hole": {
+          "n": 65,
+          "excl_rate": 0.4615,
+          "any_rate": 0.5538,
+          "coll_excl": 0.00154
+        },
+        "M_missing": {
+          "n": 130,
+          "excl_rate": 0.6923,
+          "any_rate": 0.7462,
+          "coll_excl": 0.00398
+        }
+      }
+    },
+    "HeadA_StatCalib": {
+      "n_target_rows": 1355,
+      "severe_single_excl_recall": 0.6026,
+      "severe_single_any_recall": 0.7711,
+      "compound_excl_recall": 0.2154,
+      "compound_any_recall": 0.6923,
+      "consec3_excl_recall": 0.7143,
+      "consec3_any_recall": 0.9086,
+      "d_local_flag_recall": 0.1846,
+      "c_swap_flag_recall": 0.6154,
+      "c_swap_false_excl": 0.0,
+      "c_foreign_flag_recall": 0.9538,
+      "hard_neg_spec_excl": 0.9947,
+      "hard_neg_spec_any": 0.9526,
+      "exact_collateral_excl_rate": 0.00113,
+      "exact_collateral_any_rate": 0.00759,
+      "mean_mask_dice": 0.1966,
+      "mean_realized_3d_gain": 0.179,
+      "pos_trial_3d_gain": 0.38665,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 65,
+          "excl_rate": 0.2154,
+          "any_rate": 0.6923,
+          "coll_excl": 0.0
+        },
+        "CONSEC_D": {
+          "n": 180,
+          "excl_rate": 0.9056,
+          "any_rate": 0.9944,
+          "coll_excl": 0.0035
+        },
+        "CONSEC_E": {
+          "n": 165,
+          "excl_rate": 0.5939,
+          "any_rate": 0.9091,
+          "coll_excl": 0.0
+        },
+        "CONSEC_M": {
+          "n": 180,
+          "excl_rate": 0.6333,
+          "any_rate": 0.8222,
+          "coll_excl": 0.00431
+        },
+        "C_foreign": {
+          "n": 65,
+          "excl_rate": 0.0,
+          "any_rate": 0.9538,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 65,
+          "excl_rate": 0.0,
+          "any_rate": 0.6154,
+          "coll_excl": 0.0
+        },
+        "D_global": {
+          "n": 130,
+          "excl_rate": 0.4846,
+          "any_rate": 0.5385,
+          "coll_excl": 0.0
+        },
+        "D_local": {
+          "n": 65,
+          "excl_rate": 0.0462,
+          "any_rate": 0.1846,
+          "coll_excl": 0.0
+        },
+        "E_global": {
+          "n": 120,
+          "excl_rate": 0.3417,
+          "any_rate": 0.4833,
+          "coll_excl": 0.0
+        },
+        "E_local": {
+          "n": 60,
+          "excl_rate": 0.05,
+          "any_rate": 0.2,
+          "coll_excl": 0.0
+        },
+        "M_frag": {
+          "n": 65,
+          "excl_rate": 0.7692,
+          "any_rate": 0.8308,
+          "coll_excl": 0.0
+        },
+        "M_hole": {
+          "n": 65,
+          "excl_rate": 0.3231,
+          "any_rate": 0.6615,
+          "coll_excl": 0.0
+        },
+        "M_missing": {
+          "n": 130,
+          "excl_rate": 0.4,
+          "any_rate": 0.5,
+          "coll_excl": 0.00094
+        }
+      }
+    },
+    "HeadB1_MonotoneLogistic": {
+      "n_target_rows": 1355,
+      "severe_single_excl_recall": 0.4421,
+      "severe_single_any_recall": 0.5816,
+      "compound_excl_recall": 0.7692,
+      "compound_any_recall": 0.9692,
+      "consec3_excl_recall": 0.5162,
+      "consec3_any_recall": 0.7238,
+      "d_local_flag_recall": 0.1692,
+      "c_swap_flag_recall": 0.6154,
+      "c_swap_false_excl": 0.0,
+      "c_foreign_flag_recall": 0.9538,
+      "hard_neg_spec_excl": 0.9947,
+      "hard_neg_spec_any": 0.9368,
+      "exact_collateral_excl_rate": 0.00085,
+      "exact_collateral_any_rate": 0.0066,
+      "mean_mask_dice": 0.1966,
+      "mean_realized_3d_gain": 0.205,
+      "pos_trial_3d_gain": 0.43294,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 65,
+          "excl_rate": 0.7692,
+          "any_rate": 0.9692,
+          "coll_excl": 0.00155
+        },
+        "CONSEC_D": {
+          "n": 180,
+          "excl_rate": 0.9222,
+          "any_rate": 0.9778,
+          "coll_excl": 0.00083
+        },
+        "CONSEC_E": {
+          "n": 165,
+          "excl_rate": 0.0727,
+          "any_rate": 0.2545,
+          "coll_excl": 0.00057
+        },
+        "CONSEC_M": {
+          "n": 180,
+          "excl_rate": 0.5167,
+          "any_rate": 0.9,
+          "coll_excl": 0.00267
+        },
+        "C_foreign": {
+          "n": 65,
+          "excl_rate": 0.0,
+          "any_rate": 0.9538,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 65,
+          "excl_rate": 0.0,
+          "any_rate": 0.6154,
+          "coll_excl": 0.0
+        },
+        "D_global": {
+          "n": 130,
+          "excl_rate": 0.4692,
+          "any_rate": 0.5385,
+          "coll_excl": 0.0
+        },
+        "D_local": {
+          "n": 65,
+          "excl_rate": 0.0615,
+          "any_rate": 0.1692,
+          "coll_excl": 0.00081
+        },
+        "E_global": {
+          "n": 120,
+          "excl_rate": 0.025,
+          "any_rate": 0.1333,
+          "coll_excl": 0.00025
+        },
+        "E_local": {
+          "n": 60,
+          "excl_rate": 0.0,
+          "any_rate": 0.0167,
+          "coll_excl": 0.0
+        },
+        "M_frag": {
+          "n": 65,
+          "excl_rate": 0.7385,
+          "any_rate": 0.8,
+          "coll_excl": 0.0011
+        },
+        "M_hole": {
+          "n": 65,
+          "excl_rate": 0.0308,
+          "any_rate": 0.3385,
+          "coll_excl": 0.0
+        },
+        "M_missing": {
+          "n": 130,
+          "excl_rate": 0.4231,
+          "any_rate": 0.5538,
+          "coll_excl": 0.00133
+        }
+      }
+    },
+    "HeadB2_MonotoneHGB": {
+      "n_target_rows": 1355,
+      "severe_single_excl_recall": 0.4105,
+      "severe_single_any_recall": 0.6447,
+      "compound_excl_recall": 0.7385,
+      "compound_any_recall": 0.9846,
+      "consec3_excl_recall": 0.419,
+      "consec3_any_recall": 0.6362,
+      "d_local_flag_recall": 0.2615,
+      "c_swap_flag_recall": 0.6308,
+      "c_swap_false_excl": 0.0154,
+      "c_foreign_flag_recall": 0.9538,
+      "hard_neg_spec_excl": 0.9579,
+      "hard_neg_spec_any": 0.8368,
+      "exact_collateral_excl_rate": 0.00182,
+      "exact_collateral_any_rate": 0.00598,
+      "mean_mask_dice": 0.1966,
+      "mean_realized_3d_gain": 0.17979,
+      "pos_trial_3d_gain": 0.38442,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 65,
+          "excl_rate": 0.7385,
+          "any_rate": 0.9846,
+          "coll_excl": 0.0011
+        },
+        "CONSEC_D": {
+          "n": 180,
+          "excl_rate": 0.6278,
+          "any_rate": 0.9278,
+          "coll_excl": 0.00473
+        },
+        "CONSEC_E": {
+          "n": 165,
+          "excl_rate": 0.0545,
+          "any_rate": 0.2121,
+          "coll_excl": 0.00162
+        },
+        "CONSEC_M": {
+          "n": 180,
+          "excl_rate": 0.5444,
+          "any_rate": 0.7333,
+          "coll_excl": 0.00308
+        },
+        "C_foreign": {
+          "n": 65,
+          "excl_rate": 0.0154,
+          "any_rate": 0.9538,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 65,
+          "excl_rate": 0.0154,
+          "any_rate": 0.6308,
+          "coll_excl": 0.00163
+        },
+        "D_global": {
+          "n": 130,
+          "excl_rate": 0.3462,
+          "any_rate": 0.5385,
+          "coll_excl": 0.00053
+        },
+        "D_local": {
+          "n": 65,
+          "excl_rate": 0.0923,
+          "any_rate": 0.2615,
+          "coll_excl": 0.00059
+        },
+        "E_global": {
+          "n": 120,
+          "excl_rate": 0.025,
+          "any_rate": 0.1333,
+          "coll_excl": 0.0018
+        },
+        "E_local": {
+          "n": 60,
+          "excl_rate": 0.0167,
+          "any_rate": 0.0833,
+          "coll_excl": 0.00083
+        },
+        "M_frag": {
+          "n": 65,
+          "excl_rate": 0.7385,
+          "any_rate": 0.8308,
+          "coll_excl": 0.00191
+        },
+        "M_hole": {
+          "n": 65,
+          "excl_rate": 0.1692,
+          "any_rate": 0.7538,
+          "coll_excl": 0.0
+        },
+        "M_missing": {
+          "n": 130,
+          "excl_rate": 0.4308,
+          "any_rate": 0.6308,
+          "coll_excl": 0.00086
+        }
+      }
+    },
+    "SelfNull_ZeroRef": {
+      "n_target_rows": 1355,
+      "severe_single_excl_recall": 0.7421,
+      "severe_single_any_recall": 0.8763,
+      "compound_excl_recall": 0.7385,
+      "compound_any_recall": 1.0,
+      "consec3_excl_recall": 0.7848,
+      "consec3_any_recall": 0.9638,
+      "d_local_flag_recall": 0.5385,
+      "c_swap_flag_recall": 0.6462,
+      "c_swap_false_excl": 0.0462,
+      "c_foreign_flag_recall": 0.9538,
+      "hard_neg_spec_excl": 0.9421,
+      "hard_neg_spec_any": 0.7263,
+      "exact_collateral_excl_rate": 0.00344,
+      "exact_collateral_any_rate": 0.01501,
+      "mean_mask_dice": 0.2308,
+      "mean_realized_3d_gain": 0.23107,
+      "pos_trial_3d_gain": 0.4941,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 65,
+          "excl_rate": 0.7385,
+          "any_rate": 1.0,
+          "coll_excl": 0.00356
+        },
+        "CONSEC_D": {
+          "n": 180,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.00804
+        },
+        "CONSEC_E": {
+          "n": 165,
+          "excl_rate": 0.6121,
+          "any_rate": 0.9697,
+          "coll_excl": 0.00182
+        },
+        "CONSEC_M": {
+          "n": 180,
+          "excl_rate": 0.7278,
+          "any_rate": 0.9222,
+          "coll_excl": 0.00793
+        },
+        "C_foreign": {
+          "n": 65,
+          "excl_rate": 0.0308,
+          "any_rate": 0.9538,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 65,
+          "excl_rate": 0.0462,
+          "any_rate": 0.6462,
+          "coll_excl": 0.0
+        },
+        "D_global": {
+          "n": 130,
+          "excl_rate": 0.5308,
+          "any_rate": 0.6769,
+          "coll_excl": 0.00229
+        },
+        "D_local": {
+          "n": 65,
+          "excl_rate": 0.2308,
+          "any_rate": 0.5385,
+          "coll_excl": 0.00268
+        },
+        "E_global": {
+          "n": 120,
+          "excl_rate": 0.4,
+          "any_rate": 0.5833,
+          "coll_excl": 0.00052
+        },
+        "E_local": {
+          "n": 60,
+          "excl_rate": 0.0833,
+          "any_rate": 0.4,
+          "coll_excl": 0.0
+        },
+        "M_frag": {
+          "n": 65,
+          "excl_rate": 0.8462,
+          "any_rate": 0.9385,
+          "coll_excl": 0.00274
+        },
+        "M_hole": {
+          "n": 65,
+          "excl_rate": 0.7385,
+          "any_rate": 0.9077,
+          "coll_excl": 0.00242
+        },
+        "M_missing": {
+          "n": 130,
+          "excl_rate": 0.5231,
+          "any_rate": 0.6385,
+          "coll_excl": 0.00299
+        }
+      }
+    }
+  },
+  "pool_c_summary": {
+    "Abl_NoGlobalTrend": {
+      "n_target_rows": 77,
+      "severe_single_excl_recall": 0.6786,
+      "severe_single_any_recall": 0.8571,
+      "compound_excl_recall": 0.2,
+      "compound_any_recall": 0.4,
+      "consec3_excl_recall": 0.6,
+      "consec3_any_recall": 0.7333,
+      "d_local_flag_recall": 0.4,
+      "c_swap_flag_recall": 0.2,
+      "c_swap_false_excl": 0.0,
+      "c_foreign_flag_recall": 0.8,
+      "hard_neg_spec_excl": 1.0,
+      "hard_neg_spec_any": 0.9286,
+      "exact_collateral_excl_rate": 0.0,
+      "exact_collateral_any_rate": 0.00866,
+      "mean_mask_dice": null,
+      "mean_realized_3d_gain": 0.19249,
+      "pos_trial_3d_gain": 0.41985,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 5,
+          "excl_rate": 0.2,
+          "any_rate": 0.4,
+          "coll_excl": 0.0
+        },
+        "CONSEC_D": {
+          "n": 6,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "CONSEC_E": {
+          "n": 3,
+          "excl_rate": 0.0,
+          "any_rate": 0.6667,
+          "coll_excl": 0.0
+        },
+        "CONSEC_M": {
+          "n": 6,
+          "excl_rate": 0.5,
+          "any_rate": 0.5,
+          "coll_excl": 0.0
+        },
+        "C_foreign": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.8,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.2,
+          "coll_excl": 0.0
+        },
+        "D_global": {
+          "n": 10,
+          "excl_rate": 0.5,
+          "any_rate": 0.6,
+          "coll_excl": 0.0
+        },
+        "D_local": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.4,
+          "coll_excl": 0.0
+        },
+        "E_global": {
+          "n": 8,
+          "excl_rate": 0.375,
+          "any_rate": 0.5,
+          "coll_excl": 0.0
+        },
+        "E_local": {
+          "n": 4,
+          "excl_rate": 0.0,
+          "any_rate": 0.25,
+          "coll_excl": 0.0
+        },
+        "M_frag": {
+          "n": 5,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "M_hole": {
+          "n": 5,
+          "excl_rate": 0.6,
+          "any_rate": 0.8,
+          "coll_excl": 0.0
+        },
+        "M_missing": {
+          "n": 10,
+          "excl_rate": 0.3,
+          "any_rate": 0.5,
+          "coll_excl": 0.0
+        }
+      }
+    },
+    "Abl_NoPeeling": {
+      "n_target_rows": 77,
+      "severe_single_excl_recall": 0.6786,
+      "severe_single_any_recall": 0.8571,
+      "compound_excl_recall": 0.2,
+      "compound_any_recall": 0.4,
+      "consec3_excl_recall": 0.5333,
+      "consec3_any_recall": 0.8,
+      "d_local_flag_recall": 0.4,
+      "c_swap_flag_recall": 0.2,
+      "c_swap_false_excl": 0.0,
+      "c_foreign_flag_recall": 0.8,
+      "hard_neg_spec_excl": 1.0,
+      "hard_neg_spec_any": 0.9286,
+      "exact_collateral_excl_rate": 0.0,
+      "exact_collateral_any_rate": 0.0184,
+      "mean_mask_dice": null,
+      "mean_realized_3d_gain": 0.19249,
+      "pos_trial_3d_gain": 0.41985,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 5,
+          "excl_rate": 0.2,
+          "any_rate": 0.4,
+          "coll_excl": 0.0
+        },
+        "CONSEC_D": {
+          "n": 6,
+          "excl_rate": 0.8333,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "CONSEC_E": {
+          "n": 3,
+          "excl_rate": 0.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "CONSEC_M": {
+          "n": 6,
+          "excl_rate": 0.5,
+          "any_rate": 0.5,
+          "coll_excl": 0.0
+        },
+        "C_foreign": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.8,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.2,
+          "coll_excl": 0.0
+        },
+        "D_global": {
+          "n": 10,
+          "excl_rate": 0.5,
+          "any_rate": 0.6,
+          "coll_excl": 0.0
+        },
+        "D_local": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.4,
+          "coll_excl": 0.0
+        },
+        "E_global": {
+          "n": 8,
+          "excl_rate": 0.375,
+          "any_rate": 0.5,
+          "coll_excl": 0.0
+        },
+        "E_local": {
+          "n": 4,
+          "excl_rate": 0.0,
+          "any_rate": 0.25,
+          "coll_excl": 0.0
+        },
+        "M_frag": {
+          "n": 5,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "M_hole": {
+          "n": 5,
+          "excl_rate": 0.6,
+          "any_rate": 0.8,
+          "coll_excl": 0.0
+        },
+        "M_missing": {
+          "n": 10,
+          "excl_rate": 0.3,
+          "any_rate": 0.5,
+          "coll_excl": 0.0
+        }
+      }
+    },
+    "B0_Scater_SingleSlice": {
+      "n_target_rows": 77,
+      "severe_single_excl_recall": 0.1429,
+      "severe_single_any_recall": 0.3571,
+      "compound_excl_recall": 0.0,
+      "compound_any_recall": 0.2,
+      "consec3_excl_recall": 0.2,
+      "consec3_any_recall": 0.6,
+      "d_local_flag_recall": 0.0,
+      "c_swap_flag_recall": 0.0,
+      "c_swap_false_excl": 0.0,
+      "c_foreign_flag_recall": 0.0,
+      "hard_neg_spec_excl": 1.0,
+      "hard_neg_spec_any": 1.0,
+      "exact_collateral_excl_rate": 0.0,
+      "exact_collateral_any_rate": 0.0,
+      "mean_mask_dice": null,
+      "mean_realized_3d_gain": -0.00812,
+      "pos_trial_3d_gain": 0.00097,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.2,
+          "coll_excl": 0.0
+        },
+        "CONSEC_D": {
+          "n": 6,
+          "excl_rate": 0.0,
+          "any_rate": 0.8333,
+          "coll_excl": 0.0
+        },
+        "CONSEC_E": {
+          "n": 3,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "CONSEC_M": {
+          "n": 6,
+          "excl_rate": 0.0,
+          "any_rate": 0.1667,
+          "coll_excl": 0.0
+        },
+        "C_foreign": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.0,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.0,
+          "coll_excl": 0.0
+        },
+        "D_global": {
+          "n": 10,
+          "excl_rate": 0.0,
+          "any_rate": 0.4,
+          "coll_excl": 0.0
+        },
+        "D_local": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.0,
+          "coll_excl": 0.0
+        },
+        "E_global": {
+          "n": 8,
+          "excl_rate": 0.5,
+          "any_rate": 0.5,
+          "coll_excl": 0.0
+        },
+        "E_local": {
+          "n": 4,
+          "excl_rate": 0.0,
+          "any_rate": 0.25,
+          "coll_excl": 0.0
+        },
+        "M_frag": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.0,
+          "coll_excl": 0.0
+        },
+        "M_hole": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.0,
+          "coll_excl": 0.0
+        },
+        "M_missing": {
+          "n": 10,
+          "excl_rate": 0.0,
+          "any_rate": 0.1,
+          "coll_excl": 0.0
+        }
+      }
+    },
+    "B1_Series_MAD": {
+      "n_target_rows": 77,
+      "severe_single_excl_recall": 0.6786,
+      "severe_single_any_recall": 0.7857,
+      "compound_excl_recall": 0.6,
+      "compound_any_recall": 0.6,
+      "consec3_excl_recall": 0.4667,
+      "consec3_any_recall": 0.6,
+      "d_local_flag_recall": 0.4,
+      "c_swap_flag_recall": 0.0,
+      "c_swap_false_excl": 0.0,
+      "c_foreign_flag_recall": 0.2,
+      "hard_neg_spec_excl": 0.6429,
+      "hard_neg_spec_any": 0.6429,
+      "exact_collateral_excl_rate": 0.00866,
+      "exact_collateral_any_rate": 0.02999,
+      "mean_mask_dice": null,
+      "mean_realized_3d_gain": 0.24346,
+      "pos_trial_3d_gain": 0.58557,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 5,
+          "excl_rate": 0.6,
+          "any_rate": 0.6,
+          "coll_excl": 0.0
+        },
+        "CONSEC_D": {
+          "n": 6,
+          "excl_rate": 0.6667,
+          "any_rate": 0.8333,
+          "coll_excl": 0.0
+        },
+        "CONSEC_E": {
+          "n": 3,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "CONSEC_M": {
+          "n": 6,
+          "excl_rate": 0.0,
+          "any_rate": 0.1667,
+          "coll_excl": 0.11111
+        },
+        "C_foreign": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.2,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.0,
+          "coll_excl": 0.0
+        },
+        "D_global": {
+          "n": 10,
+          "excl_rate": 0.6,
+          "any_rate": 0.8,
+          "coll_excl": 0.0
+        },
+        "D_local": {
+          "n": 5,
+          "excl_rate": 0.2,
+          "any_rate": 0.4,
+          "coll_excl": 0.0
+        },
+        "E_global": {
+          "n": 8,
+          "excl_rate": 0.75,
+          "any_rate": 0.75,
+          "coll_excl": 0.0
+        },
+        "E_local": {
+          "n": 4,
+          "excl_rate": 0.75,
+          "any_rate": 0.75,
+          "coll_excl": 0.0
+        },
+        "M_frag": {
+          "n": 5,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "M_hole": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.2,
+          "coll_excl": 0.0
+        },
+        "M_missing": {
+          "n": 10,
+          "excl_rate": 0.4,
+          "any_rate": 0.4,
+          "coll_excl": 0.0
+        }
+      }
+    },
+    "B2_Neighbor_Raw": {
+      "n_target_rows": 77,
+      "severe_single_excl_recall": 0.8214,
+      "severe_single_any_recall": 0.8214,
+      "compound_excl_recall": 1.0,
+      "compound_any_recall": 1.0,
+      "consec3_excl_recall": 0.6667,
+      "consec3_any_recall": 0.6667,
+      "d_local_flag_recall": 0.4,
+      "c_swap_flag_recall": 0.4,
+      "c_swap_false_excl": 0.4,
+      "c_foreign_flag_recall": 0.4,
+      "hard_neg_spec_excl": 0.5714,
+      "hard_neg_spec_any": 0.4286,
+      "exact_collateral_excl_rate": 0.01979,
+      "exact_collateral_any_rate": 0.01453,
+      "mean_mask_dice": null,
+      "mean_realized_3d_gain": 0.27529,
+      "pos_trial_3d_gain": 0.67818,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 5,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.04444
+        },
+        "CONSEC_D": {
+          "n": 6,
+          "excl_rate": 0.6667,
+          "any_rate": 0.6667,
+          "coll_excl": 0.0
+        },
+        "CONSEC_E": {
+          "n": 3,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "CONSEC_M": {
+          "n": 6,
+          "excl_rate": 0.5,
+          "any_rate": 0.5,
+          "coll_excl": 0.14286
+        },
+        "C_foreign": {
+          "n": 5,
+          "excl_rate": 0.2,
+          "any_rate": 0.4,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 5,
+          "excl_rate": 0.4,
+          "any_rate": 0.4,
+          "coll_excl": 0.0
+        },
+        "D_global": {
+          "n": 10,
+          "excl_rate": 0.9,
+          "any_rate": 0.9,
+          "coll_excl": 0.0
+        },
+        "D_local": {
+          "n": 5,
+          "excl_rate": 0.4,
+          "any_rate": 0.4,
+          "coll_excl": 0.04444
+        },
+        "E_global": {
+          "n": 8,
+          "excl_rate": 0.75,
+          "any_rate": 0.875,
+          "coll_excl": 0.0
+        },
+        "E_local": {
+          "n": 4,
+          "excl_rate": 0.75,
+          "any_rate": 0.75,
+          "coll_excl": 0.0
+        },
+        "M_frag": {
+          "n": 5,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "M_hole": {
+          "n": 5,
+          "excl_rate": 0.2,
+          "any_rate": 0.2,
+          "coll_excl": 0.04444
+        },
+        "M_missing": {
+          "n": 10,
+          "excl_rate": 0.5,
+          "any_rate": 0.6,
+          "coll_excl": 0.0
+        }
+      }
+    },
+    "HeadA_StatCalib": {
+      "n_target_rows": 77,
+      "severe_single_excl_recall": 0.6786,
+      "severe_single_any_recall": 0.8571,
+      "compound_excl_recall": 0.2,
+      "compound_any_recall": 0.4,
+      "consec3_excl_recall": 0.6,
+      "consec3_any_recall": 0.8,
+      "d_local_flag_recall": 0.4,
+      "c_swap_flag_recall": 0.2,
+      "c_swap_false_excl": 0.0,
+      "c_foreign_flag_recall": 0.8,
+      "hard_neg_spec_excl": 1.0,
+      "hard_neg_spec_any": 0.9286,
+      "exact_collateral_excl_rate": 0.0,
+      "exact_collateral_any_rate": 0.0184,
+      "mean_mask_dice": 0.2001,
+      "mean_realized_3d_gain": 0.19249,
+      "pos_trial_3d_gain": 0.41985,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 5,
+          "excl_rate": 0.2,
+          "any_rate": 0.4,
+          "coll_excl": 0.0
+        },
+        "CONSEC_D": {
+          "n": 6,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "CONSEC_E": {
+          "n": 3,
+          "excl_rate": 0.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "CONSEC_M": {
+          "n": 6,
+          "excl_rate": 0.5,
+          "any_rate": 0.5,
+          "coll_excl": 0.0
+        },
+        "C_foreign": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.8,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.2,
+          "coll_excl": 0.0
+        },
+        "D_global": {
+          "n": 10,
+          "excl_rate": 0.5,
+          "any_rate": 0.6,
+          "coll_excl": 0.0
+        },
+        "D_local": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.4,
+          "coll_excl": 0.0
+        },
+        "E_global": {
+          "n": 8,
+          "excl_rate": 0.375,
+          "any_rate": 0.5,
+          "coll_excl": 0.0
+        },
+        "E_local": {
+          "n": 4,
+          "excl_rate": 0.0,
+          "any_rate": 0.25,
+          "coll_excl": 0.0
+        },
+        "M_frag": {
+          "n": 5,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "M_hole": {
+          "n": 5,
+          "excl_rate": 0.6,
+          "any_rate": 0.8,
+          "coll_excl": 0.0
+        },
+        "M_missing": {
+          "n": 10,
+          "excl_rate": 0.3,
+          "any_rate": 0.5,
+          "coll_excl": 0.0
+        }
+      }
+    },
+    "HeadB1_MonotoneLogistic": {
+      "n_target_rows": 77,
+      "severe_single_excl_recall": 0.4643,
+      "severe_single_any_recall": 0.7143,
+      "compound_excl_recall": 0.6,
+      "compound_any_recall": 1.0,
+      "consec3_excl_recall": 0.5333,
+      "consec3_any_recall": 0.6,
+      "d_local_flag_recall": 0.2,
+      "c_swap_flag_recall": 0.2,
+      "c_swap_false_excl": 0.0,
+      "c_foreign_flag_recall": 0.8,
+      "hard_neg_spec_excl": 0.9286,
+      "hard_neg_spec_any": 0.8571,
+      "exact_collateral_excl_rate": 0.00278,
+      "exact_collateral_any_rate": 0.01745,
+      "mean_mask_dice": 0.2001,
+      "mean_realized_3d_gain": 0.24088,
+      "pos_trial_3d_gain": 0.51471,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 5,
+          "excl_rate": 0.6,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "CONSEC_D": {
+          "n": 6,
+          "excl_rate": 0.8333,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "CONSEC_E": {
+          "n": 3,
+          "excl_rate": 0.0,
+          "any_rate": 0.0,
+          "coll_excl": 0.0
+        },
+        "CONSEC_M": {
+          "n": 6,
+          "excl_rate": 0.5,
+          "any_rate": 0.5,
+          "coll_excl": 0.03571
+        },
+        "C_foreign": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.8,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.2,
+          "coll_excl": 0.0
+        },
+        "D_global": {
+          "n": 10,
+          "excl_rate": 0.5,
+          "any_rate": 0.6,
+          "coll_excl": 0.0
+        },
+        "D_local": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.2,
+          "coll_excl": 0.0
+        },
+        "E_global": {
+          "n": 8,
+          "excl_rate": 0.0,
+          "any_rate": 0.25,
+          "coll_excl": 0.0
+        },
+        "E_local": {
+          "n": 4,
+          "excl_rate": 0.25,
+          "any_rate": 0.25,
+          "coll_excl": 0.0
+        },
+        "M_frag": {
+          "n": 5,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "M_hole": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.4,
+          "coll_excl": 0.0
+        },
+        "M_missing": {
+          "n": 10,
+          "excl_rate": 0.3,
+          "any_rate": 0.6,
+          "coll_excl": 0.0
+        }
+      }
+    },
+    "HeadB2_MonotoneHGB": {
+      "n_target_rows": 77,
+      "severe_single_excl_recall": 0.4286,
+      "severe_single_any_recall": 0.7857,
+      "compound_excl_recall": 0.4,
+      "compound_any_recall": 1.0,
+      "consec3_excl_recall": 0.4,
+      "consec3_any_recall": 0.6,
+      "d_local_flag_recall": 0.4,
+      "c_swap_flag_recall": 0.4,
+      "c_swap_false_excl": 0.0,
+      "c_foreign_flag_recall": 0.8,
+      "hard_neg_spec_excl": 0.8571,
+      "hard_neg_spec_any": 0.7143,
+      "exact_collateral_excl_rate": 0.0,
+      "exact_collateral_any_rate": 0.01353,
+      "mean_mask_dice": 0.2001,
+      "mean_realized_3d_gain": 0.2054,
+      "pos_trial_3d_gain": 0.43717,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 5,
+          "excl_rate": 0.4,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "CONSEC_D": {
+          "n": 6,
+          "excl_rate": 0.5,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "CONSEC_E": {
+          "n": 3,
+          "excl_rate": 0.0,
+          "any_rate": 0.0,
+          "coll_excl": 0.0
+        },
+        "CONSEC_M": {
+          "n": 6,
+          "excl_rate": 0.5,
+          "any_rate": 0.5,
+          "coll_excl": 0.0
+        },
+        "C_foreign": {
+          "n": 5,
+          "excl_rate": 0.2,
+          "any_rate": 0.8,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.4,
+          "coll_excl": 0.0
+        },
+        "D_global": {
+          "n": 10,
+          "excl_rate": 0.4,
+          "any_rate": 0.6,
+          "coll_excl": 0.0
+        },
+        "D_local": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.4,
+          "coll_excl": 0.0
+        },
+        "E_global": {
+          "n": 8,
+          "excl_rate": 0.0,
+          "any_rate": 0.375,
+          "coll_excl": 0.0
+        },
+        "E_local": {
+          "n": 4,
+          "excl_rate": 0.25,
+          "any_rate": 0.25,
+          "coll_excl": 0.0
+        },
+        "M_frag": {
+          "n": 5,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "M_hole": {
+          "n": 5,
+          "excl_rate": 0.4,
+          "any_rate": 0.6,
+          "coll_excl": 0.0
+        },
+        "M_missing": {
+          "n": 10,
+          "excl_rate": 0.2,
+          "any_rate": 0.8,
+          "coll_excl": 0.0
+        }
+      }
+    },
+    "SelfNull_ZeroRef": {
+      "n_target_rows": 77,
+      "severe_single_excl_recall": 0.75,
+      "severe_single_any_recall": 0.9286,
+      "compound_excl_recall": 0.2,
+      "compound_any_recall": 0.8,
+      "consec3_excl_recall": 0.6,
+      "consec3_any_recall": 0.8,
+      "d_local_flag_recall": 0.6,
+      "c_swap_flag_recall": 0.2,
+      "c_swap_false_excl": 0.0,
+      "c_foreign_flag_recall": 0.8,
+      "hard_neg_spec_excl": 0.9286,
+      "hard_neg_spec_any": 0.7857,
+      "exact_collateral_excl_rate": 0.0,
+      "exact_collateral_any_rate": 0.10373,
+      "mean_mask_dice": 0.2466,
+      "mean_realized_3d_gain": 0.21974,
+      "pos_trial_3d_gain": 0.46978,
+      "by_kind": {
+        "COMPOUND_mild": {
+          "n": 5,
+          "excl_rate": 0.2,
+          "any_rate": 0.8,
+          "coll_excl": 0.0
+        },
+        "CONSEC_D": {
+          "n": 6,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "CONSEC_E": {
+          "n": 3,
+          "excl_rate": 0.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "CONSEC_M": {
+          "n": 6,
+          "excl_rate": 0.5,
+          "any_rate": 0.5,
+          "coll_excl": 0.0
+        },
+        "C_foreign": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.8,
+          "coll_excl": 0.0
+        },
+        "C_swap": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.2,
+          "coll_excl": 0.0
+        },
+        "D_global": {
+          "n": 10,
+          "excl_rate": 0.6,
+          "any_rate": 0.6,
+          "coll_excl": 0.0
+        },
+        "D_local": {
+          "n": 5,
+          "excl_rate": 0.0,
+          "any_rate": 0.6,
+          "coll_excl": 0.0
+        },
+        "E_global": {
+          "n": 8,
+          "excl_rate": 0.125,
+          "any_rate": 0.5,
+          "coll_excl": 0.0
+        },
+        "E_local": {
+          "n": 4,
+          "excl_rate": 0.0,
+          "any_rate": 0.5,
+          "coll_excl": 0.0
+        },
+        "M_frag": {
+          "n": 5,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "M_hole": {
+          "n": 5,
+          "excl_rate": 1.0,
+          "any_rate": 1.0,
+          "coll_excl": 0.0
+        },
+        "M_missing": {
+          "n": 10,
+          "excl_rate": 0.5,
+          "any_rate": 0.7,
+          "coll_excl": 0.0
+        }
+      }
+    }
+  },
+  "pool_c_by_group": {
+    "Ext_ABCA2_MERFISH": {
+      "Abl_NoGlobalTrend": {
+        "n_target_rows": 16,
+        "severe_single_excl_recall": 0.75,
+        "severe_single_any_recall": 1.0,
+        "compound_excl_recall": 1.0,
+        "compound_any_recall": 1.0,
+        "consec3_excl_recall": 0.5,
+        "consec3_any_recall": 0.5,
+        "d_local_flag_recall": 0.0,
+        "c_swap_flag_recall": 1.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 0.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 1.0,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.0,
+        "mean_mask_dice": null,
+        "mean_realized_3d_gain": 0.07003,
+        "pos_trial_3d_gain": 0.14006,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "Abl_NoPeeling": {
+        "n_target_rows": 16,
+        "severe_single_excl_recall": 0.75,
+        "severe_single_any_recall": 1.0,
+        "compound_excl_recall": 1.0,
+        "compound_any_recall": 1.0,
+        "consec3_excl_recall": 0.5,
+        "consec3_any_recall": 0.5,
+        "d_local_flag_recall": 0.0,
+        "c_swap_flag_recall": 1.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 0.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 1.0,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.04688,
+        "mean_mask_dice": null,
+        "mean_realized_3d_gain": 0.07003,
+        "pos_trial_3d_gain": 0.14006,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "B0_Scater_SingleSlice": {
+        "n_target_rows": 16,
+        "severe_single_excl_recall": 0.0,
+        "severe_single_any_recall": 0.0,
+        "compound_excl_recall": 0.0,
+        "compound_any_recall": 0.0,
+        "consec3_excl_recall": 0.0,
+        "consec3_any_recall": 0.3333,
+        "d_local_flag_recall": 0.0,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 0.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 1.0,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.0,
+        "mean_mask_dice": null,
+        "mean_realized_3d_gain": 0.0,
+        "pos_trial_3d_gain": 0.0,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.6667,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "B1_Series_MAD": {
+        "n_target_rows": 16,
+        "severe_single_excl_recall": 0.25,
+        "severe_single_any_recall": 0.5,
+        "compound_excl_recall": 0.0,
+        "compound_any_recall": 0.0,
+        "consec3_excl_recall": 0.5,
+        "consec3_any_recall": 0.5,
+        "d_local_flag_recall": 0.0,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 0.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 1.0,
+        "exact_collateral_excl_rate": 0.04167,
+        "exact_collateral_any_rate": 0.12311,
+        "mean_mask_dice": null,
+        "mean_realized_3d_gain": 0.03047,
+        "pos_trial_3d_gain": 0.06095,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.22222
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 0.0,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "B2_Neighbor_Raw": {
+        "n_target_rows": 16,
+        "severe_single_excl_recall": 1.0,
+        "severe_single_any_recall": 1.0,
+        "compound_excl_recall": 1.0,
+        "compound_any_recall": 1.0,
+        "consec3_excl_recall": 0.5,
+        "consec3_any_recall": 0.5,
+        "d_local_flag_recall": 1.0,
+        "c_swap_flag_recall": 1.0,
+        "c_swap_false_excl": 1.0,
+        "c_foreign_flag_recall": 0.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 0.5,
+        "exact_collateral_excl_rate": 0.09524,
+        "exact_collateral_any_rate": 0.01042,
+        "mean_mask_dice": null,
+        "mean_realized_3d_gain": 0.05515,
+        "pos_trial_3d_gain": 0.13463,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.22222
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 0.6667,
+            "any_rate": 0.6667,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 0.3333,
+            "any_rate": 0.3333,
+            "coll_excl": 0.28571
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.22222
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.22222
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "HeadA_StatCalib": {
+        "n_target_rows": 16,
+        "severe_single_excl_recall": 0.75,
+        "severe_single_any_recall": 1.0,
+        "compound_excl_recall": 1.0,
+        "compound_any_recall": 1.0,
+        "consec3_excl_recall": 0.5,
+        "consec3_any_recall": 0.5,
+        "d_local_flag_recall": 0.0,
+        "c_swap_flag_recall": 1.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 0.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 1.0,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.04688,
+        "mean_mask_dice": 0.2463,
+        "mean_realized_3d_gain": 0.07003,
+        "pos_trial_3d_gain": 0.14006,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "HeadB1_MonotoneLogistic": {
+        "n_target_rows": 16,
+        "severe_single_excl_recall": 0.5,
+        "severe_single_any_recall": 0.75,
+        "compound_excl_recall": 1.0,
+        "compound_any_recall": 1.0,
+        "consec3_excl_recall": 0.5,
+        "consec3_any_recall": 0.5,
+        "d_local_flag_recall": 0.0,
+        "c_swap_flag_recall": 1.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 0.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 1.0,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.02344,
+        "mean_mask_dice": 0.2463,
+        "mean_realized_3d_gain": 0.06292,
+        "pos_trial_3d_gain": 0.12585,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 0.0,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "HeadB2_MonotoneHGB": {
+        "n_target_rows": 16,
+        "severe_single_excl_recall": 0.25,
+        "severe_single_any_recall": 0.75,
+        "compound_excl_recall": 0.0,
+        "compound_any_recall": 1.0,
+        "consec3_excl_recall": 0.3333,
+        "consec3_any_recall": 0.5,
+        "d_local_flag_recall": 0.0,
+        "c_swap_flag_recall": 1.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 0.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 0.5,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.02344,
+        "mean_mask_dice": 0.2463,
+        "mean_realized_3d_gain": 0.03047,
+        "pos_trial_3d_gain": 0.06095,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 0.6667,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 0.0,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "SelfNull_ZeroRef": {
+        "n_target_rows": 16,
+        "severe_single_excl_recall": 1.0,
+        "severe_single_any_recall": 1.0,
+        "compound_excl_recall": 1.0,
+        "compound_any_recall": 1.0,
+        "consec3_excl_recall": 0.5,
+        "consec3_any_recall": 0.5,
+        "d_local_flag_recall": 1.0,
+        "c_swap_flag_recall": 1.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 0.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 0.5,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.09375,
+        "mean_mask_dice": 0.2463,
+        "mean_realized_3d_gain": 0.07094,
+        "pos_trial_3d_gain": 0.13463,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          }
+        }
+      }
+    },
+    "Ext_DLPFC_Visium": {
+      "Abl_NoGlobalTrend": {
+        "n_target_rows": 39,
+        "severe_single_excl_recall": 0.6667,
+        "severe_single_any_recall": 0.8889,
+        "compound_excl_recall": 0.0,
+        "compound_any_recall": 0.3333,
+        "consec3_excl_recall": null,
+        "consec3_any_recall": null,
+        "d_local_flag_recall": 0.3333,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 1.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 1.0,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.01709,
+        "mean_mask_dice": null,
+        "mean_realized_3d_gain": 0.19333,
+        "pos_trial_3d_gain": 0.43483,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 6,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 6,
+            "excl_rate": 0.3333,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 6,
+            "excl_rate": 0.1667,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "Abl_NoPeeling": {
+        "n_target_rows": 39,
+        "severe_single_excl_recall": 0.6667,
+        "severe_single_any_recall": 0.8889,
+        "compound_excl_recall": 0.0,
+        "compound_any_recall": 0.3333,
+        "consec3_excl_recall": null,
+        "consec3_any_recall": null,
+        "d_local_flag_recall": 0.3333,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 1.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 1.0,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.01709,
+        "mean_mask_dice": null,
+        "mean_realized_3d_gain": 0.19333,
+        "pos_trial_3d_gain": 0.43483,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 6,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 6,
+            "excl_rate": 0.3333,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 6,
+            "excl_rate": 0.1667,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "B0_Scater_SingleSlice": {
+        "n_target_rows": 39,
+        "severe_single_excl_recall": 0.1667,
+        "severe_single_any_recall": 0.3333,
+        "compound_excl_recall": 0.0,
+        "compound_any_recall": 0.3333,
+        "consec3_excl_recall": null,
+        "consec3_any_recall": null,
+        "d_local_flag_recall": 0.0,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 0.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 1.0,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.0,
+        "mean_mask_dice": null,
+        "mean_realized_3d_gain": -0.00861,
+        "pos_trial_3d_gain": 0.00064,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 6,
+            "excl_rate": 0.0,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 6,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 6,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "B1_Series_MAD": {
+        "n_target_rows": 39,
+        "severe_single_excl_recall": 0.7778,
+        "severe_single_any_recall": 0.8333,
+        "compound_excl_recall": 1.0,
+        "compound_any_recall": 1.0,
+        "consec3_excl_recall": null,
+        "consec3_any_recall": null,
+        "d_local_flag_recall": 0.6667,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 0.3333,
+        "hard_neg_spec_excl": 0.4444,
+        "hard_neg_spec_any": 0.4444,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.0,
+        "mean_mask_dice": null,
+        "mean_realized_3d_gain": 0.3437,
+        "pos_trial_3d_gain": 0.79672,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 6,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 3,
+            "excl_rate": 0.3333,
+            "any_rate": 0.6667,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 6,
+            "excl_rate": 0.8333,
+            "any_rate": 0.8333,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 3,
+            "excl_rate": 0.6667,
+            "any_rate": 0.6667,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 6,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "B2_Neighbor_Raw": {
+        "n_target_rows": 39,
+        "severe_single_excl_recall": 0.7778,
+        "severe_single_any_recall": 0.7778,
+        "compound_excl_recall": 1.0,
+        "compound_any_recall": 1.0,
+        "consec3_excl_recall": null,
+        "consec3_any_recall": null,
+        "d_local_flag_recall": 0.0,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 0.3333,
+        "hard_neg_spec_excl": 0.4444,
+        "hard_neg_spec_any": 0.4444,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.01709,
+        "mean_mask_dice": null,
+        "mean_realized_3d_gain": 0.33463,
+        "pos_trial_3d_gain": 0.77508,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 6,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 6,
+            "excl_rate": 0.8333,
+            "any_rate": 0.8333,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 3,
+            "excl_rate": 0.6667,
+            "any_rate": 0.6667,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 6,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "HeadA_StatCalib": {
+        "n_target_rows": 39,
+        "severe_single_excl_recall": 0.6667,
+        "severe_single_any_recall": 0.8889,
+        "compound_excl_recall": 0.0,
+        "compound_any_recall": 0.3333,
+        "consec3_excl_recall": null,
+        "consec3_any_recall": null,
+        "d_local_flag_recall": 0.3333,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 1.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 1.0,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.01709,
+        "mean_mask_dice": 0.2565,
+        "mean_realized_3d_gain": 0.19333,
+        "pos_trial_3d_gain": 0.43483,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 6,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 6,
+            "excl_rate": 0.3333,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 6,
+            "excl_rate": 0.1667,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "HeadB1_MonotoneLogistic": {
+        "n_target_rows": 39,
+        "severe_single_excl_recall": 0.3889,
+        "severe_single_any_recall": 0.6667,
+        "compound_excl_recall": 0.6667,
+        "compound_any_recall": 1.0,
+        "consec3_excl_recall": null,
+        "consec3_any_recall": null,
+        "d_local_flag_recall": 0.0,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 1.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 0.8889,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.01709,
+        "mean_mask_dice": 0.2565,
+        "mean_realized_3d_gain": 0.26746,
+        "pos_trial_3d_gain": 0.57647,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 3,
+            "excl_rate": 0.6667,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 6,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 6,
+            "excl_rate": 0.0,
+            "any_rate": 0.1667,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.6667,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 6,
+            "excl_rate": 0.1667,
+            "any_rate": 0.6667,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "HeadB2_MonotoneHGB": {
+        "n_target_rows": 39,
+        "severe_single_excl_recall": 0.4444,
+        "severe_single_any_recall": 0.7778,
+        "compound_excl_recall": 0.3333,
+        "compound_any_recall": 1.0,
+        "consec3_excl_recall": null,
+        "consec3_any_recall": null,
+        "d_local_flag_recall": 0.3333,
+        "c_swap_flag_recall": 0.3333,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 1.0,
+        "hard_neg_spec_excl": 0.8889,
+        "hard_neg_spec_any": 0.7778,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.01709,
+        "mean_mask_dice": 0.2565,
+        "mean_realized_3d_gain": 0.23733,
+        "pos_trial_3d_gain": 0.50271,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 3,
+            "excl_rate": 0.3333,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 6,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 6,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 3,
+            "excl_rate": 0.6667,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 6,
+            "excl_rate": 0.1667,
+            "any_rate": 0.8333,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "SelfNull_ZeroRef": {
+        "n_target_rows": 39,
+        "severe_single_excl_recall": 0.6667,
+        "severe_single_any_recall": 0.8889,
+        "compound_excl_recall": 0.0,
+        "compound_any_recall": 1.0,
+        "consec3_excl_recall": null,
+        "consec3_any_recall": null,
+        "d_local_flag_recall": 0.3333,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 1.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 0.8889,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.16239,
+        "mean_mask_dice": 0.2939,
+        "mean_realized_3d_gain": 0.2327,
+        "pos_trial_3d_gain": 0.50428,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 6,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 6,
+            "excl_rate": 0.0,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 6,
+            "excl_rate": 0.5,
+            "any_rate": 0.6667,
+            "coll_excl": 0.0
+          }
+        }
+      }
+    },
+    "Ext_OpenST_LN": {
+      "Abl_NoGlobalTrend": {
+        "n_target_rows": 22,
+        "severe_single_excl_recall": 0.6667,
+        "severe_single_any_recall": 0.6667,
+        "compound_excl_recall": 0.0,
+        "compound_any_recall": 0.0,
+        "consec3_excl_recall": 0.6667,
+        "consec3_any_recall": 0.8889,
+        "d_local_flag_recall": 1.0,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 1.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 0.6667,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.0,
+        "mean_mask_dice": null,
+        "mean_realized_3d_gain": 0.28417,
+        "pos_trial_3d_gain": 0.6457,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_E": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.6667,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "Abl_NoPeeling": {
+        "n_target_rows": 22,
+        "severe_single_excl_recall": 0.6667,
+        "severe_single_any_recall": 0.6667,
+        "compound_excl_recall": 0.0,
+        "compound_any_recall": 0.0,
+        "consec3_excl_recall": 0.5556,
+        "consec3_any_recall": 1.0,
+        "d_local_flag_recall": 1.0,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 1.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 0.6667,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.0,
+        "mean_mask_dice": null,
+        "mean_realized_3d_gain": 0.28417,
+        "pos_trial_3d_gain": 0.6457,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 0.6667,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_E": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "B0_Scater_SingleSlice": {
+        "n_target_rows": 22,
+        "severe_single_excl_recall": 0.1667,
+        "severe_single_any_recall": 0.6667,
+        "compound_excl_recall": 0.0,
+        "compound_any_recall": 0.0,
+        "consec3_excl_recall": 0.3333,
+        "consec3_any_recall": 0.7778,
+        "d_local_flag_recall": 0.0,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 0.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 1.0,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.0,
+        "mean_mask_dice": null,
+        "mean_realized_3d_gain": -0.01293,
+        "pos_trial_3d_gain": 0.00312,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_E": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 0.0,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.0,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "B1_Series_MAD": {
+        "n_target_rows": 22,
+        "severe_single_excl_recall": 0.6667,
+        "severe_single_any_recall": 0.8333,
+        "compound_excl_recall": 0.0,
+        "compound_any_recall": 0.0,
+        "consec3_excl_recall": 0.4444,
+        "consec3_any_recall": 0.6667,
+        "d_local_flag_recall": 0.0,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 0.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 1.0,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.01542,
+        "mean_mask_dice": null,
+        "mean_realized_3d_gain": 0.10657,
+        "pos_trial_3d_gain": 0.35005,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 0.3333,
+            "any_rate": 0.6667,
+            "coll_excl": 0.0
+          },
+          "CONSEC_E": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.3333,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 0.0,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "B2_Neighbor_Raw": {
+        "n_target_rows": 22,
+        "severe_single_excl_recall": 0.8333,
+        "severe_single_any_recall": 0.8333,
+        "compound_excl_recall": 1.0,
+        "compound_any_recall": 1.0,
+        "consec3_excl_recall": 0.7778,
+        "consec3_any_recall": 0.7778,
+        "d_local_flag_recall": 1.0,
+        "c_swap_flag_recall": 1.0,
+        "c_swap_false_excl": 1.0,
+        "c_foreign_flag_recall": 1.0,
+        "hard_neg_spec_excl": 0.6667,
+        "hard_neg_spec_any": 0.3333,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.01299,
+        "mean_mask_dice": null,
+        "mean_realized_3d_gain": 0.2666,
+        "pos_trial_3d_gain": 0.87292,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 0.6667,
+            "any_rate": 0.6667,
+            "coll_excl": 0.0
+          },
+          "CONSEC_E": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 0.6667,
+            "any_rate": 0.6667,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "HeadA_StatCalib": {
+        "n_target_rows": 22,
+        "severe_single_excl_recall": 0.6667,
+        "severe_single_any_recall": 0.6667,
+        "compound_excl_recall": 0.0,
+        "compound_any_recall": 0.0,
+        "consec3_excl_recall": 0.6667,
+        "consec3_any_recall": 1.0,
+        "d_local_flag_recall": 1.0,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 1.0,
+        "hard_neg_spec_excl": 1.0,
+        "hard_neg_spec_any": 0.6667,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.0,
+        "mean_mask_dice": 0.0,
+        "mean_realized_3d_gain": 0.28417,
+        "pos_trial_3d_gain": 0.6457,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_E": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "HeadB1_MonotoneLogistic": {
+        "n_target_rows": 22,
+        "severe_single_excl_recall": 0.6667,
+        "severe_single_any_recall": 0.8333,
+        "compound_excl_recall": 0.0,
+        "compound_any_recall": 1.0,
+        "consec3_excl_recall": 0.5556,
+        "consec3_any_recall": 0.6667,
+        "d_local_flag_recall": 1.0,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 1.0,
+        "hard_neg_spec_excl": 0.6667,
+        "hard_neg_spec_any": 0.6667,
+        "exact_collateral_excl_rate": 0.00974,
+        "exact_collateral_any_rate": 0.01374,
+        "mean_mask_dice": 0.0,
+        "mean_realized_3d_gain": 0.29804,
+        "pos_trial_3d_gain": 0.68126,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 0.6667,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_E": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.07143
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 2,
+            "excl_rate": 0.0,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "HeadB2_MonotoneHGB": {
+        "n_target_rows": 22,
+        "severe_single_excl_recall": 0.5,
+        "severe_single_any_recall": 0.8333,
+        "compound_excl_recall": 1.0,
+        "compound_any_recall": 1.0,
+        "consec3_excl_recall": 0.4444,
+        "consec3_any_recall": 0.6667,
+        "d_local_flag_recall": 1.0,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 1.0,
+        "hard_neg_spec_excl": 0.6667,
+        "hard_neg_spec_any": 0.6667,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.0,
+        "mean_mask_dice": 0.0,
+        "mean_realized_3d_gain": 0.24417,
+        "pos_trial_3d_gain": 0.57743,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 0.3333,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_E": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 2,
+            "excl_rate": 0.0,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      },
+      "SelfNull_ZeroRef": {
+        "n_target_rows": 22,
+        "severe_single_excl_recall": 0.8333,
+        "severe_single_any_recall": 1.0,
+        "compound_excl_recall": 0.0,
+        "compound_any_recall": 0.0,
+        "consec3_excl_recall": 0.6667,
+        "consec3_any_recall": 1.0,
+        "d_local_flag_recall": 1.0,
+        "c_swap_flag_recall": 0.0,
+        "c_swap_false_excl": 0.0,
+        "c_foreign_flag_recall": 1.0,
+        "hard_neg_spec_excl": 0.6667,
+        "hard_neg_spec_any": 0.6667,
+        "exact_collateral_excl_rate": 0.0,
+        "exact_collateral_any_rate": 0.00699,
+        "mean_mask_dice": 0.1048,
+        "mean_realized_3d_gain": 0.29534,
+        "pos_trial_3d_gain": 0.68072,
+        "by_kind": {
+          "COMPOUND_mild": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_D": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_E": {
+            "n": 3,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "CONSEC_M": {
+            "n": 3,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_foreign": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "C_swap": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 0.0,
+            "coll_excl": 0.0
+          },
+          "D_global": {
+            "n": 2,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "D_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "E_global": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          },
+          "E_local": {
+            "n": 1,
+            "excl_rate": 0.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_frag": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_hole": {
+            "n": 1,
+            "excl_rate": 1.0,
+            "any_rate": 1.0,
+            "coll_excl": 0.0
+          },
+          "M_missing": {
+            "n": 2,
+            "excl_rate": 0.5,
+            "any_rate": 0.5,
+            "coll_excl": 0.0
+          }
+        }
+      }
+    }
+  },
+  "unaligned_prealign_summary": [
+    {
+      "series_id": "dros__00.00h_E0-1h_a",
+      "pool": "POOL_B_TEST",
+      "group": "Drosophila",
+      "iou_before": 0.1601742816768716,
+      "iou_after": 0.16978508217446173,
+      "prealign_accepted": false,
+      "max_ortho_err": 8.636606762798254e-16
+    },
+    {
+      "series_id": "dros__01.60h_E2-2.5h_b",
+      "pool": "POOL_B_TEST",
+      "group": "Drosophila",
+      "iou_before": 0.1480081419017147,
+      "iou_after": 0.1854931192660536,
+      "prealign_accepted": false,
+      "max_ortho_err": 1.9102738745870623e-15
+    },
+    {
+      "series_id": "dros__03.22h_E1-2h_d",
+      "pool": "POOL_B_TEST",
+      "group": "Drosophila",
+      "iou_before": 0.5330188679245258,
+      "iou_after": 0.548837209302323,
+      "prealign_accepted": false,
+      "max_ortho_err": 1.6933442783544106e-15
+    },
+    {
+      "series_id": "dros__03.27h_E2-2.5h_a",
+      "pool": "POOL_B_TEST",
+      "group": "Drosophila",
+      "iou_before": 0.20105820105820052,
+      "iou_after": 0.2528301886792443,
+      "prealign_accepted": false,
+      "max_ortho_err": 1.4465866355930297e-15
+    },
+    {
+      "series_id": "dros__L2-late_d",
+      "pool": "POOL_B_TEST",
+      "group": "Drosophila",
+      "iou_before": 0.5985655459523045,
+      "iou_after": 0.5482977507047521,
+      "prealign_accepted": false,
+      "max_ortho_err": 1.1966996549934224e-15
+    },
+    {
+      "series_id": "dros__PUPA-12h",
+      "pool": "POOL_B_TEST",
+      "group": "Drosophila",
+      "iou_before": 0.43453416149068314,
+      "iou_after": 0.43837398373983727,
+      "prealign_accepted": false,
+      "max_ortho_err": 9.908802088466972e-16
+    },
+    {
+      "series_id": "dros__PUPA-24h",
+      "pool": "POOL_B_TEST",
+      "group": "Drosophila",
+      "iou_before": 0.6090639559508682,
+      "iou_after": 0.5187444213031835,
+      "prealign_accepted": false,
+      "max_ortho_err": 9.201013434926016e-16
+    },
+    {
+      "series_id": "dros__PUPA-48h",
+      "pool": "POOL_B_TEST",
+      "group": "Drosophila",
+      "iou_before": 0.5947298898396185,
+      "iou_after": 0.5747698889916741,
+      "prealign_accepted": false,
+      "max_ortho_err": 1.110428178131977e-15
+    },
+    {
+      "series_id": "dros__PUPA-72h",
+      "pool": "POOL_B_TEST",
+      "group": "Drosophila",
+      "iou_before": 0.5840215675780107,
+      "iou_after": 0.523387540855478,
+      "prealign_accepted": false,
+      "max_ortho_err": 9.06642931752343e-16
+    },
+    {
+      "series_id": "human__CS13",
+      "pool": "POOL_B_TEST",
+      "group": "Human_Embryo",
+      "iou_before": 0.5311913879593954,
+      "iou_after": 0.6800662762123123,
+      "prealign_accepted": false,
+      "max_ortho_err": 2.115351454793693e-15
+    },
+    {
+      "series_id": "heart__E11.5",
+      "pool": "POOL_B_TEST",
+      "group": "Mouse_Heart",
+      "iou_before": 0.6658878504672889,
+      "iou_after": 0.684278350515463,
+      "prealign_accepted": false,
+      "max_ortho_err": 1.9863308750897474e-15
+    },
+    {
+      "series_id": "zf__zf10_stereoseq",
+      "pool": "POOL_B_TEST",
+      "group": "Zebrafish",
+      "iou_before": 0.0,
+      "iou_after": 0.3633183116569755,
+      "prealign_accepted": false,
+      "max_ortho_err": 1.50777110420695e-15
+    },
+    {
+      "series_id": "zf__zf12_stereoseq",
+      "pool": "POOL_B_TEST",
+      "group": "Zebrafish",
+      "iou_before": 0.0,
+      "iou_after": 0.3399503722084359,
+      "prealign_accepted": false,
+      "max_ortho_err": 9.229239853145669e-16
+    },
+    {
+      "series_id": "zf__zf18_stereoseq",
+      "pool": "POOL_B_TEST",
+      "group": "Zebrafish",
+      "iou_before": 0.0,
+      "iou_after": 0.610875690818517,
+      "prealign_accepted": false,
+      "max_ortho_err": 1.6084767014782177e-15
+    },
+    {
+      "series_id": "zf__zf3_stereoseq",
+      "pool": "POOL_B_TEST",
+      "group": "Zebrafish",
+      "iou_before": 0.0,
+      "iou_after": 0.6555386949924117,
+      "prealign_accepted": false,
+      "max_ortho_err": 8.33836016621188e-16
+    },
+    {
+      "series_id": "zf__zf5_stereoseq",
+      "pool": "POOL_B_TEST",
+      "group": "Zebrafish",
+      "iou_before": 0.0,
+      "iou_after": 0.4247491638795972,
+      "prealign_accepted": false,
+      "max_ortho_err": 1.0418667284896423e-15
+    }
+  ],
+  "pool_c_native_audit": [
+    {
+      "series_id": "ext__abca2_merfish_12",
+      "pool": "POOL_C_EXT",
+      "group": "Ext_ABCA2_MERFISH",
+      "tech": "merfish",
+      "n_slices": 12,
+      "expr_scale_mode": "log_norm",
+      "is_aligned_raw": true,
+      "effective_aligned": true,
+      "prealign_attempted": false,
+      "prealign_accepted": true,
+      "iou_before": 0.7290308561495,
+      "iou_after": 0.7290308561495,
+      "max_ortho_err": 0.0,
+      "chip_shift_detected": false,
+      "head_a_counts": {
+        "Keep": 11,
+        "Flag": 1,
+        "Exclude": 0
+      },
+      "head_b1_counts": {
+        "Keep": 11,
+        "Flag": 1,
+        "Exclude": 0
+      },
+      "head_b2_counts": {
+        "Keep": 11,
+        "Flag": 1,
+        "Exclude": 0
+      },
+      "self_null_counts": {
+        "Keep": 9,
+        "Flag": 3,
+        "Exclude": 0
+      },
+      "runtime_sec": 1.291,
+      "log_norm_skip_ok": true,
+      "missing_expr_skip_ok": null
+    },
+    {
+      "series_id": "ext__dlpfc_D1",
+      "pool": "POOL_C_EXT",
+      "group": "Ext_DLPFC_Visium",
+      "tech": "visium",
+      "n_slices": 4,
+      "expr_scale_mode": "raw_counts",
+      "is_aligned_raw": true,
+      "effective_aligned": true,
+      "prealign_attempted": false,
+      "prealign_accepted": true,
+      "iou_before": 0.9398715703444245,
+      "iou_after": 0.9398715703444245,
+      "max_ortho_err": 0.0,
+      "chip_shift_detected": false,
+      "head_a_counts": {
+        "Keep": 4,
+        "Flag": 0,
+        "Exclude": 0
+      },
+      "head_b1_counts": {
+        "Keep": 4,
+        "Flag": 0,
+        "Exclude": 0
+      },
+      "head_b2_counts": {
+        "Keep": 4,
+        "Flag": 0,
+        "Exclude": 0
+      },
+      "self_null_counts": {
+        "Keep": 4,
+        "Flag": 0,
+        "Exclude": 0
+      },
+      "runtime_sec": 0.256,
+      "log_norm_skip_ok": null,
+      "missing_expr_skip_ok": null
+    },
+    {
+      "series_id": "ext__dlpfc_D2",
+      "pool": "POOL_C_EXT",
+      "group": "Ext_DLPFC_Visium",
+      "tech": "visium",
+      "n_slices": 4,
+      "expr_scale_mode": "raw_counts",
+      "is_aligned_raw": true,
+      "effective_aligned": true,
+      "prealign_attempted": false,
+      "prealign_accepted": true,
+      "iou_before": 0.8586358635863582,
+      "iou_after": 0.8586358635863582,
+      "max_ortho_err": 0.0,
+      "chip_shift_detected": false,
+      "head_a_counts": {
+        "Keep": 4,
+        "Flag": 0,
+        "Exclude": 0
+      },
+      "head_b1_counts": {
+        "Keep": 4,
+        "Flag": 0,
+        "Exclude": 0
+      },
+      "head_b2_counts": {
+        "Keep": 4,
+        "Flag": 0,
+        "Exclude": 0
+      },
+      "self_null_counts": {
+        "Keep": 4,
+        "Flag": 0,
+        "Exclude": 0
+      },
+      "runtime_sec": 0.214,
+      "log_norm_skip_ok": null,
+      "missing_expr_skip_ok": null
+    },
+    {
+      "series_id": "ext__dlpfc_D3",
+      "pool": "POOL_C_EXT",
+      "group": "Ext_DLPFC_Visium",
+      "tech": "visium",
+      "n_slices": 4,
+      "expr_scale_mode": "raw_counts",
+      "is_aligned_raw": true,
+      "effective_aligned": true,
+      "prealign_attempted": false,
+      "prealign_accepted": true,
+      "iou_before": 0.8009450679267568,
+      "iou_after": 0.8009450679267568,
+      "max_ortho_err": 0.0,
+      "chip_shift_detected": false,
+      "head_a_counts": {
+        "Keep": 4,
+        "Flag": 0,
+        "Exclude": 0
+      },
+      "head_b1_counts": {
+        "Keep": 4,
+        "Flag": 0,
+        "Exclude": 0
+      },
+      "head_b2_counts": {
+        "Keep": 3,
+        "Flag": 1,
+        "Exclude": 0
+      },
+      "self_null_counts": {
+        "Keep": 4,
+        "Flag": 0,
+        "Exclude": 0
+      },
+      "runtime_sec": 0.201,
+      "log_norm_skip_ok": null,
+      "missing_expr_skip_ok": null
+    },
+    {
+      "series_id": "ext__openst_ln_aligned",
+      "pool": "POOL_C_EXT",
+      "group": "Ext_OpenST_LN",
+      "tech": "open_st",
+      "n_slices": 19,
+      "expr_scale_mode": "raw_counts",
+      "is_aligned_raw": true,
+      "effective_aligned": true,
+      "prealign_attempted": false,
+      "prealign_accepted": true,
+      "iou_before": 0.7486161563198553,
+      "iou_after": 0.7486161563198553,
+      "max_ortho_err": 0.0,
+      "chip_shift_detected": false,
+      "head_a_counts": {
+        "Keep": 16,
+        "Flag": 1,
+        "Exclude": 2
+      },
+      "head_b1_counts": {
+        "Keep": 15,
+        "Flag": 2,
+        "Exclude": 2
+      },
+      "head_b2_counts": {
+        "Keep": 13,
+        "Flag": 2,
+        "Exclude": 4
+      },
+      "self_null_counts": {
+        "Keep": 14,
+        "Flag": 1,
+        "Exclude": 4
+      },
+      "runtime_sec": 7.081,
+      "log_norm_skip_ok": null,
+      "missing_expr_skip_ok": null
+    },
+    {
+      "series_id": "ext__abca2_geom54",
+      "pool": "POOL_C_GEOM",
+      "group": "Ext_ABCA_Geom",
+      "tech": "merfish_geom",
+      "n_slices": 54,
+      "expr_scale_mode": "missing",
+      "is_aligned_raw": true,
+      "effective_aligned": true,
+      "prealign_attempted": false,
+      "prealign_accepted": true,
+      "iou_before": 0.9197604790419159,
+      "iou_after": 0.9197604790419159,
+      "max_ortho_err": 0.0,
+      "chip_shift_detected": false,
+      "head_a_counts": {
+        "Keep": 53,
+        "Flag": 1,
+        "Exclude": 0
+      },
+      "head_b1_counts": {
+        "Keep": 52,
+        "Flag": 2,
+        "Exclude": 0
+      },
+      "head_b2_counts": {
+        "Keep": 54,
+        "Flag": 0,
+        "Exclude": 0
+      },
+      "self_null_counts": {
+        "Keep": 46,
+        "Flag": 8,
+        "Exclude": 0
+      },
+      "runtime_sec": 6.448,
+      "log_norm_skip_ok": null,
+      "missing_expr_skip_ok": true
+    },
+    {
+      "series_id": "ext__abca3_geom22",
+      "pool": "POOL_C_GEOM",
+      "group": "Ext_ABCA_Geom",
+      "tech": "merfish_geom",
+      "n_slices": 22,
+      "expr_scale_mode": "missing",
+      "is_aligned_raw": true,
+      "effective_aligned": true,
+      "prealign_attempted": false,
+      "prealign_accepted": true,
+      "iou_before": 0.922605828117639,
+      "iou_after": 0.922605828117639,
+      "max_ortho_err": 0.0,
+      "chip_shift_detected": false,
+      "head_a_counts": {
+        "Keep": 22,
+        "Flag": 0,
+        "Exclude": 0
+      },
+      "head_b1_counts": {
+        "Keep": 22,
+        "Flag": 0,
+        "Exclude": 0
+      },
+      "head_b2_counts": {
+        "Keep": 22,
+        "Flag": 0,
+        "Exclude": 0
+      },
+      "self_null_counts": {
+        "Keep": 19,
+        "Flag": 2,
+        "Exclude": 1
+      },
+      "runtime_sec": 3.819,
+      "log_norm_skip_ok": null,
+      "missing_expr_skip_ok": true
+    },
+    {
+      "series_id": "ext__openst_ln_unaligned",
+      "pool": "POOL_C_PREALIGN",
+      "group": "Ext_OpenST_LN",
+      "tech": "open_st",
+      "n_slices": 19,
+      "expr_scale_mode": "raw_counts",
+      "is_aligned_raw": true,
+      "effective_aligned": true,
+      "prealign_attempted": false,
+      "prealign_accepted": true,
+      "iou_before": 0.7356376118445199,
+      "iou_after": 0.7356376118445199,
+      "max_ortho_err": 0.0,
+      "chip_shift_detected": false,
+      "head_a_counts": {
+        "Keep": 14,
+        "Flag": 2,
+        "Exclude": 3
+      },
+      "head_b1_counts": {
+        "Keep": 14,
+        "Flag": 0,
+        "Exclude": 5
+      },
+      "head_b2_counts": {
+        "Keep": 14,
+        "Flag": 0,
+        "Exclude": 5
+      },
+      "self_null_counts": {
+        "Keep": 13,
+        "Flag": 1,
+        "Exclude": 5
+      },
+      "runtime_sec": 6.89,
+      "log_norm_skip_ok": null,
+      "missing_expr_skip_ok": null
+    }
+  ]
+}

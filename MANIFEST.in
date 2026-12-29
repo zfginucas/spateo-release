@@ -5,6 +5,7 @@ include dev-requirements.txt
 include 3d-requirements.txt
 include win-requirements.txt
 include environment.yml
-recursive-include docs *.md *.rst *.txt
+recursive-include spateo/preprocessing/referee/models *.json
+recursive-include docs *.md *.rst *.txt *.json *.csv *.png *.pdf
 recursive-include skills *.md *.yaml *.py
 prune docs/_build

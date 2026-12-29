@@ -24,9 +24,11 @@ scientific-computation module.
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import math
 import re
+import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Optional, Sequence, Union
@@ -38,8 +40,55 @@ from scipy import ndimage, sparse
 from scipy.sparse import csgraph
 from scipy.spatial import ConvexHull, cKDTree, distance
 
+
+def _load_referee_subpackage():
+    """Load the sibling ``referee`` subpackage without forcing full ``spateo`` imports."""
+    if __package__:
+        from . import referee as _ref
+
+        return _ref
+    pkg_name = "_spateo_preprocessing_referee_standalone"
+    existing = sys.modules.get(pkg_name)
+    if existing is not None:
+        return existing
+    ref_dir = Path(__file__).resolve().parent / "referee"
+    spec = importlib.util.spec_from_file_location(
+        pkg_name,
+        ref_dir / "__init__.py",
+        submodule_search_locations=[str(ref_dir)],
+    )
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Unable to load referee subpackage from {ref_dir}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[pkg_name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+_referee = _load_referee_subpackage()
+BUNDLED_MODELS = _referee.BUNDLED_MODELS
+RESIDUAL_NAMES = _referee.RESIDUAL_NAMES
+PrealignReport = _referee.PrealignReport
+RefereeConfig = _referee.RefereeConfig
+RefereeEngine = _referee.RefereeEngine
+RefereeReport = _referee.RefereeReport
+RefereeSeriesResult = _referee.RefereeSeriesResult
+ReinsertionAdvice = _referee.ReinsertionAdvice
+SeriesData = _referee.SeriesData
+SeriesProfile = _referee.SeriesProfile
+SliceData = _referee.SliceData
+SliceVerdict = _referee.SliceVerdict
+StatCalibrator = _referee.StatCalibrator
+UtilityMLScorer = _referee.UtilityMLScorer
+adata_to_series_data = _referee.adata_to_series_data
+get_bundled_model_path = _referee.get_bundled_model_path
+h5ad_to_series_data = _referee.h5ad_to_series_data
+report_to_dataframe = _referee.report_to_dataframe
+run_slice_referee = _referee.run_slice_referee
+write_referee_outputs = _referee.write_referee_outputs
+
 EPS = np.finfo(float).eps
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "2.1"
 
 
 @dataclass
@@ -79,18 +128,24 @@ class SliceQCConfig:
         "mt:",
         "mitochondrion_genome",
     )
-    report_title: str = "Pre-alignment spatial slice quality control"
+    # Primary engine selection: Spateo-Referee v2.1 is the main-line default.
+    # Set engine="legacy_v3" to reproduce the historical local-window bilateral-v3 scorer only.
+    engine: str = "referee_v21"
+    referee_head: str = "utility_ml"  # "utility_ml" (v2.1 default) | "stat_calib" | "self_null"
+    referee_config: Optional[RefereeConfig] = None
+    report_title: str = "Pre-alignment spatial slice quality control (Spateo-Referee v2.1)"
 
 
 @dataclass
 class SliceSeriesResult:
-    """Calculated metrics, calls, display samples and provenance."""
+    """Calculated metrics, calls, display samples, Referee v2.1 report, and provenance."""
 
     metrics: pd.DataFrame
     point_samples: dict[str, dict[str, list[Any]]]
     provenance: dict[str, Any]
     profiles: Optional[np.ndarray] = None
     profile_genes: tuple[str, ...] = ()
+    referee_report: Optional[RefereeReport] = None
 
 
 @dataclass(frozen=True)
@@ -1816,9 +1871,69 @@ def scan_h5ad_series(
         selected_window = int(config.window)
         window_trials = [{"window": selected_window, "selected": True, "mode": "fixed"}]
     scored = _score_metrics(metrics, profiles, celltype_profiles, config, selected_window)
+    referee_report: Optional[RefereeReport] = None
+    engine_mode = str(getattr(config, "engine", "referee_v21")).lower()
+    if engine_mode not in {"referee_v21", "legacy_v3"}:
+        raise ValueError(f"Unsupported SliceQCConfig.engine={config.engine!r}; expected 'referee_v21' or 'legacy_v3'")
+
+    if engine_mode == "referee_v21":
+        ref_cfg = config.referee_config or RefereeConfig(decision_head=config.referee_head)
+        ref_series = h5ad_to_series_data(
+            paths,
+            sort_inputs=False,  # paths already sorted above according to sort_inputs
+            slice_key=slice_key,
+            spatial_key=spatial_key,
+            x_key=x_key,
+            y_key=y_key,
+            order_key=order_key,
+            layer=layer,
+            celltype_key=celltype_key,
+        )
+        # Align Referee slice order to scored["slice_id"] so row-level merge is exact
+        by_name = {sl.name: idx for idx, sl in enumerate(ref_series.slices)}
+        order_ids = scored["slice_id"].astype(str).tolist()
+        if len(by_name) == len(order_ids) and all(sid in by_name for sid in order_ids):
+            perm = [by_name[sid] for sid in order_ids]
+            ref_series.slices = [ref_series.slices[k] for k in perm]
+            if ref_series.hvg_pseudobulk is not None:
+                ref_series.hvg_pseudobulk = ref_series.hvg_pseudobulk[perm]
+
+        ref_engine = RefereeEngine(cfg=ref_cfg)
+        referee_report = ref_engine.evaluate_series(ref_series)
+        ref_df = report_to_dataframe(referee_report).set_index("slice_id")
+
+        # Map main-line Spateo-Referee v2.1 verdicts and diagnostics onto the metrics table in one concat
+        aligned_ref = ref_df.reindex(scored["slice_id"].astype(str))
+        ref_cols: dict[str, Any] = {
+            "legacy_recommendation": scored["recommendation"].to_numpy(),
+            "legacy_quality_anomaly_score": scored["quality_anomaly_score"].to_numpy(),
+            "legacy_reason": scored["reason"].to_numpy(),
+            "referee_verdict": aligned_ref["verdict"].to_numpy(),
+            "referee_damage_score": aligned_ref["damage_score"].to_numpy(dtype=float),
+            "referee_primary_dimension": aligned_ref["primary_dimension"].to_numpy(),
+            "referee_mask_frac": aligned_ref["mask_frac"].to_numpy(dtype=float),
+            "referee_n_masked_cells": aligned_ref["n_masked_cells"].to_numpy(dtype=int),
+            "referee_reinsertion_status": aligned_ref["reinsertion_status"].to_numpy(),
+            "referee_suggested_slot": aligned_ref["suggested_slot"].to_numpy(dtype=int),
+            "referee_notes": aligned_ref["notes"].to_numpy(),
+        }
+        for rname in RESIDUAL_NAMES:
+            ref_cols[f"referee_{rname}"] = aligned_ref[rname].to_numpy(dtype=float)
+
+        scored = pd.concat([scored, pd.DataFrame(ref_cols, index=scored.index)], axis=1)
+        scored["recommendation"] = aligned_ref["recommendation"].to_numpy()
+        scored["quality_anomaly_score"] = aligned_ref["quality_anomaly_score"].to_numpy(dtype=float)
+        scored["low_quality_flag"] = scored["recommendation"].eq("exclude")
+        scored["reason"] = aligned_ref["reason"].to_numpy()
+
     provenance = {
         "schema_version": SCHEMA_VERSION,
-        "method": "multi-domain local-window pre-alignment slice QC",
+        "method": (
+            "Spateo-Referee v2.1 (unified 3D prediction residual field + real-Spateo monotone utility)"
+            if engine_mode == "referee_v21"
+            else "multi-domain local-window pre-alignment slice QC (legacy_v3)"
+        ),
+        "engine": engine_mode,
         "config": _jsonable(asdict(config)),
         "selected_window": int(selected_window),
         "window_trials": _jsonable(window_trials),
@@ -1832,13 +1947,23 @@ def scan_h5ad_series(
             "Read depth, duplication and sequencing saturation are unavailable unless separately supplied."
         ),
         "recommendation_policy": {
-            "keep": "no corroborated local anomaly",
-            "review": "ambiguous, single-domain, partial-structure, or endpoint evidence",
-            "exclude": "strong expression evidence or corroborated multi-domain evidence",
+            "keep": "Keep: no corroborated 3D residual anomaly (retain unmodified for Spateo 3D reconstruction)",
+            "review": "Flag: localized lesion (use SpatialMask), biological continuity spike (use Stage 5 ReinsertionAdvisor), or moderate attenuation",
+            "exclude": "Exclude: severe collapse or corroborated multi-dimensional defect predicted to harm downstream Spateo 3D reconstruction",
             "automatic_deletion": False,
         },
     }
-    return SliceSeriesResult(scored, point_samples, provenance, profiles, profile_genes)
+    if referee_report is not None:
+        provenance["referee"] = _jsonable(
+            {
+                **referee_report.provenance,
+                "verdict_counts": referee_report.verdict_counts(),
+                "effective_aligned": referee_report.effective_aligned,
+                "chip_shift_detected": referee_report.chip_shift_detected,
+                "prealign": asdict(referee_report.prealign_report),
+            }
+        )
+    return SliceSeriesResult(scored, point_samples, provenance, profiles, profile_genes, referee_report=referee_report)
 
 
 def calculate_slice_quality(

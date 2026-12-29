@@ -1,6 +1,74 @@
-# Serial-slice quality control
+# Serial-slice quality control (Spateo-Referee v2.1)
 
-## Position in the workflow
+## Main-line engine: Spateo-Referee v2.1
+
+As of **Spateo-Referee v2.1**, the main-line pre-alignment serial-slice QC engine in
+`spateo.preprocessing.slice_quality` (backed by `spateo.preprocessing.referee`) replaces
+ad-hoc rule thresholds with a unified 6-stage pipeline:
+
+1. **Stage 0 (Modality profiling)**: detects `raw_counts` / `log_norm` / `missing` (geometry-only),
+   effective cell-type count, raw alignment (`IoU >= 0.70`), regular lattice grids, non-uniform Δz,
+   and multi-chip boundaries; incompatible channels are explicitly skipped without silent NaNs.
+2. **Stage 1 (Coordinate-invariant coarse screen)**: isolates empty slices (`N < 5`), extreme capture
+   collapse (`E_floor`), severe fragmentation, and strong misordering spikes prior to alignment.
+3. **Stage 2 (Pure rigid O(2) pre-alignment)**: 72-pose coarse sweep + truncated ICP/Kabsch SVD
+   (`||R^T R - I||_F < 1e-5`, zero area/hole/density distortion), including isolated rotated-slice
+   rescue inside aligned stacks and automatic fallback to coordinate-invariant mode if `IoU < 0.70`.
+4. **Stage 3 (Multi-scale 3D prediction residual fields + Siegel 50% trend)**: decoupled geometry
+   (`pool_geom`, 2-pass freeze) and expression (`pool_expr`, up to 6-pass outside-in peeling) pools
+   with 50%-breakdown Siegel local linear trend + cross-chip step protection, yielding a 12-dim
+   dimensionless residual vector `r_i >= 0` and cell-level `SpatialMask` indices.
+5. **Stage 4 (Real-Spateo 3D utility monotone logistic head — bundled v2.1 default)**: 16-parameter
+   strictly monotone logistic regression (`w_j >= 0`, frozen thresholds `0.551 / 0.438`) trained solely
+   on 644 real `st.align.morpho_align` 3D reconstruction utility trials on Pool A (18 series),
+   with bundled `stat_calib` (zero-training Šidák calibrator) and `self_null` alternatives.
+6. **Stage 5 (Reinsertion advisor)**: `O(S)` biological path-energy triage distinguishing misordered
+   healthy slices (`LIKELY_MISORDERED` + suggested slot) from foreign contamination (`83.3%–87.8%`
+   accuracy on Pool B).
+
+### Verified v2.1 benchmark highlights (8/8 zero-leakage audit PASS)
+
+- **Pool B (71 held-out series, 1,355 controlled trials)**: compound defect recall `76.9%` (`96.9%` incl.
+  Flag vs. `21.5% / 69.2%` zero-training stat baseline), hard-negative specificity `99.5%`, exact
+  neighbor collateral exclusion `0.085%`, realized 3D gain `+0.205`.
+- **Pool C (3 unseen external platforms — Open-ST 1.10M cells, Allen ABCA-2 MERFISH `log_norm`,
+  Maynard DLPFC 4-slice Visium)**: #1 safe realized 3D gain `+0.241` (`Open-ST +0.298`, `Visium +0.267`
+  at `100%` specificity, `MERFISH` `100%` compound recall).
+- **Wild real-data validation**: held-out Mouse Heart E11.5 expert GT (`n = 15`) `80.0%` accuracy
+  (`Head B1`, κ = `+0.471`) / `93.3%` (`Head B2`, κ = `+0.762`); real `st.align.morpho_align`
+  wild stacks reduce alignment distance by `-15.2%` (`Heart E11.5`) and `-12.4%` (`Zebrafish zf10`,
+  `P10 +11.0 pp`) with `14/14` zero false exclusions on `Marmoset1` poles and `Human CS13` multi-chip.
+- **CPU throughput**: `0.96 s` for a 450k-cell cerebellum slice, `3.82 s` for 1.57M-cell ABCA-3.
+
+See the Chinese summary in [spateo_referee_v21_zh.md](spateo_referee_v21_zh.md) and the full archived
+validation suite, figures, JSON metrics, and 17-page slide deck in `docs/technicals/spateo_referee_v21/`.
+
+### Quickstart (Spateo-Referee v2.1)
+
+```python
+import spateo as st
+
+# Direct Spateo-Referee v2.1 entry point (default bundled real-Spateo monotone logistic model)
+result = st.pp.run_slice_referee(
+    adata,
+    slice_key="slice_id",
+    spatial_key="spatial",
+    layer="counts",
+)
+st.pp.write_referee_outputs(result, "referee_v21_outputs")
+
+# Backward-compatible entry point (now runs Spateo-Referee v2.1 by default via engine="referee_v21")
+metrics = st.pp.calculate_slice_quality(
+    adata,
+    slice_key="slice_id",
+    spatial_key="spatial",
+    layer="counts",
+)
+```
+
+---
+
+## Position in the workflow (and legacy bilateral-v3 compatibility)
 
 Serial-slice quality control is an optional preprocessing step after spatial
 I/O and before alignment:

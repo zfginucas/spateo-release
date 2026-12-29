@@ -45,6 +45,7 @@ Spateo, whole embryo 3D spatial transcriptomics, 3D reconstruction, Stereo-seq, 
 * <p align="justify"> Spateo brings in the concept of the “morphometric vector field” that predicts migration paths for each cell within an organ in a 3D fashion and reveals principles of cell migration by exploring various differential geometry quantities. </p
 
 ## News
+* Dec/29/2026: **Spateo-Referee v2.1** is now the main-line pre-alignment 3D serial-slice QC engine (`st.pp.run_slice_referee` and default `st.pp.calculate_slice_quality`), combining a unified multi-scale 3D prediction residual field, pure rigid O(2) pre-alignment, Siegel 50% pole-preserving trend peeling, and a bundled 16-parameter strictly monotone logistic scorer trained on 644 real `morpho_align` 3D utility trials. Full validation metrics, figures, and report live in `docs/technicals/spateo_referee_v21/`.
 * Aug/31/2026: Spateo no longer depends on Dynamo; graph construction, spatial sampling, normalization, sparse morphometric vector fields, differential geometry, and trajectory integration now use a native runtime.
 * Aug/31/2026: Spatial IO and preprocessing are now unified under `spateo.io` and `spateo.pp`, with automatic Atera/Xenium/Visium detection and a reproducible Python 3.10-3.12 environment.
 * Sep/09/2026: Optional post-I/O serial-slice QC now supports one or many isolated datasets, multiscale evidence, and audited two-stage keep/exclude decisions before alignment.
@@ -117,6 +118,19 @@ result = st.io.read_spatial("/path/to/dataset")
 print(result.status)
 adata = result.adata  # Exactly one complete input; inspect result.datasets for collections.
 ```
+
+## Pre-alignment 3D serial-slice quality control (Spateo-Referee v2.1)
+
+```python
+import spateo as st
+
+# Main-line Spateo-Referee v2.1 (bundled real-Spateo monotone logistic model, CPU-only)
+qc = st.pp.run_slice_referee(adata, slice_key="slice_id", spatial_key="spatial", layer="counts")
+print(qc.metrics[["slice_id", "verdict", "damage_score", "primary_dimension", "reason"]])
+st.pp.write_referee_outputs(qc, "referee_qc_outputs")
+```
+
+See [docs/technicals/serial_slice_quality_control.md](docs/technicals/serial_slice_quality_control.md), [docs/technicals/spateo_referee_v21_zh.md](docs/technicals/spateo_referee_v21_zh.md), and [docs/technicals/spateo_referee_v21/](docs/technicals/spateo_referee_v21/) for architecture details, Pool A/B/C zero-leakage benchmarks, real `morpho_align` 3D validation, figures, and the full PDF report.
 
 The new entry point validates core file structures, identifiers and coordinates,
 keeps distinct samples/resolutions as named results, and reports failures or
