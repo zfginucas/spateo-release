@@ -30,17 +30,17 @@ class SliceRaster:
     """Per-slice rasterized fields and topological masks on a GridSpec."""
 
     grid: GridSpec
-    counts: np.ndarray          # (nx, ny) int32 cell counts per bin
-    log_density: np.ndarray     # (nx, ny) float32 log2(counts + 1)
-    log_umi_med: np.ndarray     # (nx, ny) float32 median log2(umi + 1), NaN where count < 3
-    silhouette: np.ndarray      # (nx, ny) bool solid tissue mask A_i
-    holes: np.ndarray           # (nx, ny) bool enclosed interior void mask H_i
-    cell_ix: np.ndarray         # (N,) int32 grid x index per cell (-1 if outside)
-    cell_iy: np.ndarray         # (N,) int32 grid y index per cell (-1 if outside)
-    area_phys: float            # physical area of A_i in coordinate^2 units
-    n_cc: int                   # number of significant (>=1%) connected components
-    main_cc_frac: float         # fraction of A_i in the largest connected component
-    hole_ratio: float           # |H_i| / (|A_i| + |H_i|)
+    counts: np.ndarray  # (nx, ny) int32 cell counts per bin
+    log_density: np.ndarray  # (nx, ny) float32 log2(counts + 1)
+    log_umi_med: np.ndarray  # (nx, ny) float32 median log2(umi + 1), NaN where count < 3
+    silhouette: np.ndarray  # (nx, ny) bool solid tissue mask A_i
+    holes: np.ndarray  # (nx, ny) bool enclosed interior void mask H_i
+    cell_ix: np.ndarray  # (N,) int32 grid x index per cell (-1 if outside)
+    cell_iy: np.ndarray  # (N,) int32 grid y index per cell (-1 if outside)
+    area_phys: float  # physical area of A_i in coordinate^2 units
+    n_cc: int  # number of significant (>=1%) connected components
+    main_cc_frac: float  # fraction of A_i in the largest connected component
+    hole_ratio: float  # |H_i| / (|A_i| + |H_i|)
 
 
 def _deterministic_subsample(coords: np.ndarray, max_n: int, seed: int = 42) -> np.ndarray:
@@ -104,7 +104,7 @@ def compute_k_density(
     qpts = _deterministic_subsample(pts, max_query, seed=seed)
     dists, _ = tree.query(qpts, k=k_eff + 1, workers=1)
     rk = dists[:, -1]
-    area = np.pi * (rk ** 2) + 1e-12
+    area = np.pi * (rk**2) + 1e-12
     dens = np.log2(float(k_eff) / area)
     return float(np.median(dens))
 
@@ -196,7 +196,7 @@ def _extract_silhouette_and_holes(
     struct_4 = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dtype=int)
     bg_lbl, _ = ndimage.label(padded, structure=struct_4)
     ext_label = bg_lbl[0, 0]
-    ext_bg = (bg_lbl[1:-1, 1:-1] == ext_label)
+    ext_bg = bg_lbl[1:-1, 1:-1] == ext_label
     holes = inv & (~ext_bg)
     return silhouette, holes, n_cc, main_cc_frac
 
@@ -257,7 +257,7 @@ def rasterize_slice(
     silhouette, holes, n_cc, main_cc_frac = _extract_silhouette_and_holes(counts >= 1)
     n_sil = int(silhouette.sum())
     n_hol = int(holes.sum())
-    area_phys = float(n_sil) * (grid.dg ** 2)
+    area_phys = float(n_sil) * (grid.dg**2)
     hole_ratio = float(n_hol / (n_sil + n_hol + 1e-12)) if n_sil > 0 else 0.0
 
     return SliceRaster(

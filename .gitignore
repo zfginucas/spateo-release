@@ -17,6 +17,8 @@ figures/
 scripts/
 !skills/setup-spateo-environment/scripts/
 !skills/setup-spateo-environment/scripts/verify_environment.py
+!skills/spateo-referee-qc/scripts/
+!skills/spateo-referee-qc/scripts/build_referee_viewer.py
 benchmarking/
 debug/
 integral_seq/

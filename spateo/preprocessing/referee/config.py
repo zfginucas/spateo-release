@@ -8,7 +8,6 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-
 _MODELS_DIR = Path(__file__).resolve().parent / "models"
 BUNDLED_MODELS: Dict[str, str] = {
     "utility_ml": "head_b1_v21_spateo_logistic.json",
@@ -27,18 +26,18 @@ def get_bundled_model_path(head: str = "utility_ml") -> str:
 
 
 RESIDUAL_NAMES: Tuple[str, ...] = (
-    "r_cap_glob",      # 0: cell-type adjusted global capture attenuation (local window)
-    "r_cap_trend",     # 1: global capture dip below smooth z-trend
-    "r_cap_loc",       # 2: localized low-capture connected area fraction (post ±5 shield)
-    "r_dens_glob",     # 3: k=30 kernel density / count attenuation (local window)
-    "r_dens_trend",    # 4: global density dip below smooth z-trend
-    "r_thin_loc",      # 5: localized thinning connected area fraction (Flag+Mask only)
+    "r_cap_glob",  # 0: cell-type adjusted global capture attenuation (local window)
+    "r_cap_trend",  # 1: global capture dip below smooth z-trend
+    "r_cap_loc",  # 2: localized low-capture connected area fraction (post ±5 shield)
+    "r_dens_glob",  # 3: k=30 kernel density / count attenuation (local window)
+    "r_dens_trend",  # 4: global density dip below smooth z-trend
+    "r_thin_loc",  # 5: localized thinning connected area fraction (Flag+Mask only)
     "r_miss_or_area",  # 6: aligned intersection missing ratio / unaligned area drop
-    "r_area_trend",    # 7: global area dip below smooth z-trend
-    "r_hole_iso",      # 8: isolated interior hole ratio inside flanking solid intersection
-    "r_frag",          # 9: connected-component fragmentation increase
-    "r_hole_tot",      # 10: total interior hole area ratio increase
-    "r_cont_spike",    # 11: locality-ratio-gated continuity spike max(d_js, d_cos)
+    "r_area_trend",  # 7: global area dip below smooth z-trend
+    "r_hole_iso",  # 8: isolated interior hole ratio inside flanking solid intersection
+    "r_frag",  # 9: connected-component fragmentation increase
+    "r_hole_tot",  # 10: total interior hole area ratio increase
+    "r_cont_spike",  # 11: locality-ratio-gated continuity spike max(d_js, d_cos)
 )
 
 # Indices that are eligible to trigger Exclude (r_thin_loc [5], r_hole_tot [10], and r_cont_spike [11]
@@ -169,13 +168,13 @@ class SliceVerdict:
     slice_name: str
     verdict: str  # "Keep" | "Flag" | "Exclude"
     primary_dimension: str  # "E" | "D" | "M" | "C" | "NONE"
-    residual_vec: List[float]        # length 12, aligned with RESIDUAL_NAMES
-    active_mask: List[bool]          # length 12
-    status_codes: Dict[str, str]     # RESIDUAL_NAMES -> PASS/FLAG/EXCLUDE/INFO/SKIP_*/ENDPOINT_EXEMPT
+    residual_vec: List[float]  # length 12, aligned with RESIDUAL_NAMES
+    active_mask: List[bool]  # length 12
+    status_codes: Dict[str, str]  # RESIDUAL_NAMES -> PASS/FLAG/EXCLUDE/INFO/SKIP_*/ENDPOINT_EXEMPT
     thr_flag: Dict[str, Optional[float]]
     thr_excl: Dict[str, Optional[float]]
-    damage_score: float = 0.0        # unified continuous severity / predicted utility damage
-    mask_frac: float = 0.0           # fraction of cells masked (Flag+Mask)
+    damage_score: float = 0.0  # unified continuous severity / predicted utility damage
+    mask_frac: float = 0.0  # fraction of cells masked (Flag+Mask)
     spatial_mask_indices: Optional[List[int]] = None  # indices of masked cells if any
     reinsertion_advice: Optional[ReinsertionAdvice] = None
     notes: List[str] = field(default_factory=list)

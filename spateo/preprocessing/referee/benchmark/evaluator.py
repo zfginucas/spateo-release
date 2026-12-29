@@ -11,7 +11,12 @@ import numpy as np
 
 from ..config import RefereeConfig, RefereeReport
 from ..engine import RefereeEngine
-from ..geometry import build_local_grid, compute_k_density, estimate_slice_spacing, rasterize_slice
+from ..geometry import (
+    build_local_grid,
+    compute_k_density,
+    estimate_slice_spacing,
+    rasterize_slice,
+)
 from ..io_profile import SeriesData
 
 

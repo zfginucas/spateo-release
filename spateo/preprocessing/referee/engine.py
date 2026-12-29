@@ -22,7 +22,11 @@ from .head_stat import StatCalibrator, compute_stat_thresholds, score_slice_stat
 from .head_utility_ml import UtilityMLScorer, score_series_utility_ml
 from .io_profile import SeriesData, profile_series
 from .reinsertion import advise_reinsertion, build_bio_distance_matrix
-from .residual_field import ResidualEvalOutput, evaluate_residuals, precompute_primitives
+from .residual_field import (
+    ResidualEvalOutput,
+    evaluate_residuals,
+    precompute_primitives,
+)
 from .rigid_prealign import run_rigid_prealign
 
 
@@ -103,7 +107,9 @@ class RefereeEngine:
 
         for g_pass in range(2):
             eval_g = evaluate_residuals(
-                series, prim, profile,
+                series,
+                prim,
+                profile,
                 pool_geom=pool_geom,
                 pool_expr=pool_expr_init,
                 pool_cont=pool_geom,
@@ -146,7 +152,9 @@ class RefereeEngine:
             expr_passes_used = e_pass
             pool_cont_cur = sorted(set(pool_expr) & set(pool_geom))
             eval_e = evaluate_residuals(
-                series, prim, profile,
+                series,
+                prim,
+                profile,
                 pool_geom=pool_geom,
                 pool_expr=pool_expr,
                 pool_cont=pool_cont_cur,
@@ -179,7 +187,9 @@ class RefereeEngine:
         # Final continuity evaluation strictly on pool_cont = pool_expr ∩ pool_geom
         pool_cont_final = sorted(set(pool_expr) & set(pool_geom))
         eval_final = evaluate_residuals(
-            series, prim, profile,
+            series,
+            prim,
+            profile,
             pool_geom=pool_geom,
             pool_expr=pool_expr,
             pool_cont=pool_cont_final,
@@ -195,17 +205,13 @@ class RefereeEngine:
         if cfg.decision_head == "utility_ml" and self.ml_scorer is not None:
             scored = score_series_utility_ml(eval_final, prim, self.ml_scorer, thr_x_fin, thr_f_fin)
         else:
-            scored = [
-                score_slice_stat(i, eval_final, thr_x_fin[i], thr_f_fin[i])
-                for i in range(S)
-            ]
+            scored = [score_slice_stat(i, eval_final, thr_x_fin[i], thr_f_fin[i]) for i in range(S)]
 
         # ------------------------------------------------------------------
         # Stage 5: SpatialMask synthesis & Post-QC ReinsertionAdvisor (for C-Flags)
         # ------------------------------------------------------------------
         need_reinsert = cfg.enable_reinsertion_advisor and any(
-            (v == "Flag") and (st.get("r_cont_spike") == "FLAG")
-            for v, _, _, st in scored
+            (v == "Flag") and (st.get("r_cont_spike") == "FLAG") for v, _, _, st in scored
         )
         bio_D = build_bio_distance_matrix(prim) if need_reinsert else None
 

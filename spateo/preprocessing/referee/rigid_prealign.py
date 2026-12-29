@@ -158,7 +158,10 @@ def _refine_rigid_icp(
         # Keep the same chirality branch as R_init during refinement
         if (not allow_reflection) or (np.linalg.det(R_new) * det_init < 0):
             # Re-solve preserving branch
-            U, _, Vt = np.linalg.svd(((src_c[inliers] - np.average(src_c[inliers], axis=0, weights=w)) * (w / w.sum())[:, None]).T @ (dst_c[nn_idx[inliers]] - np.average(dst_c[nn_idx[inliers]], axis=0, weights=w)))
+            U, _, Vt = np.linalg.svd(
+                ((src_c[inliers] - np.average(src_c[inliers], axis=0, weights=w)) * (w / w.sum())[:, None]).T
+                @ (dst_c[nn_idx[inliers]] - np.average(dst_c[nn_idx[inliers]], axis=0, weights=w))
+            )
             R_cand = Vt.T @ U.T
             if np.linalg.det(R_cand) * det_init < 0:
                 Vt[-1, :] *= -1.0
@@ -311,28 +314,49 @@ def run_rigid_prealign(
             for i in range(1, series.n_slices - 1):
                 if len(orig_coords[i]) < 50 or len(orig_coords[i - 1]) < 30 or len(orig_coords[i + 1]) < 30:
                     continue
-                iou_l = _pair_iou(orig_coords[i - 1], orig_coords[i], profile.char_spacing_h, cfg.grid_min_res, cfg.grid_max_res)
-                iou_r = _pair_iou(orig_coords[i], orig_coords[i + 1], profile.char_spacing_h, cfg.grid_min_res, cfg.grid_max_res)
+                iou_l = _pair_iou(
+                    orig_coords[i - 1], orig_coords[i], profile.char_spacing_h, cfg.grid_min_res, cfg.grid_max_res
+                )
+                iou_r = _pair_iou(
+                    orig_coords[i], orig_coords[i + 1], profile.char_spacing_h, cfg.grid_min_res, cfg.grid_max_res
+                )
                 if iou_l >= 0.45 or iou_r >= 0.45:
                     continue
-                iou_skip = _pair_iou(orig_coords[i - 1], orig_coords[i + 1], profile.char_spacing_h, cfg.grid_min_res, cfg.grid_max_res)
+                iou_skip = _pair_iou(
+                    orig_coords[i - 1], orig_coords[i + 1], profile.char_spacing_h, cfg.grid_min_res, cfg.grid_max_res
+                )
                 if iou_skip < 0.55:
                     continue
-                ci, fi = _extract_landmarks(series.slices[i], n_vocab, max_m=cfg.prealign_max_landmarks, seed=cfg.random_seed + i)
-                cl, fl = _extract_landmarks(series.slices[i - 1], n_vocab, max_m=cfg.prealign_max_landmarks // 2, seed=cfg.random_seed + i - 1)
-                cr, fr = _extract_landmarks(series.slices[i + 1], n_vocab, max_m=cfg.prealign_max_landmarks // 2, seed=cfg.random_seed + i + 1)
+                ci, fi = _extract_landmarks(
+                    series.slices[i], n_vocab, max_m=cfg.prealign_max_landmarks, seed=cfg.random_seed + i
+                )
+                cl, fl = _extract_landmarks(
+                    series.slices[i - 1], n_vocab, max_m=cfg.prealign_max_landmarks // 2, seed=cfg.random_seed + i - 1
+                )
+                cr, fr = _extract_landmarks(
+                    series.slices[i + 1], n_vocab, max_m=cfg.prealign_max_landmarks // 2, seed=cfg.random_seed + i + 1
+                )
                 dst_c = np.vstack([cl, cr])
-                dst_f = np.vstack([fl, fr]) if (fl is not None and fr is not None and fl.shape[1] == fr.shape[1]) else None
+                dst_f = (
+                    np.vstack([fl, fr]) if (fl is not None and fr is not None and fl.shape[1] == fr.shape[1]) else None
+                )
                 Ri, ti = align_pair_rigid_o2(
-                    ci, dst_c, fi, dst_f,
+                    ci,
+                    dst_c,
+                    fi,
+                    dst_f,
                     allow_reflection=cfg.prealign_allow_reflection,
                     use_fgw=False,
                     seed=cfg.random_seed + i,
                 )
                 ortho_err = float(np.linalg.norm(Ri.T @ Ri - np.eye(2), ord="fro"))
                 cand_c = (orig_coords[i].astype(np.float64) @ Ri.T + ti).astype(np.float32)
-                iou_l_new = _pair_iou(orig_coords[i - 1], cand_c, profile.char_spacing_h, cfg.grid_min_res, cfg.grid_max_res)
-                iou_r_new = _pair_iou(cand_c, orig_coords[i + 1], profile.char_spacing_h, cfg.grid_min_res, cfg.grid_max_res)
+                iou_l_new = _pair_iou(
+                    orig_coords[i - 1], cand_c, profile.char_spacing_h, cfg.grid_min_res, cfg.grid_max_res
+                )
+                iou_r_new = _pair_iou(
+                    cand_c, orig_coords[i + 1], profile.char_spacing_h, cfg.grid_min_res, cfg.grid_max_res
+                )
                 iou_before = 0.5 * (iou_l + iou_r)
                 iou_after = 0.5 * (iou_l_new + iou_r_new)
                 if ortho_err < 1e-5 and iou_after >= max(0.65, iou_before + 0.25):
@@ -444,7 +468,11 @@ def run_rigid_prealign(
             dst_both = np.vstack([dst_p, dst_n])
             f_both = (
                 np.vstack([lm_feats[prev_i], lm_feats[next_i]])
-                if (lm_feats[prev_i] is not None and lm_feats[next_i] is not None and lm_feats[prev_i].shape[1] == lm_feats[next_i].shape[1])
+                if (
+                    lm_feats[prev_i] is not None
+                    and lm_feats[next_i] is not None
+                    and lm_feats[prev_i].shape[1] == lm_feats[next_i].shape[1]
+                )
                 else None
             )
             R0, t0 = transforms[curr_i]
@@ -452,8 +480,16 @@ def run_rigid_prealign(
             mu_b = np.median(dst_both, axis=0)
             sc_b = max(float(np.percentile(np.linalg.norm(dst_both - mu_b, axis=1), 75)), 1e-6)
             Rr, tr = _refine_rigid_icp(
-                lm_coords[curr_i], dst_both, tree_b, R0, t0, sc_b,
-                lm_feats[curr_i], f_both, allow_reflection=cfg.prealign_allow_reflection, n_iters=10,
+                lm_coords[curr_i],
+                dst_both,
+                tree_b,
+                R0,
+                t0,
+                sc_b,
+                lm_feats[curr_i],
+                f_both,
+                allow_reflection=cfg.prealign_allow_reflection,
+                n_iters=10,
             )
             transforms[curr_i] = (Rr, tr)
 
@@ -465,8 +501,18 @@ def run_rigid_prealign(
         nearest = int(surv_arr[np.argmin(np.abs(surv_arr - i))])
         R_n, t_n = transforms[nearest]
         dst_aligned = lm_coords[nearest] @ R_n.T + t_n
-        ci, fi = _extract_landmarks(series.slices[i], n_vocab, max_m=min(600, cfg.prealign_max_landmarks), seed=cfg.random_seed + i)
-        Ri, ti = align_pair_rigid_o2(ci, dst_aligned, fi, lm_feats[nearest], allow_reflection=cfg.prealign_allow_reflection, use_fgw=False, seed=cfg.random_seed + i)
+        ci, fi = _extract_landmarks(
+            series.slices[i], n_vocab, max_m=min(600, cfg.prealign_max_landmarks), seed=cfg.random_seed + i
+        )
+        Ri, ti = align_pair_rigid_o2(
+            ci,
+            dst_aligned,
+            fi,
+            lm_feats[nearest],
+            allow_reflection=cfg.prealign_allow_reflection,
+            use_fgw=False,
+            seed=cfg.random_seed + i,
+        )
         transforms[i] = (Ri, ti)
 
     # Apply transforms to build read-only aligned_preview coordinates
@@ -495,9 +541,7 @@ def run_rigid_prealign(
     med_iou_after, spread_after, _, _ = compute_alignment_metrics(
         surv_preview, char_h=profile.char_spacing_h, min_res=cfg.grid_min_res, max_res=cfg.grid_max_res
     )
-    accepted = bool(
-        (med_iou_after >= cfg.align_iou_threshold) and (spread_after <= cfg.align_spread_threshold)
-    )
+    accepted = bool((med_iou_after >= cfg.align_iou_threshold) and (spread_after <= cfg.align_spread_threshold))
 
     if accepted:
         return preview_coords, PrealignReport(

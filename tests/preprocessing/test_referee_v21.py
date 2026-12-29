@@ -42,6 +42,7 @@ SliceData = _ref.SliceData
 StatCalibrator = _ref.StatCalibrator
 UtilityMLScorer = _ref.UtilityMLScorer
 adata_to_series_data = _ref.adata_to_series_data
+apply_referee_actions = _ref.apply_referee_actions
 fit_utility_ml_scorer = _ref.fit_utility_ml_scorer
 get_bundled_model_path = _ref.get_bundled_model_path
 run_slice_referee = _ref.run_slice_referee
@@ -367,20 +368,54 @@ def test_v21_natural_organ_pole_taper_and_isolated_rigid_rescue() -> None:
     z = np.arange(S, dtype=np.float64) * 10.0
     y_clean = np.array(
         [
-            9.8, 10.7, 11.5, 12.2, 12.7, 13.0, 13.2, 13.3, 13.4, 13.5, 13.5,
-            13.6, 13.6, 13.6, 13.6, 13.6, 13.5, 13.5, 13.4, 13.3, 13.2, 13.1,
-            13.0, 12.9, 12.8, 12.6, 12.4, 12.1, 11.7, 11.2, 10.6, 9.9, 9.1,
+            9.8,
+            10.7,
+            11.5,
+            12.2,
+            12.7,
+            13.0,
+            13.2,
+            13.3,
+            13.4,
+            13.5,
+            13.5,
+            13.6,
+            13.6,
+            13.6,
+            13.6,
+            13.6,
+            13.5,
+            13.5,
+            13.4,
+            13.3,
+            13.2,
+            13.1,
+            13.0,
+            12.9,
+            12.8,
+            12.6,
+            12.4,
+            12.1,
+            11.7,
+            11.2,
+            10.6,
+            9.9,
+            9.1,
         ],
         dtype=np.float64,
     )
     pool = np.ones(S, dtype=bool)
     chips = ["C0"] * S
-    dip_clean, _, _ = compute_smooth_trend_dip(z, y_clean, pool, chips, bandwidth_frac=0.40, min_window=11, allow_pole_taper=True)
+    dip_clean, _, _ = compute_smooth_trend_dip(
+        z, y_clean, pool, chips, bandwidth_frac=0.40, min_window=11, allow_pole_taper=True
+    )
     assert float(np.max(dip_clean)) < 0.65
 
     y_bad2 = y_clean.copy()
     y_bad2[1] -= 2.5
-    dip_bad2, _, _ = compute_smooth_trend_dip(z, y_bad2, pool, chips, bandwidth_frac=0.40, min_window=11, allow_pole_taper=True)
+    dip_bad2, _, _ = compute_smooth_trend_dip(
+        z, y_bad2, pool, chips, bandwidth_frac=0.40, min_window=11, allow_pole_taper=True
+    )
     assert dip_bad2[1] > 1.5
 
     ser = make_synthetic_organ(n_slices=12, n_cells=1200, seed=123)
@@ -392,7 +427,9 @@ def test_v21_natural_organ_pole_taper_and_isolated_rigid_rescue() -> None:
     R90 = np.array([[0.0, -1.0], [1.0, 0.0]], dtype=np.float32)
     ser_rot.slices[6].coords = (c6 - mu) @ R90.T + mu
 
-    rep_rot = RefereeEngine(RefereeConfig(decision_head="utility_ml", enable_rigid_prealign=True)).evaluate_series(ser_rot)
+    rep_rot = RefereeEngine(RefereeConfig(decision_head="utility_ml", enable_rigid_prealign=True)).evaluate_series(
+        ser_rot
+    )
     assert 6 in rep_rot.prealign_report.recovered_isolated_slices
     assert rep_rot.prealign_report.max_orthogonality_err < 1e-5
     assert rep_rot.slice_verdicts[6].verdict != "Exclude"
@@ -483,3 +520,94 @@ def test_large_slice_speed_budget() -> None:
     _ = rasterize_slice(coords, g, total_counts=tc)
     _ = compute_k_density(coords, k=30, max_query=25000)
     assert (time.time() - t0) < 2.0
+
+
+def test_apply_referee_actions_short_sparse_guard_and_handoff() -> None:
+    """Verify apply_referee_actions filters Exclude, guards short/sparse stacks, and emits morpho_align slices."""
+    adata = make_synthetic_adata(n_slices=10, n_cells=280, seed=23)
+    sl_arr = adata.obs["slice_id"].astype(str).to_numpy()
+    xy = np.asarray(adata.obsm["spatial"])
+    # Corrupt 4 out of 10 slices (>25%): S02/S03/S04/S05 lose right 60% -> soft excludes on a short S=10 stack
+    drop = np.isin(sl_arr, ["S02", "S03", "S04", "S05"]) & (xy[:, 0] > -4.0)
+    adata_short_bad = adata[~drop].copy()
+    orig_n = adata_short_bad.n_obs
+
+    res = run_slice_referee(adata_short_bad, slice_key="slice_id", spatial_key="spatial", layer="counts")
+    assert res.report.verdict_counts()["Exclude"] >= 3
+
+    # With protect_short_sparse=True (default): at most floor(0.25 * 10) = 2 soft excludes allowed -> >= 8 slices kept!
+    applied = apply_referee_actions(
+        adata_short_bad,
+        res,
+        slice_key="slice_id",
+        protect_short_sparse=True,
+        min_keep_slices=8,
+        max_exclude_frac=0.25,
+        mask_mode="obs_flag",
+        split_slices=True,
+    )
+    assert adata_short_bad.n_obs == orig_n  # strictly non-destructive to caller's adata
+    assert len(applied.kept_slices) >= 8
+    assert len(applied.slices) == len(applied.kept_slices)
+    assert len(applied.short_sparse_protected_slices) >= 1
+    assert "referee_masked" in applied.adata.obs
+    assert "spateo_referee_actions" in applied.adata.uns
+
+    # With protect_short_sparse=False: all Exclude verdicts are removed
+    applied_unprotected = apply_referee_actions(
+        adata_short_bad,
+        res,
+        slice_key="slice_id",
+        protect_short_sparse=False,
+        split_slices=True,
+    )
+    assert len(applied_unprotected.excluded_slices) == res.report.verdict_counts()["Exclude"]
+    assert len(applied_unprotected.short_sparse_protected_slices) == 0
+
+
+def test_cli_and_interactive_html_viewer_end_to_end() -> None:
+    """Verify display payload, companion HTML viewer skill, and CLI entrypoint end-to-end."""
+    adata = make_synthetic_adata(n_slices=10, n_cells=220, seed=29)
+    sl_arr = adata.obs["slice_id"].astype(str).to_numpy()
+    xy = np.asarray(adata.obsm["spatial"])
+    drop = (sl_arr == "S05") & (xy[:, 0] > -4.0)
+    adata_bad = adata[~drop].copy()
+
+    viewer_script = (
+        Path(__file__).resolve().parents[2] / "skills" / "spateo-referee-qc" / "scripts" / "build_referee_viewer.py"
+    )
+    assert viewer_script.exists()
+    spec = importlib.util.spec_from_file_location("_test_referee_viewer_mod", viewer_script)
+    assert spec is not None and spec.loader is not None
+    viewer_mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(viewer_mod)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        h5_path = Path(tmp) / "demo_stack.h5ad"
+        out_dir = Path(tmp) / "qc_out"
+        adata_bad.write_h5ad(h5_path)
+
+        res = run_slice_referee(h5_path, slice_key="slice_id", spatial_key="spatial", layer="counts")
+        files = write_referee_outputs(res, out_dir, write_masks=True, write_display_payload=True)
+        assert Path(files["display_payload"]).exists()
+
+        html_out = viewer_mod.build_viewer_from_dir(out_dir, out_dir / "report.html", title="Demo Heart QC")
+        html_text = html_out.read_text(encoding="utf-8")
+        assert "Demo Heart QC" in html_text
+        assert "referee-payload" in html_text
+        assert "S05" in html_text
+        assert "r_miss_or_area" in html_text
+
+        # Also test CLI main() directly with --html and --apply-actions
+        cli_path = Path(__file__).resolve().parents[2] / "spateo" / "preprocessing" / "referee" / "__main__.py"
+        cli_spec = importlib.util.spec_from_file_location(f"{_ref.__name__}.__main__", cli_path)
+        assert cli_spec is not None and cli_spec.loader is not None
+        cli_mod = importlib.util.module_from_spec(cli_spec)
+        cli_spec.loader.exec_module(cli_mod)
+        cli_out = Path(tmp) / "cli_out"
+        rc = cli_mod.main([str(h5_path), "-o", str(cli_out), "--head", "utility_ml", "--html", "--apply-actions"])
+        assert rc == 0
+        assert (cli_out / "referee_verdicts.csv").exists()
+        assert (cli_out / "referee_display_payload.json").exists()
+        assert (cli_out / "spateo_referee_report.html").exists()
+        assert (cli_out / "referee_cleaned.h5ad").exists()

@@ -33,20 +33,20 @@ class PrecomputedSlicePrimitives:
     effective_aligned: bool
     grid_common: Optional[GridSpec]
     rasters: List[SliceRaster]
-    n_cells: np.ndarray            # (S,) int64
-    q75_global: np.ndarray         # (S,) float64
-    log2_q75: np.ndarray           # (S,) float64
-    k30_density: np.ndarray        # (S,) float64
-    log2_area: np.ndarray          # (S,) float64
-    area_phys: np.ndarray          # (S,) float64
-    main_cc_frac: np.ndarray       # (S,) float64
-    n_cc: np.ndarray               # (S,) int32
-    hole_ratio: np.ndarray         # (S,) float64
+    n_cells: np.ndarray  # (S,) int64
+    q75_global: np.ndarray  # (S,) float64
+    log2_q75: np.ndarray  # (S,) float64
+    k30_density: np.ndarray  # (S,) float64
+    log2_area: np.ndarray  # (S,) float64
+    area_phys: np.ndarray  # (S,) float64
+    main_cc_frac: np.ndarray  # (S,) float64
+    n_cc: np.ndarray  # (S,) int32
+    hole_ratio: np.ndarray  # (S,) float64
     # Per-slice cell-type capture tables (only if raw_counts & n_labels_eff >= 2)
-    label_props: Optional[np.ndarray]   # (S, L) float64 smoothed proportions
+    label_props: Optional[np.ndarray]  # (S, L) float64 smoothed proportions
     label_counts: Optional[np.ndarray]  # (S, L) int32
-    label_q75: Optional[np.ndarray]     # (S, L) float64
-    hvg_pb_norm: Optional[np.ndarray]   # (S, K) float64 L2-normalized HVG pseudobulk
+    label_q75: Optional[np.ndarray]  # (S, L) float64
+    hvg_pb_norm: Optional[np.ndarray]  # (S, K) float64 L2-normalized HVG pseudobulk
     dz_med: float
 
 
@@ -54,15 +54,15 @@ class PrecomputedSlicePrimitives:
 class ResidualEvalOutput:
     """Output of evaluating all 12 dimensionless residuals for a given (pool_geom, pool_expr, pool_cont)."""
 
-    residuals: np.ndarray                # (S, 12) float64 >= 0
-    active_mask: np.ndarray              # (S, 12) bool
-    status_hints: List[Dict[str, str]]   # length S, pre-threshold status (PASS/INFO/SKIP_*/ENDPOINT_EXEMPT)
-    is_edge_geom: np.ndarray             # (S,) bool one-sided in pool_geom
-    is_edge_expr: np.ndarray             # (S,) bool one-sided in pool_expr
-    e_floor_triggered: np.ndarray        # (S,) bool hard physical capture floor
-    empty_triggered: np.ndarray          # (S,) bool hard physical empty (<5 cells)
+    residuals: np.ndarray  # (S, 12) float64 >= 0
+    active_mask: np.ndarray  # (S, 12) bool
+    status_hints: List[Dict[str, str]]  # length S, pre-threshold status (PASS/INFO/SKIP_*/ENDPOINT_EXEMPT)
+    is_edge_geom: np.ndarray  # (S,) bool one-sided in pool_geom
+    is_edge_expr: np.ndarray  # (S,) bool one-sided in pool_expr
+    e_floor_triggered: np.ndarray  # (S,) bool hard physical capture floor
+    empty_triggered: np.ndarray  # (S,) bool hard physical empty (<5 cells)
     chip_shift_detected: bool
-    mask_cap_cells: List[Optional[np.ndarray]]   # per-slice bool cell mask from E2
+    mask_cap_cells: List[Optional[np.ndarray]]  # per-slice bool cell mask from E2
     mask_thin_cells: List[Optional[np.ndarray]]  # per-slice bool cell mask from D2
     mask_hole_cells: List[Optional[np.ndarray]]  # per-slice bool cell mask from M2
     notes: List[List[str]] = field(default_factory=list)
@@ -96,13 +96,21 @@ def precompute_primitives(
     use_labels = (profile.n_labels_eff >= 2) and (n_vocab >= 2)
     label_props = np.zeros((S, n_vocab), dtype=np.float64) if use_labels else None
     label_counts = np.zeros((S, n_vocab), dtype=np.int32) if use_labels else None
-    label_q75 = np.full((S, n_vocab), np.nan, dtype=np.float64) if (use_labels and series.expr_scale_mode == "raw_counts") else None
+    label_q75 = (
+        np.full((S, n_vocab), np.nan, dtype=np.float64)
+        if (use_labels and series.expr_scale_mode == "raw_counts")
+        else None
+    )
 
     for i, sl in enumerate(series.slices):
         c = coords_used[i]
         n = c.shape[0]
         tc = sl.total_counts if series.expr_scale_mode == "raw_counts" else None
-        g_use = grid_common if grid_common is not None else build_local_grid(c, profile.char_spacing_h, cfg.grid_min_res, cfg.grid_max_res)
+        g_use = (
+            grid_common
+            if grid_common is not None
+            else build_local_grid(c, profile.char_spacing_h, cfg.grid_min_res, cfg.grid_max_res)
+        )
         rast = rasterize_slice(c, g_use, total_counts=tc if effective_aligned else None)
         rasters.append(rast)
         area_phys[i] = rast.area_phys
@@ -129,7 +137,7 @@ def precompute_primitives(
                 lv = sl.labels[valid]
                 cnts = np.bincount(lv, minlength=n_vocab)
                 label_counts[i] = cnts
-                p = (cnts.astype(np.float64) + 1e-6)
+                p = cnts.astype(np.float64) + 1e-6
                 label_props[i] = p / p.sum()
                 if label_q75 is not None and tc is not None:
                     tc_v = tc[valid]
@@ -290,7 +298,10 @@ def evaluate_residuals(
     chip_shift_cap = False
     if series.expr_scale_mode == "raw_counts":
         dip_cap, _, chip_shift_cap = compute_smooth_trend_dip(
-            z, prim.log2_q75, mask_expr_arr, chip_ids,
+            z,
+            prim.log2_q75,
+            mask_expr_arr,
+            chip_ids,
             bandwidth_frac=cfg.trend_bandwidth_frac,
             min_window=cfg.trend_min_window,
             check_chip_shift=True,
@@ -300,14 +311,20 @@ def evaluate_residuals(
         dip_cap = np.zeros(S, dtype=np.float64)
 
     dip_dens, _, _ = compute_smooth_trend_dip(
-        z, prim.k30_density, mask_expr_arr, chip_ids,
+        z,
+        prim.k30_density,
+        mask_expr_arr,
+        chip_ids,
         bandwidth_frac=cfg.trend_bandwidth_frac,
         min_window=cfg.trend_min_window,
         check_chip_shift=False,
         allow_pole_taper=True,
     )
     dip_area, _, _ = compute_smooth_trend_dip(
-        z, prim.log2_area, mask_geom_arr, chip_ids,
+        z,
+        prim.log2_area,
+        mask_geom_arr,
+        chip_ids,
         bandwidth_frac=cfg.trend_bandwidth_frac,
         min_window=cfg.trend_min_window,
         check_chip_shift=False,
@@ -404,7 +421,9 @@ def evaluate_residuals(
                 w_b = w_e[:, None, None] * valid_u
                 w_sum = w_b.sum(axis=0)
                 with np.errstate(invalid="ignore", divide="ignore"):
-                    u_ref = np.where(w_sum > 0, np.nansum(w_b * np.nan_to_num(stack_u, nan=0.0), axis=0) / w_sum, np.nan)
+                    u_ref = np.where(
+                        w_sum > 0, np.nansum(w_b * np.nan_to_num(stack_u, nan=0.0), axis=0) / w_sum, np.nan
+                    )
                 both = np.isfinite(u_i) & np.isfinite(u_ref)
                 n_both = int(both.sum())
                 if n_both >= 16:
@@ -434,7 +453,10 @@ def evaluate_residuals(
                                 checked += 1
                                 if float(np.median(uj[ov] - u_ref[ov])) < -0.85:
                                     dark_cnt += 1
-                        if checked >= cfg.persist_shield_min_slices and (dark_cnt / float(checked)) > cfg.persist_shield_min_frac:
+                        if (
+                            checked >= cfg.persist_shield_min_slices
+                            and (dark_cnt / float(checked)) > cfg.persist_shield_min_frac
+                        ):
                             hints[i]["r_cap_loc"] = "INFO_PERSISTENT_STRUCTURE"
                             notes[i].append(f"E2_persistent_anatomy({dark_cnt}/{checked})")
                             residuals[i, 2] = 0.0
@@ -492,7 +514,9 @@ def evaluate_residuals(
                 ld_ref = lam_l * prim.rasters[le].log_density + (1.0 - lam_l) * prim.rasters[re].log_density
                 sil_ref = prim.rasters[le].silhouette & prim.rasters[re].silhouette
             else:
-                ld_ref = np.tensordot(w_e, np.stack([prim.rasters[j].log_density for j in nbrs_e], axis=0), axes=([0], [0]))
+                ld_ref = np.tensordot(
+                    w_e, np.stack([prim.rasters[j].log_density for j in nbrs_e], axis=0), axes=([0], [0])
+                )
                 sil_ref = np.mean(np.stack([prim.rasters[j].silhouette for j in nbrs_e], axis=0), axis=0) >= 0.5
             both_d = sil_i & sil_ref
             n_bd = int(both_d.sum())
@@ -594,7 +618,10 @@ def evaluate_residuals(
                     active[i, 8] = True
                     if n_iso >= 2:
                         # Dilate hole by 1 grid cell to mark cells bordering the tear
-                        ring = ndimage.binary_dilation(iso_hole, structure=np.ones((3, 3), dtype=bool)) & prim.rasters[i].silhouette
+                        ring = (
+                            ndimage.binary_dilation(iso_hole, structure=np.ones((3, 3), dtype=bool))
+                            & prim.rasters[i].silhouette
+                        )
                         mask_hole_cells[i] = _grid_mask_to_cells(prim.rasters[i], ring)
                 else:
                     hints[i]["r_hole_iso"] = "SKIP_LOW_OVERLAP"

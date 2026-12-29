@@ -2,6 +2,7 @@
 
 __version__ = "2.1.0"
 
+from .actions import AppliedActionsResult, apply_referee_actions
 from .anndata_adapter import (
     RefereeSeriesResult,
     adata_to_series_data,
@@ -41,6 +42,8 @@ __all__ = [
     "RefereeEngine",
     "RefereeReport",
     "RefereeSeriesResult",
+    "AppliedActionsResult",
+    "apply_referee_actions",
     "SeriesProfile",
     "PrealignReport",
     "SliceVerdict",

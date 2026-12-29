@@ -27,6 +27,7 @@ CHECK_PATHS = \
 	tests/preprocessing \
 	tests/test_native_runtime.py \
 	skills/setup-spateo-environment/scripts/verify_environment.py \
+	skills/spateo-referee-qc/scripts/build_referee_viewer.py \
 	spateo/get_version.py
 
 install:

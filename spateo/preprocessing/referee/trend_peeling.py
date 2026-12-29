@@ -130,9 +130,9 @@ def _huber_loess_1d(
     # Redescending Tukey biweight on negative dips (sets weight -> 0 for severe consecutive bad dips!)
     def _calc_weights(resid: np.ndarray, scale: float) -> np.ndarray:
         u_neg = np.where(resid < 0.0, (-resid) / (3.0 * scale), 0.0)
-        w_neg = np.where(u_neg < 1.0, (1.0 - u_neg ** 2) ** 2, 0.0)
+        w_neg = np.where(u_neg < 1.0, (1.0 - u_neg**2) ** 2, 0.0)
         u_pos = np.where(resid > 0.0, resid / (4.5 * scale), 0.0)
-        w_pos = np.where(u_pos < 1.0, (1.0 - u_pos ** 2) ** 2, 0.05)
+        w_pos = np.where(u_pos < 1.0, (1.0 - u_pos**2) ** 2, 0.05)
         w_out = np.where(resid < 0.0, w_neg, w_pos)
         if allow_pole_taper and np.any(pole_mask):
             # Smooth monotonic pole points keep floor weight >= 0.45 so they aren't zeroed out
@@ -152,7 +152,7 @@ def _huber_loess_1d(
             if h < 1e-9:
                 h = max(float(np.max(dz)), 1.0)
             u = np.clip(dz / (h + 1e-12), 0.0, 1.0)
-            tricube = (1.0 - u ** 3) ** 3
+            tricube = (1.0 - u**3) ** 3
             w = tricube * robust_w
             w_sum = float(w.sum())
             if w_sum < 1e-6:
@@ -193,7 +193,7 @@ def _huber_loess_1d(
         if h < 1e-9:
             h = max(float(np.max(dz)), 1.0)
         u = np.clip(dz / (h + 1e-12), 0.0, 1.0)
-        w = ((1.0 - u ** 3) ** 3) * robust_w
+        w = ((1.0 - u**3) ** 3) * robust_w
         w_sum = float(w.sum())
         if w_sum < 1e-6:
             w = robust_w / (dz + h * 0.25 + 1e-6)
@@ -285,9 +285,7 @@ def compute_smooth_trend_dip(
     chip_shifted = False
     y_work = y.astype(np.float64).copy()
     if check_chip_shift:
-        chip_shifted, y_work = detect_chip_batch_shift(
-            y_work, chip_ids, pool_mask, min_chip_frac=chip_step_min_frac
-        )
+        chip_shifted, y_work = detect_chip_batch_shift(y_work, chip_ids, pool_mask, min_chip_frac=chip_step_min_frac)
 
     bw_slices = max(min_window, int(np.ceil(bandwidth_frac * S)))
     trend = _huber_loess_1d(

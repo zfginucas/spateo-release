@@ -25,10 +25,10 @@ class SliceData:
 
     name: str
     z: float
-    coords: np.ndarray                         # (N, 2) float32
-    total_counts: Optional[np.ndarray]         # (N,) float32 or None if missing/log_norm
-    n_genes: Optional[np.ndarray]              # (N,) int32 or None
-    labels: Optional[np.ndarray]               # (N,) int32 (-1 for missing/NaN), or None
+    coords: np.ndarray  # (N, 2) float32
+    total_counts: Optional[np.ndarray]  # (N,) float32 or None if missing/log_norm
+    n_genes: Optional[np.ndarray]  # (N,) int32 or None
+    labels: Optional[np.ndarray]  # (N,) int32 (-1 for missing/NaN), or None
     chip_id: str = "chip0"
     landmark_idx: Optional[np.ndarray] = None  # (M,) int32
     landmark_pca: Optional[np.ndarray] = None  # (M, D) float32 for Stage-2 FGW-OT
@@ -41,7 +41,7 @@ class SeriesData:
     series_id: str
     group: str
     tech: str
-    expr_scale_mode: str                       # "raw_counts" | "log_norm" | "missing"
+    expr_scale_mode: str  # "raw_counts" | "log_norm" | "missing"
     slices: List[SliceData]
     label_vocab: List[str] = field(default_factory=list)
     hvg_pseudobulk: Optional[np.ndarray] = None  # (S, K_hvg) float32 log1p-CPM or mean log_norm
@@ -77,7 +77,13 @@ def detect_expr_scale_mode(X: Any) -> Tuple[str, Dict[str, Any]]:
         data = arr[arr != 0]
 
     if data.size == 0:
-        return "raw_counts", {"n_vars": int(n_vars), "has_nan": False, "has_neg": False, "max_val": 0.0, "frac_int": 1.0}
+        return "raw_counts", {
+            "n_vars": int(n_vars),
+            "has_nan": False,
+            "has_neg": False,
+            "max_val": 0.0,
+            "frac_int": 1.0,
+        }
 
     # Deterministic subsample of up to 20,000 nonzero entries
     if data.size > 20000:
@@ -160,7 +166,9 @@ def compute_hvg_pseudobulk(
 
     if len(nonempty) < 2:
         k_use = min(top_k, G)
-        names = [str(gene_names[j]) for j in range(k_use)] if gene_names is not None else [f"g{j}" for j in range(k_use)]
+        names = (
+            [str(gene_names[j]) for j in range(k_use)] if gene_names is not None else [f"g{j}" for j in range(k_use)]
+        )
         return mat[:, :k_use].astype(np.float32), names
 
     sub = mat[nonempty]
@@ -234,7 +242,11 @@ def save_series_cache(series: SeriesData, path: str) -> None:
         "hvg_names": list(series.hvg_names),
         "source_meta": series.source_meta,
     }
-    hvg_pb = series.hvg_pseudobulk.astype(np.float32) if series.hvg_pseudobulk is not None else np.empty((0, 0), dtype=np.float32)
+    hvg_pb = (
+        series.hvg_pseudobulk.astype(np.float32)
+        if series.hvg_pseudobulk is not None
+        else np.empty((0, 0), dtype=np.float32)
+    )
 
     np.savez_compressed(
         path,
@@ -352,9 +364,7 @@ def profile_series(series: SeriesData, cfg: Optional[RefereeConfig] = None) -> S
         min_res=cfg.grid_min_res,
         max_res=cfg.grid_max_res,
     )
-    is_aligned_raw = bool(
-        (med_iou >= cfg.align_iou_threshold) and (spread <= cfg.align_spread_threshold)
-    )
+    is_aligned_raw = bool((med_iou >= cfg.align_iou_threshold) and (spread <= cfg.align_spread_threshold))
 
     # 4. z-spacing CV
     z = series.z_coords

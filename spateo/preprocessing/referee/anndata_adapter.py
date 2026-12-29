@@ -478,7 +478,11 @@ def h5ad_to_series_data(
                 for sl in s_i.slices:
                     raw_name = sl.name.split("::", 1)[-1]
                     mask = slice_labels == raw_name
-                    v = np.asarray(mat_i[mask].sum(axis=0)).ravel().astype(np.float64) if np.any(mask) else np.zeros(mat_i.shape[1])
+                    v = (
+                        np.asarray(mat_i[mask].sum(axis=0)).ravel().astype(np.float64)
+                        if np.any(mask)
+                        else np.zeros(mat_i.shape[1])
+                    )
                     gene_sums_i.append(v)
             if common_genes is None:
                 common_genes = list(gene_names_i)
@@ -582,7 +586,9 @@ def report_to_dataframe(report: RefereeReport) -> pd.DataFrame:
             "mask_frac": float(sv.mask_frac),
             "n_masked_cells": int(len(sv.spatial_mask_indices)) if sv.spatial_mask_indices is not None else 0,
             "reinsertion_status": reins.classification if reins is not None else "",
-            "suggested_slot": int(reins.suggested_slot) if (reins is not None and reins.suggested_slot is not None) else -1,
+            "suggested_slot": (
+                int(reins.suggested_slot) if (reins is not None and reins.suggested_slot is not None) else -1
+            ),
             "reinsertion_heal_ratio": float(reins.heal_ratio) if reins is not None else float("nan"),
             "reinsertion_energy_drop": float(reins.energy_drop_rel) if reins is not None else float("nan"),
             "effective_aligned": bool(report.effective_aligned),
@@ -605,6 +611,7 @@ class RefereeSeriesResult:
     report: RefereeReport
     profile: SeriesProfile
     provenance: Dict[str, Any]
+    series: Optional[SeriesData] = None
 
 
 def run_slice_referee(
@@ -636,7 +643,10 @@ def run_slice_referee(
     if isinstance(data, SeriesData):
         series = data
     elif isinstance(data, (str, Path)) or (
-        isinstance(data, Sequence) and not isinstance(data, (bytes, bytearray)) and len(data) > 0 and isinstance(data[0], (str, Path))
+        isinstance(data, Sequence)
+        and not isinstance(data, (bytes, bytearray))
+        and len(data) > 0
+        and isinstance(data[0], (str, Path))
     ):
         series = h5ad_to_series_data(
             data,
@@ -682,8 +692,9 @@ def run_slice_referee(
         adata_in.uns["slice_quality_qc"] = {
             "provenance": json.loads(json.dumps(provenance, default=str)),
             "slice_calls": json.loads(
-                df[["slice_id", "verdict", "recommendation", "quality_anomaly_score", "primary_dimension", "reason"]]
-                .to_json(orient="records")
+                df[
+                    ["slice_id", "verdict", "recommendation", "quality_anomaly_score", "primary_dimension", "reason"]
+                ].to_json(orient="records")
             ),
         }
 
@@ -692,7 +703,120 @@ def run_slice_referee(
         report=report,
         profile=report.profile,
         provenance=provenance,
+        series=series,
     )
+
+
+def _build_display_payload(
+    result: RefereeSeriesResult,
+    *,
+    max_points_per_slice: int = 1200,
+    seed: int = 42,
+) -> Dict[str, Any]:
+    """Build a bounded, JSON-serializable display payload for interactive HTML viewers."""
+    rng = np.random.default_rng(seed)
+    series = result.series
+    verdicts = result.report.slice_verdicts
+    records: List[Dict[str, Any]] = []
+    point_samples: Dict[str, Dict[str, Any]] = {}
+
+    for idx, sv in enumerate(verdicts):
+        sl = series.slices[idx] if (series is not None and idx < len(series.slices)) else None
+        n_cells = int(sl.coords.shape[0]) if sl is not None else 0
+        q75_umi = (
+            float(np.percentile(sl.total_counts, 75))
+            if (sl is not None and sl.total_counts is not None and sl.total_counts.size > 0)
+            else None
+        )
+        med_umi = (
+            float(np.median(sl.total_counts))
+            if (sl is not None and sl.total_counts is not None and sl.total_counts.size > 0)
+            else None
+        )
+        z_val = float(sl.z) if sl is not None else float(idx)
+        chip_id = str(sl.chip_id) if sl is not None else "chip0"
+
+        reins = sv.reinsertion_advice
+        rec: Dict[str, Any] = {
+            "slice_idx": int(sv.slice_idx),
+            "slice_id": str(sv.slice_name),
+            "z": z_val,
+            "chip_id": chip_id,
+            "n_cells": n_cells,
+            "q75_umi": q75_umi,
+            "median_umi": med_umi,
+            "verdict": str(sv.verdict),
+            "recommendation": _verdict_to_recommendation(sv.verdict),
+            "damage_score": float(sv.damage_score),
+            "primary_dimension": str(sv.primary_dimension),
+            "mask_frac": float(sv.mask_frac),
+            "n_masked_cells": int(len(sv.spatial_mask_indices)) if sv.spatial_mask_indices else 0,
+            "residuals": {name: float(sv.residual_vec[k]) for k, name in enumerate(RESIDUAL_NAMES)},
+            "active_mask": {name: bool(sv.active_mask[k]) for k, name in enumerate(RESIDUAL_NAMES)},
+            "status_codes": dict(sv.status_codes),
+            "reinsertion": (
+                {
+                    "classification": reins.classification,
+                    "suggested_slot": reins.suggested_slot,
+                    "heal_ratio": float(reins.heal_ratio),
+                    "energy_drop_rel": float(reins.energy_drop_rel),
+                    "runner_up_gap": float(reins.runner_up_gap),
+                }
+                if reins is not None
+                else None
+            ),
+            "notes": list(sv.notes),
+            "reason": _format_slice_reason(sv),
+        }
+        records.append(rec)
+
+        if sl is not None and n_cells > 0:
+            coords = sl.coords.astype(np.float64)
+            mask_set = set(sv.spatial_mask_indices or [])
+            if n_cells > max_points_per_slice:
+                # Always preserve a representative fraction of masked lesion cells when subsampling
+                if mask_set:
+                    masked_arr = np.array(sorted(mask_set), dtype=np.int64)
+                    unmasked_arr = np.setdiff1d(np.arange(n_cells, dtype=np.int64), masked_arr, assume_unique=True)
+                    n_m = min(len(masked_arr), max_points_per_slice // 2)
+                    n_u = min(len(unmasked_arr), max_points_per_slice - n_m)
+                    sel_m = rng.choice(masked_arr, size=n_m, replace=False) if n_m > 0 else np.empty(0, dtype=np.int64)
+                    sel_u = (
+                        rng.choice(unmasked_arr, size=n_u, replace=False) if n_u > 0 else np.empty(0, dtype=np.int64)
+                    )
+                    sel = np.sort(np.concatenate([sel_m, sel_u]))
+                else:
+                    sel = np.sort(rng.choice(n_cells, size=max_points_per_slice, replace=False))
+            else:
+                sel = np.arange(n_cells, dtype=np.int64)
+
+            xs = [round(float(v), 3) for v in coords[sel, 0]]
+            ys = [round(float(v), 3) for v in coords[sel, 1]]
+            if sl.total_counts is not None:
+                log_umi = [round(float(np.log1p(max(v, 0.0))), 3) for v in sl.total_counts[sel]]
+            else:
+                log_umi = None
+            masked_flags = [1 if int(k) in mask_set else 0 for k in sel]
+            point_samples[str(sv.slice_name)] = {
+                "x": xs,
+                "y": ys,
+                "log_umi": log_umi,
+                "masked": masked_flags,
+                "n_total": n_cells,
+                "n_sampled": int(len(sel)),
+            }
+
+    return {
+        "schema_version": "referee_v21_display_1.0",
+        "series_id": result.report.series_id,
+        "provenance": result.provenance,
+        "profile": asdict(result.profile),
+        "prealign_report": asdict(result.report.prealign_report),
+        "verdict_counts": result.report.verdict_counts(),
+        "residual_names": list(RESIDUAL_NAMES),
+        "records": records,
+        "point_samples": point_samples,
+    }
 
 
 def write_referee_outputs(
@@ -700,8 +824,10 @@ def write_referee_outputs(
     output_dir: Union[str, Path],
     *,
     write_masks: bool = True,
+    write_display_payload: bool = True,
+    max_points_per_slice: int = 1200,
 ) -> Dict[str, str]:
-    """Write Spateo-Referee v2.1 per-slice verdicts CSV, provenance JSON, and optional masks."""
+    """Write Spateo-Referee v2.1 per-slice verdicts CSV, provenance JSON, masks, and display payload."""
     out = Path(output_dir).expanduser().resolve()
     out.mkdir(parents=True, exist_ok=True)
     verdicts_path = out / "referee_verdicts.csv"
@@ -738,4 +864,9 @@ def write_referee_outputs(
         }
         masks_path.write_text(json.dumps(masks_payload, indent=2, ensure_ascii=False), encoding="utf-8")
         outputs["spatial_masks"] = str(masks_path)
+    if write_display_payload:
+        payload_path = out / "referee_display_payload.json"
+        payload = _build_display_payload(result, max_points_per_slice=max_points_per_slice)
+        payload_path.write_text(json.dumps(payload, ensure_ascii=False, default=str), encoding="utf-8")
+        outputs["display_payload"] = str(payload_path)
     return outputs

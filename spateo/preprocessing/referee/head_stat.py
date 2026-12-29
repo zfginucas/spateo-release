@@ -31,23 +31,23 @@ from .residual_field import PrecomputedSlicePrimitives, ResidualEvalOutput
 # Notably, real st.align.morpho_align showed 2.0x uniform UMI drop has NEGATIVE Exclude gain (-0.043),
 # ~3.3x is break-even (+0.019 -> Flag), and >=6x-20x causes real dropout collapse (+0.05..+0.21 -> Exclude).
 MIN_PHYS_EXCL: Dict[str, float] = {
-    "r_cap_glob": 1.75,      # >=3.4x UMI drop (real Spateo break-even; 2x-3.3x gets Flag, not Exclude!)
-    "r_cap_trend": 1.85,     # >=3.6x drop below smooth z-trend
-    "r_cap_loc": 0.16,       # 16% contiguous dark area
-    "r_dens_glob": 0.90,     # ~46% k=30 density drop
-    "r_dens_trend": 0.95,    # ~48% drop below smooth density trend
-    "r_thin_loc": 1e9,       # Flag+Mask only (never Exclude)
+    "r_cap_glob": 1.75,  # >=3.4x UMI drop (real Spateo break-even; 2x-3.3x gets Flag, not Exclude!)
+    "r_cap_trend": 1.85,  # >=3.6x drop below smooth z-trend
+    "r_cap_loc": 0.16,  # 16% contiguous dark area
+    "r_dens_glob": 0.90,  # ~46% k=30 density drop
+    "r_dens_trend": 0.95,  # ~48% drop below smooth density trend
+    "r_thin_loc": 1e9,  # Flag+Mask only (never Exclude)
     "r_miss_or_area": 0.22,  # 22% tissue missing / area drop
-    "r_area_trend": 0.70,    # ~38% area dip below smooth z-trend
-    "r_hole_iso": 0.04,      # 4.0% isolated interior hole
-    "r_frag": 0.24,          # fragmentation score
-    "r_hole_tot": 1e9,       # Flag only (real Spateo oracle w_excl == 0.000)
-    "r_cont_spike": 1e9,     # Flag only (never Exclude)
+    "r_area_trend": 0.70,  # ~38% area dip below smooth z-trend
+    "r_hole_iso": 0.04,  # 4.0% isolated interior hole
+    "r_frag": 0.24,  # fragmentation score
+    "r_hole_tot": 1e9,  # Flag only (real Spateo oracle w_excl == 0.000)
+    "r_cont_spike": 1e9,  # Flag only (never Exclude)
 }
 
 MIN_PHYS_FLAG: Dict[str, float] = {
-    "r_cap_glob": 0.95,      # >=1.9x UMI drop -> downstream normalization warning Flag
-    "r_cap_trend": 1.05,     # >=2.1x drop below smooth z-trend -> Flag
+    "r_cap_glob": 0.95,  # >=1.9x UMI drop -> downstream normalization warning Flag
+    "r_cap_trend": 1.05,  # >=2.1x drop below smooth z-trend -> Flag
     "r_cap_loc": 0.07,
     "r_dens_glob": 0.50,
     "r_dens_trend": 0.55,
@@ -62,17 +62,17 @@ MIN_PHYS_FLAG: Dict[str, float] = {
 
 # Physical hard upper caps grounded in Pool A real Spateo 3D collapse curves.
 MAX_PHYS_EXCL: Dict[str, float] = {
-    "r_cap_glob": 2.65,      # >=6.3x capture drop causes genuine normalized dropout collapse in Spateo
-    "r_cap_trend": 2.75,     # >=6.7x drop below smooth capture trend
-    "r_cap_loc": 0.34,       # >=34% contiguous dark tissue
-    "r_dens_glob": 2.00,     # >=75% density collapse
+    "r_cap_glob": 2.65,  # >=6.3x capture drop causes genuine normalized dropout collapse in Spateo
+    "r_cap_trend": 2.75,  # >=6.7x drop below smooth capture trend
+    "r_cap_loc": 0.34,  # >=34% contiguous dark tissue
+    "r_dens_glob": 2.00,  # >=75% density collapse
     "r_dens_trend": 2.10,
     "r_thin_loc": 1e9,
     "r_miss_or_area": 0.48,  # >=48% tissue missing
-    "r_area_trend": 1.45,    # >=63% area collapse vs trend
-    "r_hole_iso": 0.14,      # >=14% isolated interior tear
+    "r_area_trend": 1.45,  # >=63% area collapse vs trend
+    "r_hole_iso": 0.14,  # >=14% isolated interior tear
     "r_frag": 0.50,
-    "r_hole_tot": 1e9,       # Flag only
+    "r_hole_tot": 1e9,  # Flag only
     "r_cont_spike": 1e9,
 }
 
@@ -202,9 +202,7 @@ def fit_stat_calibrator(
 
     beta = cfg.calib_species_beta
     q_grid = sorted(
-        list(np.linspace(0.50, 0.95, 46))
-        + list(np.linspace(0.955, 0.995, 41))
-        + [0.997, 0.998, 0.999, 0.9995]
+        list(np.linspace(0.50, 0.95, 46)) + list(np.linspace(0.955, 0.995, 41)) + [0.997, 0.998, 0.999, 0.9995]
     )
 
     strata_vals: Dict[str, Dict[str, List[float]]] = {}
@@ -296,7 +294,8 @@ def _compute_self_null_thresholds(
 
     for i in range(S):
         act_excl = [
-            k for k in EXCL_CAPABLE_IDX
+            k
+            for k in EXCL_CAPABLE_IDX
             if eval_out.active_mask[i, k]
             and eval_out.status_hints[i][RESIDUAL_NAMES[k]] not in ("UNALIGNED_FLAG_ONLY", "ENDPOINT_FLAG_ONLY")
         ]
@@ -307,9 +306,8 @@ def _compute_self_null_thresholds(
         z_f = float(norm.isf(max(a_f * 0.5, 1e-4)))
 
         for k_idx, fname in enumerate(RESIDUAL_NAMES):
-            is_flag_only = (
-                (k_idx in FLAG_ONLY_ALWAYS_IDX)
-                or (eval_out.status_hints[i][fname] in ("UNALIGNED_FLAG_ONLY", "ENDPOINT_FLAG_ONLY"))
+            is_flag_only = (k_idx in FLAG_ONLY_ALWAYS_IDX) or (
+                eval_out.status_hints[i][fname] in ("UNALIGNED_FLAG_ONLY", "ENDPOINT_FLAG_ONLY")
             )
             if S >= 10 and n_act_feat[k_idx] >= 6:
                 raw_x = meds[k_idx] + z_x * scales[k_idx]
@@ -350,7 +348,8 @@ def compute_stat_thresholds(
 
     for i in range(S):
         act_excl = [
-            k for k in EXCL_CAPABLE_IDX
+            k
+            for k in EXCL_CAPABLE_IDX
             if eval_out.active_mask[i, k]
             and eval_out.status_hints[i][RESIDUAL_NAMES[k]] not in ("UNALIGNED_FLAG_ONLY", "ENDPOINT_FLAG_ONLY")
         ]
@@ -363,9 +362,8 @@ def compute_stat_thresholds(
         for k_idx, fname in enumerate(RESIDUAL_NAMES):
             is_edge = bool(eval_out.is_edge_geom[i]) if k_idx in (6, 7, 8, 9, 10) else bool(eval_out.is_edge_expr[i])
             stratum = f"{al_tag}|{'edge' if is_edge else 'interior'}"
-            is_flag_only = (
-                (k_idx in FLAG_ONLY_ALWAYS_IDX)
-                or (eval_out.status_hints[i][fname] in ("UNALIGNED_FLAG_ONLY", "ENDPOINT_FLAG_ONLY"))
+            is_flag_only = (k_idx in FLAG_ONLY_ALWAYS_IDX) or (
+                eval_out.status_hints[i][fname] in ("UNALIGNED_FLAG_ONLY", "ENDPOINT_FLAG_ONLY")
             )
             qx_val = calibrator.lookup_quantile(stratum, fname, q_x)
             qf_val = calibrator.lookup_quantile(stratum, fname, q_f)
@@ -396,9 +394,17 @@ def score_slice_stat(
 ) -> Tuple[str, str, float, Dict[str, str]]:
     """Apply Head A thresholds to slice i -> (verdict, primary_dim, damage_score, status_codes)."""
     dim_map = {
-        0: "E", 1: "E", 2: "E",
-        3: "D", 4: "D", 5: "D",
-        6: "M", 7: "M", 8: "M", 9: "M", 10: "M",
+        0: "E",
+        1: "E",
+        2: "E",
+        3: "D",
+        4: "D",
+        5: "D",
+        6: "M",
+        7: "M",
+        8: "M",
+        9: "M",
+        10: "M",
         11: "C",
     }
     statuses = dict(eval_out.status_hints[i])

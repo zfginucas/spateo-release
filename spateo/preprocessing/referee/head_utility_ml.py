@@ -71,11 +71,13 @@ def build_feature_matrix(
         # Native dimensionless scale clipped at 6.0 (strictly monotone, no double-log compression)
         r_feat = np.clip(r_clean, 0.0, 6.0)
 
-    ctx = np.column_stack([
-        is_aligned.astype(np.float64),
-        is_edge.astype(np.float64),
-        is_small.astype(np.float64),
-    ])
+    ctx = np.column_stack(
+        [
+            is_aligned.astype(np.float64),
+            is_edge.astype(np.float64),
+            is_small.astype(np.float64),
+        ]
+    )
     return np.hstack([r_feat, ctx])
 
 
@@ -123,7 +125,7 @@ class UtilityMLScorer:
     """Frozen Route 3 monotone tabular ML decision head (Exclude & Flag utility probabilities)."""
 
     model_type: str = "monotone_logistic"  # "monotone_logistic" | "monotone_hgb"
-    feature_transform: str = "raw_clip"    # "raw_clip" (v2.1) | "log1p" (v2.0 legacy)
+    feature_transform: str = "raw_clip"  # "raw_clip" (v2.1) | "log1p" (v2.0 legacy)
     thr_excl_prob: float = 0.50
     thr_flag_prob: float = 0.30
     # For monotone_logistic
@@ -177,7 +179,15 @@ class UtilityMLScorer:
 
     def sha256(self) -> str:
         raw = pickle.dumps(
-            (self.model_type, self.thr_excl_prob, self.thr_flag_prob, self.w_excl, self.b_excl, self.w_flag, self.b_flag)
+            (
+                self.model_type,
+                self.thr_excl_prob,
+                self.thr_flag_prob,
+                self.w_excl,
+                self.b_excl,
+                self.w_flag,
+                self.b_flag,
+            )
         )
         return hashlib.sha256(raw).hexdigest()
 
@@ -351,7 +361,9 @@ def fit_utility_ml_scorer(
     if clean_mask is not None and np.any(clean_mask):
         pe_tr, pf_tr = scorer.predict_probs(X)
         scorer.thr_excl_prob = _calibrate_prob_threshold(pe_tr, y_excl, clean_mask, min_clean_spec_excl, thr_excl_prob)
-        scorer.thr_flag_prob = _calibrate_prob_threshold(pf_tr, y_flag_any, clean_mask, min_clean_spec_flag, thr_flag_prob)
+        scorer.thr_flag_prob = _calibrate_prob_threshold(
+            pf_tr, y_flag_any, clean_mask, min_clean_spec_flag, thr_flag_prob
+        )
         scorer.thr_flag_prob = min(scorer.thr_flag_prob, scorer.thr_excl_prob)
 
     assert scorer.verify_monotonicity(), "Monotonicity constraint check failed!"
@@ -382,9 +394,17 @@ def score_series_utility_ml(
     p_excl, p_flag = scorer.predict_probs(X)
 
     dim_map = {
-        0: "E", 1: "E", 2: "E",
-        3: "D", 4: "D", 5: "D",
-        6: "M", 7: "M", 8: "M", 9: "M", 10: "M",
+        0: "E",
+        1: "E",
+        2: "E",
+        3: "D",
+        4: "D",
+        5: "D",
+        6: "M",
+        7: "M",
+        8: "M",
+        9: "M",
+        10: "M",
         11: "C",
     }
 

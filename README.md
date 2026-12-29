@@ -124,13 +124,22 @@ adata = result.adata  # Exactly one complete input; inspect result.datasets for 
 ```python
 import spateo as st
 
-# Main-line Spateo-Referee v2.1 (bundled real-Spateo monotone logistic model, CPU-only)
+# 1. Main-line Spateo-Referee v2.1 (bundled real-Spateo monotone logistic model, CPU-only)
 qc = st.pp.run_slice_referee(adata, slice_key="slice_id", spatial_key="spatial", layer="counts")
-print(qc.metrics[["slice_id", "verdict", "damage_score", "primary_dimension", "reason"]])
-st.pp.write_referee_outputs(qc, "referee_qc_outputs")
+st.pp.write_referee_outputs(qc, "referee_qc_outputs", write_display_payload=True)
+
+# 2. Safe handoff to Spateo 3D alignment (with built-in short/sparse stack guard)
+applied = st.pp.apply_referee_actions(adata, qc, slice_key="slice_id", protect_short_sparse=True)
+# aligned, pis = st.align.morpho_align(models=applied.slices, ...)
 ```
 
-See [docs/technicals/serial_slice_quality_control.md](docs/technicals/serial_slice_quality_control.md), [docs/technicals/spateo_referee_v21_zh.md](docs/technicals/spateo_referee_v21_zh.md), and [docs/technicals/spateo_referee_v21/](docs/technicals/spateo_referee_v21/) for architecture details, Pool A/B/C zero-leakage benchmarks, real `morpho_align` 3D validation, figures, and the full PDF report.
+One-line CLI with offline interactive HTML report (`skills/spateo-referee-qc`):
+
+```bash
+python -m spateo.preprocessing.referee stack.h5ad -o referee_qc_outputs --html
+```
+
+See [docs/technicals/spateo_referee_workflow_contract_zh.md](docs/technicals/spateo_referee_workflow_contract_zh.md), [docs/technicals/serial_slice_quality_control.md](docs/technicals/serial_slice_quality_control.md), [docs/technicals/spateo_referee_v21_zh.md](docs/technicals/spateo_referee_v21_zh.md), and [docs/technicals/spateo_referee_v21/](docs/technicals/spateo_referee_v21/) for the end-to-end contract, Pool A/B/C zero-leakage benchmarks, real `morpho_align` 3D validation, figures, and full PDF report.
 
 The new entry point validates core file structures, identifiers and coordinates,
 keeps distinct samples/resolutions as named results, and reports failures or

@@ -5,6 +5,7 @@ validation or an estimate of sensitivity. No injected dose is supplied to the
 detector. Run with anndata/numpy/scipy/pandas/pytest installed; importing all of
 Spateo is deliberately unnecessary.
 """
+
 from __future__ import annotations
 
 import copy
@@ -19,7 +20,6 @@ import pytest
 from anndata import AnnData
 from numpy.testing import assert_allclose, assert_array_equal
 from pandas.testing import assert_frame_equal
-
 
 MODULE_PATH = Path(__file__).resolve().parents[2] / "spateo/preprocessing/slice_quality.py"
 
@@ -89,13 +89,16 @@ def _inject(adata, kind, fraction=0.9, target="s3"):
         raise ValueError(kind)
     keep = np.ones(adata.n_obs, dtype=bool)
     keep[indices] = False
-    keep[indices[rank[:max(1, int(round(len(indices) * (1-fraction))) )]]] = True
+    keep[indices[rank[: max(1, int(round(len(indices) * (1 - fraction))))]]] = True
     return adata[keep].copy()
 
 
 def _calculate(qc, adata, *, enabled=True):
     return qc.calculate_slice_quality(
-        adata, slice_key="section", spatial_key="spatial", layer="X",
+        adata,
+        slice_key="section",
+        spatial_key="spatial",
+        layer="X",
         config=qc.SliceQCConfig(tissue_loss_enabled=enabled),
     )
 
@@ -105,22 +108,24 @@ def _row(frame, section="s3"):
 
 
 def _metric_frame(n_slices=7):
-    return pd.DataFrame({
-        "slice_id": [f"s{i}" for i in range(n_slices)],
-        "n_locations": [1000.0]*n_slices,
-        "hull_area": [100.0]*n_slices,
-        "cell_density": [10.0]*n_slices,
-        "median_total_counts": [100.0]*n_slices,
-        "median_n_genes": [50.0]*n_slices,
-        "expression_capture_available": [True]*n_slices,
-        "coordinate_valid_fraction": [1.0]*n_slices,
-        "hole_fraction": [0.0]*n_slices,
-        "fragmentation": [0.0]*n_slices,
-        "largest_component_fraction": [1.0]*n_slices,
-        "knn_tail_ratio": [0.2]*n_slices,
-        "expression_profile_anomaly": [0.0]*n_slices,
-        "celltype_composition_anomaly": [0.0]*n_slices,
-    })
+    return pd.DataFrame(
+        {
+            "slice_id": [f"s{i}" for i in range(n_slices)],
+            "n_locations": [1000.0] * n_slices,
+            "hull_area": [100.0] * n_slices,
+            "cell_density": [10.0] * n_slices,
+            "median_total_counts": [100.0] * n_slices,
+            "median_n_genes": [50.0] * n_slices,
+            "expression_capture_available": [True] * n_slices,
+            "coordinate_valid_fraction": [1.0] * n_slices,
+            "hole_fraction": [0.0] * n_slices,
+            "fragmentation": [0.0] * n_slices,
+            "largest_component_fraction": [1.0] * n_slices,
+            "knn_tail_ratio": [0.2] * n_slices,
+            "expression_profile_anomaly": [0.0] * n_slices,
+            "celltype_composition_anomaly": [0.0] * n_slices,
+        }
+    )
 
 
 def _score(qc, frame, *, enabled=True, window=3):
@@ -158,8 +163,8 @@ def test_unchanged_raw_series_has_no_new_exclusions(qc):
 def test_uniform_raw_subsampling_is_not_focal_loss(qc):
     adata = _raw_series()
     # Same sparse sampling in every section; no reference to the pristine input.
-    keep_per_slice = np.sort(np.random.default_rng(100).choice(31*31, 96, replace=False))
-    keep = np.concatenate([keep_per_slice+i*31*31 for i in range(7)])
+    keep_per_slice = np.sort(np.random.default_rng(100).choice(31 * 31, 96, replace=False))
+    keep = np.concatenate([keep_per_slice + i * 31 * 31 for i in range(7)])
     scored = _calculate(qc, adata[keep].copy())
     assert not scored["geometry_loss_candidate"].any()
     assert _publish(qc, scored)["final_call"].eq("keep").all()
@@ -169,8 +174,12 @@ def test_raw_monotone_taper_not_mistaken_for_focal_deletion(qc):
     adata = _raw_series()
     xy = np.asarray(adata.obsm["spatial"])
     labels = np.asarray(adata.obs.section.astype(str))
-    keep = np.concatenate([np.flatnonzero((labels == f"s{i}") & (xy[:, 0] <= width))
-                           for i, width in enumerate([30, 26, 22, 18, 14, 10, 6])])
+    keep = np.concatenate(
+        [
+            np.flatnonzero((labels == f"s{i}") & (xy[:, 0] <= width))
+            for i, width in enumerate([30, 26, 22, 18, 14, 10, 6])
+        ]
+    )
     scored = _calculate(qc, adata[keep].copy())
     assert not scored["geometry_loss_candidate"].any()
     assert _publish(qc, scored)["final_call"].eq("keep").all()
@@ -265,7 +274,9 @@ def test_loss_publisher_does_not_early_return_at_old_low_score(qc):
     assert _row(_publish(qc, scored))["final_call"] == "exclude"
 
 
-@pytest.mark.parametrize("missing", ["loss_evidence_version", "loss_evidence_config", "geometry_loss_candidate", "capture_loss_candidate"])
+@pytest.mark.parametrize(
+    "missing", ["loss_evidence_version", "loss_evidence_config", "geometry_loss_candidate", "capture_loss_candidate"]
+)
 def test_missing_loss_contract_fails_closed_with_explicit_error(qc, missing):
     scored = _score(qc, _metric_frame())
     evidence = qc.add_multiscale_exclusion_evidence(scored, config=qc.SliceQCConfig())
@@ -323,7 +334,7 @@ def test_raw_rigid_and_scale_invariance(qc):
     transformed = adata.copy()
     angle = 0.719
     rotation = np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
-    transformed.obsm["spatial"] = (transformed.obsm["spatial"] @ rotation.T)*100.0 + [391.0, -81.0]
+    transformed.obsm["spatial"] = (transformed.obsm["spatial"] @ rotation.T) * 100.0 + [391.0, -81.0]
     result = _publish(qc, _calculate(qc, transformed))
     assert_array_equal(result.geometry_loss_candidate, base.geometry_loss_candidate)
     assert_array_equal(result.final_call, base.final_call)
@@ -371,8 +382,9 @@ def test_new_resolver_cannot_claim_certified_scope(qc, tmp_path):
     evidence = qc.add_multiscale_exclusion_evidence(_score(qc, _metric_frame()), config=qc.SliceQCConfig())
     with pytest.raises(ValueError, match="(?i)(experimental|certif)"):
         qc.write_high_confidence_outputs(evidence, _policy(qc), tmp_path / "wrong_scope")
-    output = qc.write_high_confidence_outputs(evidence, _policy(qc), tmp_path / "experimental",
-                                               application_scope="experimental_policy")
+    output = qc.write_high_confidence_outputs(
+        evidence, _policy(qc), tmp_path / "experimental", application_scope="experimental_policy"
+    )
     audit = pd.read_csv(output["audit"])
     summary = json.loads(Path(output["summary"]).read_text())
     assert audit.certified_call.isna().all()

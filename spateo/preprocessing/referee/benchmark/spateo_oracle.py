@@ -32,6 +32,7 @@ from ..geometry import build_common_grid, rasterize_slice
 
 try:
     import spateo as st
+
     HAS_SPATEO = True
 except Exception:
     HAS_SPATEO = False
@@ -285,9 +286,22 @@ def prepare_window_spateo_baseline(
         return {"status": "ERROR", "error": err_excl}
 
     excl_metrics = _score_aligned_action(
-        gt_prev, gt_cur, gt_next, gt_cur_expr_smooth,
-        al_excl[1], al_excl[2], win_X_norm[1], win_X_norm[3],
-        None, None, lam_prev, char_h, organ_radius, grid, r_gt, is_exclude=True,
+        gt_prev,
+        gt_cur,
+        gt_next,
+        gt_cur_expr_smooth,
+        al_excl[1],
+        al_excl[2],
+        win_X_norm[1],
+        win_X_norm[3],
+        None,
+        None,
+        lam_prev,
+        char_h,
+        organ_radius,
+        grid,
+        r_gt,
+        is_exclude=True,
     )
 
     return {
@@ -328,7 +342,11 @@ def evaluate_spateo_perturbed_slice(
         if len(pert_xy_gt_frame) >= 5
         else pert_xy_gt_frame.astype(np.float64)
     )
-    pert_X_norm = normalize_log1p_counts(pert_X_raw) if len(pert_X_raw) > 0 else np.zeros((0, base["win_X_norm"][2].shape[1]), dtype=np.float32)
+    pert_X_norm = (
+        normalize_log1p_counts(pert_X_raw)
+        if len(pert_X_raw) > 0
+        else np.zeros((0, base["win_X_norm"][2].shape[1]), dtype=np.float32)
+    )
 
     # Action = Keep: run REAL 5-slice st.align.morpho_align([t-2, t-1, t_pert, t+1, t+2])
     if len(jit_t) < 20:
@@ -348,12 +366,22 @@ def evaluate_spateo_perturbed_slice(
             keep_metrics = {"L_chain": 1.0, "L_3d_geom": 1.2, "L_3d_expr_norm": 1.0, "L_total": 1.07}
         else:
             keep_metrics = _score_aligned_action(
-                base["win_coords"][1], base["win_coords"][2], base["win_coords"][3],
+                base["win_coords"][1],
+                base["win_coords"][2],
+                base["win_coords"][3],
                 base["gt_cur_expr_smooth"],
-                al_keep[1], al_keep[3], base["win_X_norm"][1], base["win_X_norm"][3],
-                al_keep[2], pert_X_norm,
-                base["lam_prev"], base["char_h"], base["organ_radius"],
-                base["grid"], base["r_gt"], is_exclude=False,
+                al_keep[1],
+                al_keep[3],
+                base["win_X_norm"][1],
+                base["win_X_norm"][3],
+                al_keep[2],
+                pert_X_norm,
+                base["lam_prev"],
+                base["char_h"],
+                base["organ_radius"],
+                base["grid"],
+                base["r_gt"],
+                is_exclude=False,
             )
 
     excl_metrics = base["excl_metrics"]
@@ -362,7 +390,12 @@ def evaluate_spateo_perturbed_slice(
     # Action = Flag+Mask (optional, when localized mask removes bad region before Spateo alignment)
     mask_metrics = None
     gain_mask = 0.0
-    if mask_cells is not None and len(mask_cells) == len(jit_t) and np.any(mask_cells) and int(np.sum(~mask_cells)) >= 30:
+    if (
+        mask_cells is not None
+        and len(mask_cells) == len(jit_t)
+        and np.any(mask_cells)
+        and int(np.sum(~mask_cells)) >= 30
+    ):
         keep_m = ~mask_cells
         ad_mask = [
             _make_ad(base["jit_coords"][0], base["win_X_norm"][0], base["win_labels"][0]),
@@ -374,12 +407,22 @@ def evaluate_spateo_perturbed_slice(
         al_mask, _, err_mask = run_spateo_morpho_stack(ad_mask, device=device, max_iter=max_iter)
         if err_mask is None:
             mask_metrics = _score_aligned_action(
-                base["win_coords"][1], base["win_coords"][2], base["win_coords"][3],
+                base["win_coords"][1],
+                base["win_coords"][2],
+                base["win_coords"][3],
                 base["gt_cur_expr_smooth"],
-                al_mask[1], al_mask[3], base["win_X_norm"][1], base["win_X_norm"][3],
-                al_mask[2], pert_X_norm[keep_m],
-                base["lam_prev"], base["char_h"], base["organ_radius"],
-                base["grid"], base["r_gt"], is_exclude=False,
+                al_mask[1],
+                al_mask[3],
+                base["win_X_norm"][1],
+                base["win_X_norm"][3],
+                al_mask[2],
+                pert_X_norm[keep_m],
+                base["lam_prev"],
+                base["char_h"],
+                base["organ_radius"],
+                base["grid"],
+                base["r_gt"],
+                is_exclude=False,
             )
             gain_mask = float(keep_metrics["L_total"] - mask_metrics["L_total"])
 

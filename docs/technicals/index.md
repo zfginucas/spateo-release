@@ -15,4 +15,5 @@ automatic_spatial_reading_validation
 automatic_spatial_reading_benchmark_zh
 serial_slice_quality_control
 spateo_referee_v21_zh
+spateo_referee_workflow_contract_zh
 ```

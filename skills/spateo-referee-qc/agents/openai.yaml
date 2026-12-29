@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spateo-Referee 3D Slice QC Viewer"
+  short_description: "Run Spateo-Referee v2.1 slice QC and build an interactive offline HTML report"
+  default_prompt: "Use $spateo-referee-qc to run Spateo-Referee v2.1 pre-alignment 3D slice QC and generate an interactive HTML quality report."

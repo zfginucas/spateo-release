@@ -47,10 +47,17 @@ def evaluate_window_utility(
     t = target_idx
     if t <= 0 or t >= clean_series.n_slices - 1:
         return {
-            "L_expr_keep": 0.0, "L_expr_excl": 0.0, "L_expr_mask": 0.0,
-            "L_geom_keep": 0.0, "L_geom_excl": 0.0, "L_geom_mask": 0.0,
-            "L_tot_keep": 0.0, "L_tot_excl": 0.0, "L_tot_mask": 0.0,
-            "gain_excl": 0.0, "gain_mask": 0.0,
+            "L_expr_keep": 0.0,
+            "L_expr_excl": 0.0,
+            "L_expr_mask": 0.0,
+            "L_geom_keep": 0.0,
+            "L_geom_excl": 0.0,
+            "L_geom_mask": 0.0,
+            "L_tot_keep": 0.0,
+            "L_tot_excl": 0.0,
+            "L_tot_mask": 0.0,
+            "gain_excl": 0.0,
+            "gain_mask": 0.0,
         }
 
     # Build shared evaluation grid over the clean flanking window [t-1, t, t+1]
@@ -63,19 +70,23 @@ def evaluate_window_utility(
 
     has_raw = clean_series.expr_scale_mode == "raw_counts"
     r_prev = rasterize_slice(
-        clean_series.slices[t - 1].coords, grid,
+        clean_series.slices[t - 1].coords,
+        grid,
         total_counts=clean_series.slices[t - 1].total_counts if has_raw else None,
     )
     r_next = rasterize_slice(
-        clean_series.slices[t + 1].coords, grid,
+        clean_series.slices[t + 1].coords,
+        grid,
         total_counts=clean_series.slices[t + 1].total_counts if has_raw else None,
     )
     r_gt = rasterize_slice(
-        clean_series.slices[t].coords, grid,
+        clean_series.slices[t].coords,
+        grid,
         total_counts=clean_series.slices[t].total_counts if has_raw else None,
     )
     r_pert = rasterize_slice(
-        pert_series.slices[t].coords, grid,
+        pert_series.slices[t].coords,
+        grid,
         total_counts=pert_series.slices[t].total_counts if has_raw else None,
     )
 
@@ -177,7 +188,9 @@ def evaluate_window_utility(
     # Exclude is beneficial if joint reconstruction improves OR any single physical modality suffers
     # catastrophic net loss (>0.12 worse than neighbor interpolation!)
     gain_excl_multi = float(max(gain_joint, 0.55 * gain_u - 0.08, 0.55 * gain_rho - 0.06, 0.55 * gain_geom - 0.05))
-    gain_mask_multi = float(max(L_tot_keep - L_tot_mask, 0.60 * (e_u_keep - e_u_mask), 0.60 * (e_rho_keep - e_rho_mask)))
+    gain_mask_multi = float(
+        max(L_tot_keep - L_tot_mask, 0.60 * (e_u_keep - e_u_mask), 0.60 * (e_rho_keep - e_rho_mask))
+    )
 
     return {
         "L_expr_keep": L_expr_keep,
