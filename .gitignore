@@ -1,6 +1,8 @@
 
 spateo_release.egg-info/
 *.html
+!docs/index.html
+!docs/.nojekyll
 # vscode related
 .vscode/
 spateo/.vscode/

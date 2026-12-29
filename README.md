@@ -121,6 +121,8 @@ adata = result.adata  # Exactly one complete input; inspect result.datasets for 
 
 ## Pre-alignment 3D serial-slice quality control (Spateo-Referee v2.1)
 
+**Interactive Project Showcase (Algorithm Principle, Workflow & Benchmarks):** https://zfginucas.github.io/spateo-release/
+
 ```python
 import spateo as st
 

@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spateo-Referee v2.1 · 三维空间转录组切片质控引擎</title>
+<meta name="description" content="Spateo-Referee v2.1：面向三维空间转录组重建前的统一多尺度三维预测残差场与真实 Spateo 3D 损益驱动单调质控引擎。">
+<style>
+:root{
+  --bg:#f6f8fc; --surface:#ffffff; --ink:#0f172a; --ink2:#334155; --muted:#64748b;
+  --line:#e2e8f0; --navy:#0b1c36; --navy2:#17355f; --blue:#2563eb; --teal:#0d9488;
+  --cyan:#0891b2; --green:#15803d; --amber:#d97706; --red:#dc2626;
+  --soft-blue:#eff6ff; --soft-green:#ecfdf5; --soft-amber:#fffbeb; --soft-red:#fef2f2;
+  --radius:14px; --shadow:0 6px 24px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+a{color:var(--blue); text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Top Nav */
+.nav{
+  position:sticky; top:0; z-index:40;
+  background:rgba(11,28,54,.92); backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav-in{
+  max-width:1240px; margin:auto; padding:0 20px; height:56px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.brand{color:#fff; font-weight:800; font-size:16px; letter-spacing:.01em; display:flex; align-items:center; gap:9px; white-space:nowrap}
+.brand .ver{font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:rgba(56,189,248,.18); color:#7dd3fc; border:1px solid rgba(125,211,252,.35)}
+.nav-links{display:flex; gap:18px; overflow-x:auto; align-items:center}
+.nav-links a{color:#cbd5e1; font-size:13px; font-weight:500; white-space:nowrap}
+.nav-links a:hover{color:#fff; text-decoration:none}
+.nav-cta{background:#2563eb; color:#fff !important; padding:6px 13px; border-radius:8px; font-weight:600 !important}
+.nav-cta:hover{background:#1d4ed8}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(circle at 82% 20%, rgba(14,165,233,.22), transparent 44%),
+    radial-gradient(circle at 18% 85%, rgba(37,99,235,.22), transparent 48%),
+    linear-gradient(135deg, #09172e 0%, #132c52 55%, #163b69 100%);
+  color:#fff; padding:54px 20px 44px;
+}
+.hero-in{max-width:1240px; margin:auto}
+.pill-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
+.pill{
+  font-size:12px; font-weight:600; padding:4px 11px; border-radius:999px;
+  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16); color:#e2e8f0;
+}
+.pill.green{background:rgba(21,128,61,.28); border-color:rgba(74,222,128,.4); color:#bbf7d0}
+.hero h1{margin:0 0 12px; font-size:clamp(28px,4vw,42px); line-height:1.18; letter-spacing:-.02em}
+.hero .lead{max-width:860px; color:#cbd5e1; font-size:clamp(15px,1.5vw,17px); margin:0 0 24px}
+.hero-btns{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:32px}
+.btn{
+  display:inline-flex; align-items:center; gap:7px; padding:10px 18px; border-radius:10px;
+  font-weight:600; font-size:14px; cursor:pointer; border:1px solid transparent; transition:.15s;
+}
+.btn-primary{background:#38bdf8; color:#08203a}
+.btn-primary:hover{background:#7dd3fc; text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.09); color:#fff; border-color:rgba(255,255,255,.22)}
+.btn-ghost:hover{background:rgba(255,255,255,.17); text-decoration:none}
+.btn-light{background:#fff; color:var(--ink); border-color:var(--line)}
+.btn-light:hover{background:#f1f5f9; text-decoration:none}
+
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px}
+.kpi{
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13);
+  border-radius:12px; padding:14px 16px; backdrop-filter:blur(4px);
+}
+.kpi .val{font-size:24px; font-weight:800; color:#fff; line-height:1.2; font-variant-numeric:tabular-nums}
+.kpi .val.cyan{color:#38bdf8} .kpi .val.mint{color:#4ade80}
+.kpi .lbl{font-size:12px; color:#cbd5e1; margin-top:4px}
+.kpi .sub{font-size:11px; color:#94a3b8; margin-top:2px}
+
+/* Sections */
+main{max-width:1240px; margin:auto; padding:28px 20px 64px}
+section.block{margin-bottom:44px; scroll-margin-top:72px}
+.sec-head{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px; margin-bottom:16px}
+.sec-kicker{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--blue); margin-bottom:4px}
+.sec-head h2{margin:0; font-size:24px; letter-spacing:-.01em}
+.sec-desc{color:var(--muted); margin:4px 0 0; max-width:820px; font-size:14px}
+
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px}
+.grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px}
+
+/* Problem cards */
+.prob-card{border-top:4px solid var(--red); background:var(--surface); border-radius:12px; padding:16px 18px; border-left:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
+.prob-card.amber{border-top-color:var(--amber)}
+.prob-card.blue{border-top-color:var(--blue)}
+.prob-card h3{margin:0 0 6px; font-size:16px}
+.prob-card p{margin:0; color:var(--ink2); font-size:13.5px}
+.stat-pill{display:inline-block; margin-top:10px; font-size:12px; font-weight:700; padding:3px 9px; border-radius:6px; background:var(--soft-red); color:var(--red)}
+.prob-card.amber .stat-pill{background:var(--soft-amber); color:#b45309}
+.prob-card.blue .stat-pill{background:var(--soft-blue); color:#1d4ed8}
+
+/* Interactive 6-Stage Stepper */
+.stage-tabs{display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:8px; margin-bottom:14px}
+.stage-btn{
+  text-align:left; padding:11px 13px; border-radius:11px; border:1px solid var(--line);
+  background:#fff; cursor:pointer; transition:.15s; font:inherit;
+}
+.stage-btn:hover{border-color:#93c5fd; background:#f8fbff}
+.stage-btn.active{border-color:var(--blue); background:var(--soft-blue); box-shadow:0 0 0 2px rgba(37,99,235,.15)}
+.stage-btn .st-num{font-size:11px; font-weight:800; color:var(--blue); text-transform:uppercase}
+.stage-btn .st-title{font-size:13.5px; font-weight:700; color:var(--ink); margin-top:2px}
+.stage-detail{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:20px 22px; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr); gap:18px;
+}
+.formula-box{
+  background:#0f172a; color:#e2e8f0; border-radius:10px; padding:13px 15px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; line-height:1.6; overflow-x:auto;
+}
+.case-box{background:var(--soft-green); border-left:4px solid var(--green); border-radius:9px; padding:13px 14px; font-size:13.5px}
+.case-box strong{color:#14532d}
+.tag-list{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.tag{font-size:11.5px; font-weight:600; padding:3px 8px; border-radius:6px; background:#f1f5f9; color:var(--ink2)}
+
+/* Live Simulator */
+.sim-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr); gap:18px; align-items:start}
+.preset-row{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px}
+.preset-btn{
+  padding:6px 11px; font-size:12px; font-weight:600; border-radius:8px;
+  border:1px solid var(--line); background:#fff; cursor:pointer; color:var(--ink2);
+}
+.preset-btn:hover{border-color:var(--blue); color:var(--blue); background:var(--soft-blue)}
+.slider-list{display:grid; gap:10px}
+.sl-row{display:grid; grid-template-columns:175px 1fr 56px 56px; gap:10px; align-items:center; font-size:12.5px}
+.sl-row input[type=range]{width:100%; accent-color:var(--blue)}
+.sl-val{text-align:right; font-weight:700; font-variant-numeric:tabular-nums}
+.sl-wt{text-align:right; color:var(--muted); font-size:11.5px; font-variant-numeric:tabular-nums}
+.ctx-row{display:flex; flex-wrap:wrap; gap:14px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); font-size:13px}
+.ctx-row label{display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-weight:600; color:var(--ink2)}
+.sim-out{background:#0f172a; color:#f8fafc; border-radius:12px; padding:18px}
+.verdict-big{display:inline-block; padding:5px 14px; border-radius:999px; font-size:15px; font-weight:800; letter-spacing:.03em}
+.v-Keep{background:#15803d; color:#fff}
+.v-Flag{background:#d97706; color:#fff}
+.v-Exclude{background:#dc2626; color:#fff}
+.gauge-wrap{margin:14px 0}
+.gauge-head{display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px; color:#cbd5e1}
+.gauge-bar{height:12px; background:rgba(255,255,255,.12); border-radius:999px; position:relative; overflow:visible}
+.gauge-fill{height:100%; border-radius:999px; transition:width .18s}
+.gauge-mark{position:absolute; top:-4px; bottom:-4px; width:2px; background:#fff}
+.sim-note{font-size:12.5px; color:#cbd5e1; margin-top:12px; line-height:1.55; border-top:1px solid rgba(255,255,255,.12); padding-top:10px}
+
+/* Tabs */
+.tabs{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; border-bottom:1px solid var(--line); padding-bottom:8px}
+.tab-btn{
+  padding:8px 14px; border-radius:8px; border:1px solid transparent; background:transparent;
+  font:inherit; font-size:13.5px; font-weight:600; color:var(--muted); cursor:pointer;
+}
+.tab-btn:hover{background:#eef2f7; color:var(--ink)}
+.tab-btn.active{background:var(--navy); color:#fff}
+.tab-pane{display:none}.tab-pane.active{display:block}
+
+/* Tables & SVGs */
+.tbl-wrap{overflow-x:auto}
+table{width:100%; border-collapse:collapse; font-size:13px}
+th,td{padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle}
+th{background:#f1f5f9; font-weight:700; color:var(--ink2); white-space:nowrap}
+td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
+tr.hl{background:#eff6ff; font-weight:700}
+tr.hl td:first-child{color:#1d4ed8}
+.svg-box svg{width:100%; height:auto; display:block}
+
+/* Figures & Lightbox */
+.fig-card{background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:var(--shadow)}
+.fig-card img{width:100%; display:block; cursor:zoom-in; background:#fff; transition:transform .2s}
+.fig-card img:hover{opacity:.96}
+.fig-cap{padding:12px 15px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:13px}
+.lightbox{
+  position:fixed; inset:0; z-index:99; background:rgba(9,15,28,.9);
+  display:none; align-items:center; justify-content:center; padding:24px; cursor:zoom-out;
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:96vw; max-height:92vh; border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,.6); background:#fff}
+
+/* Code block */
+.code-wrap{position:relative}
+.copy-btn{
+  position:absolute; top:10px; right:10px; background:rgba(255,255,255,.12); color:#e2e8f0;
+  border:1px solid rgba(255,255,255,.22); border-radius:7px; padding:4px 10px; font-size:12px; cursor:pointer;
+}
+.copy-btn:hover{background:rgba(255,255,255,.22)}
+pre{margin:0; background:#0f172a; color:#e2e8f0; border-radius:11px; padding:16px; overflow-x:auto; font-size:13px; line-height:1.58}
+
+footer{
+  background:var(--navy); color:#94a3b8; padding:28px 20px; font-size:13px;
+}
+.foot-in{max-width:1240px; margin:auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px}
+footer a{color:#7dd3fc}
+
+@media(max-width:860px){
+  .stage-detail,.sim-grid{grid-template-columns:1fr}
+  .sl-row{grid-template-columns:140px 1fr 48px}
+  .sl-wt{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <div class="brand">Spateo-Referee <span class="ver">v2.1 Main Line</span></div>
+    <div class="nav-links">
+      <a href="#principle">核心原理</a>
+      <a href="#pipeline">6 阶段流程</a>
+      <a href="#simulator">打分沙盒</a>
+      <a href="#calibration">真实 3D 损益</a>
+      <a href="#results">盲测与实景</a>
+      <a href="#workflow">代码与部署</a>
+      <a class="nav-cta" href="https://github.com/zfginucas/spateo-release" target="_blank" rel="noopener">GitHub 仓库</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="pill-row">
+      <span class="pill green">✓ 8/8 零泄漏独立审计 PASS</span>
+      <span class="pill">75/75 自动化单元测试通过</span>
+      <span class="pill">纯 CPU · 零 GPU 依赖</span>
+      <span class="pill">7 物种 + 3 大零接触跨平台验证</span>
+    </div>
+    <h1>Spateo-Referee v2.1<br>三维空间转录组重建前切片质控引擎</h1>
+    <p class="lead">
+      告别“零散堆砌 10 条手工规则”。以<strong>统一多尺度三维预测残差场（Route 2）</strong>为物理底座，结合
+      <strong>644 轮真实 <code>st.align.morpho_align</code> 三维重建损益驱动的 16 参数严格单调逻辑回归（Route 3）</strong>，
+      在进入三维对齐前毫秒～秒级识别单张故障、连续多张坏块、局部破洞/暗斑（<code>SpatialMask</code>）与错层好片（<code>ReinsertionAdvisor</code>）。
+    </p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="#simulator">▶ 体验冻结公式打分沙盒</a>
+      <a class="btn btn-ghost" href="technicals/spateo_referee_v21/Spateo_Referee_%E7%AE%97%E6%B3%95%E5%8E%9F%E7%90%86%E4%B8%8E%E7%BB%93%E6%9E%9C.pdf" target="_blank">📄 查看 17 页完整原理与结果 PDF</a>
+      <a class="btn btn-ghost" href="technicals/spateo_referee_v21/fig_main_spateo_referee_v3.pdf" target="_blank">🖼 下载 Nature 级主图矢量 PDF</a>
+      <a class="btn btn-ghost" href="https://github.com/zfginucas/spateo-release/blob/main/docs/technicals/spateo_referee_workflow_contract_zh.md" target="_blank" rel="noopener">⚙ 模块契约与交接文档</a>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="val cyan">96 / 36.5M</div>
+        <div class="lbl">验证覆盖规模</div>
+        <div class="sub">89 主序列 + 7 外部卷 · 跨 7 物种/4 平台</div>
+      </div>
+      <div class="kpi">
+        <div class="val mint">96.9% / 99.5%</div>
+        <div class="lbl">Pool B 复合拦截 / 硬负例特异</div>
+        <div class="sub">71 套留出盲测 1,355 轮 · 邻片连带仅 0.085%</div>
+      </div>
+      <div class="kpi">
+        <div class="val mint">+0.241 (#1)</div>
+        <div class="lbl">Pool C 跨平台综合 3D 净收益</div>
+        <div class="sub">Open-ST +0.298 · Visium +0.267 · MERFISH 100%</div>
+      </div>
+      <div class="kpi">
+        <div class="val cyan">80.0% / 93.3%</div>
+        <div class="lbl">小鼠心脏 E11.5 专家真值</div>
+        <div class="sub">Head B1 (κ=0.47) / B2 (κ=0.76) 全面领先基线</div>
+      </div>
+      <div class="kpi">
+        <div class="val">−15.2% / +11pp</div>
+        <div class="lbl">真实野生 morpho_align 改善</div>
+        <div class="sub">心脏配准距 −15.2% · 斑马鱼 P10 +11.0 pp</div>
+      </div>
+      <div class="kpi">
+        <div class="val">0.96 s</div>
+        <div class="lbl">45 万细胞单片耗时</div>
+        <div class="sub">157 万细胞全脑 ABCA-3 仅 3.82 s（纯 CPU）</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- SECTION 1: WHY & PRINCIPLE -->
+  <section id="principle" class="block">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">01 · Core Problem &amp; Physics Principle</div>
+        <h2>为什么三维重建前必须做“3D 预测残差 + 下游损益”质控？</h2>
+        <p class="sec-desc">单张坏片留在连续切片栈中，会通过三条物理路径放大为全局三维重构灾难；传统 2D 质控或朴素邻片比值无法兼顾灵敏度、特异性与防连续坏块。</p>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="prob-card">
+        <h3>① 链式多米诺漂移（L<sub>chain</sub>，30%）</h3>
+        <p>Spateo 逐层链式非刚体配准；单张撕裂或错层片会拖拽上方所有完好切片整体歪斜。</p>
+        <span class="stat-pill">实测漂移暴涨 3.1× ~ 4.7×（心脏桥接后误差直降 36×）</span>
+      </div>
+      <div class="prob-card amber">
+        <h3>② 器官壁撕裂与假空腔（L<sub>geom</sub>，35%）</h3>
+        <p>边缘缺损、碎裂与稀疏切片切穿三维曲面重建，导致心腔/脑区表面出现断层凹陷。</p>
+        <span class="stat-pill">碎裂片 3D 几何误差翻倍（0.484 → 1.029）</span>
+      </div>
+      <div class="prob-card blue">
+        <h3>③ 空间表达“黑带”失真（L<sub>expr</sub>，35%）</h3>
+        <p>2× 均匀偏暗可被归一化完全恢复（删片反亏 −0.043）；但 20× 极暗片基因归零崩塌无法恢复。</p>
+        <span class="stat-pill">20× 暗片表达误差暴涨 3.1×（0.142 → 0.434）</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: INTERACTIVE 6-STAGE PIPELINE -->
+  <section id="pipeline" class="block">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">02 · Interactive 6-Stage Architecture</div>
+        <h2>端到端 6 阶段在线推理流水线（点击各阶段查看公式与实景案例）</h2>
+        <p class="sec-desc">任意新 3D 切片卷输入 → 零重训、不跑 Spateo、不删细胞，纯 CPU 毫秒～秒级输出四档分级指令（Keep / Flag+Mask / C-Flag / Exclude）。</p>
+      </div>
+    </div>
+    <div class="stage-tabs" id="stageTabs"></div>
+    <div class="stage-detail" id="stageDetail"></div>
+  </section>
+
+  <!-- SECTION 3: LIVE MONOTONE LOGISTIC SIMULATOR -->
+  <section id="simulator" class="block">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">03 · Interactive Live Sandbox (Exact Frozen v2.1 Model)</div>
+        <h2>冻结单调逻辑回归在线沙盒（实时体验 16 参数公式）</h2>
+        <p class="sec-desc">本沙盒直接运行仓库内置的 <code>head_b1_v21_spateo_logistic.json</code> 精确权重（<code>w_j ≥ 0</code> 严格单调，SHA-256 锁定）。拖动滑块或点击下方真实案例预设，直观验证隐蔽复合坏片拦截、端片防误杀与错层片禁删护栏。</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="preset-row" id="presetRow"></div>
+      <div class="sim-grid">
+        <div>
+          <div class="slider-list" id="sliderList"></div>
+          <div class="ctx-row">
+            <label><input type="checkbox" id="ctxAligned" checked> 2D 已对齐 (I<sub>aligned</sub>, +0.75)</label>
+            <label><input type="checkbox" id="ctxEdge"> 器官极区端片 (I<sub>edge</sub>, −0.75)</label>
+            <label><input type="checkbox" id="ctxSmall"> 极小切片 N&lt;100 (I<sub>small</sub>, −0.75)</label>
+          </div>
+        </div>
+        <div class="sim-out">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <span style="font-size:12px;color:#94a3b8;font-weight:700;text-transform:uppercase">Live Verdict 实时裁决</span>
+            <span id="simVerdict" class="verdict-big v-Keep">Keep</span>
+          </div>
+          <div class="gauge-wrap">
+            <div class="gauge-head"><span>删片概率 p<sub>excl</sub> = σ(w<sub>excl</sub><sup>⊤</sup>x − 2.084)</span><strong id="valPexcl">0.11</strong></div>
+            <div class="gauge-bar">
+              <div id="barPexcl" class="gauge-fill" style="width:11%;background:#ef4444"></div>
+              <div class="gauge-mark" style="left:55.1%" title="τ_excl = 0.551"></div>
+            </div>
+            <div style="font-size:11px;color:#94a3b8;margin-top:3px">删片闸门 τ<sub>excl</sub> = 0.551（白线）</div>
+          </div>
+          <div class="gauge-wrap">
+            <div class="gauge-head"><span>警告概率 p<sub>flag</sub> = max(p<sub>excl</sub>, σ(w<sub>flag</sub><sup>⊤</sup>x − 2.604))</span><strong id="valPflag">0.11</strong></div>
+            <div class="gauge-bar">
+              <div id="barPflag" class="gauge-fill" style="width:11%;background:#f59e0b"></div>
+              <div class="gauge-mark" style="left:43.8%" title="τ_flag = 0.438"></div>
+            </div>
+            <div style="font-size:11px;color:#94a3b8;margin-top:3px">警告闸门 τ<sub>flag</sub> = 0.438（白线）</div>
+          </div>
+          <div id="simExplain" class="sim-note"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: REAL SPATEO 3D CALIBRATION & WEIGHTS -->
+  <section id="calibration" class="block">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">04 · Offline Real-Spateo 3D Utility Calibration (Pool A · 644 Trials)</div>
+        <h2>用真实 Spateo 3D 重建定死拐点与物理权重（0 人工主观调参）</h2>
+        <p class="sec-desc">在仅限开发集 Pool A（18 套，全 7 物种）上跑完 644 次真实 <code>st.align.morpho_align</code>，实测留片 vs 删片桥接的净收益 ΔU = L<sub>Keep</sub> − L<sub>Excl</sub>，自动学出完全符合物理直觉的 16 个单调权重。</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin:0 0 6px">真实 Spateo 3D 崩塌曲线：删片净收益 ΔU（Pool A 实测）</h3>
+        <p class="muted" style="margin:0 0 10px;font-size:12.5px">正值（红/蓝）表示删片桥接净降 3D 总误差；负值（绿）表示保留原片远胜删片（如 2× UMI 轻度偏暗与自然端片）。</p>
+        <div id="collapseSvg" class="svg-box"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Head B1 v2.1 自动学出的 12 维残差权重（严格 w<sub>j</sub> ≥ 0）</h3>
+        <p class="muted" style="margin:0 0 10px;font-size:12.5px">形态缺损 <code>r_miss_or_area (4.67)</code> 与碎裂度 <code>r_frag (2.13)</code> 主导删片；局部稀疏、总孔洞与错层尖刺删片权重严格为 0.000。</p>
+        <div id="weightsSvg" class="svg-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: BENCHMARKS, WILD 3D & FIGURES -->
+  <section id="results" class="block">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">05 · Zero-Leakage Benchmarks &amp; Wild 3D Validation</div>
+        <h2>零泄漏跨物种/跨平台盲测与纯野生 3D 重建效果</h2>
+        <p class="sec-desc">Pool A (18 开发) / Pool B (71 内部盲测) / Pool C (3 大外部平台) 物理严格隔离且 SHA-256 锁定，模型冻结后零调参一次性盲考。</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tabs" id="resTabs">
+        <button class="tab-btn active" data-pane="poolb">Pool B · 71 套盲测 (1,355 轮)</button>
+        <button class="tab-btn" data-pane="poolc">Pool C · 3 大外部平台金库</button>
+        <button class="tab-btn" data-pane="wild">纯野生 3D &amp; 心脏专家真值</button>
+        <button class="tab-btn" data-pane="figures">发表级主图图鉴 (点击放大)</button>
+      </div>
+
+      <!-- TAB 1: POOL B -->
+      <div id="pane-poolb" class="tab-pane active">
+        <div class="grid2" style="margin-bottom:14px">
+          <div class="svg-box" id="poolbChart"></div>
+          <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:13.5px;color:var(--ink2)">
+            <div class="case-box"><strong>隐蔽复合坏片跃迁 +55.4 pp：</strong>单切片 2D（Scater）仅检出 3.1%，零训练统计标尺为 21.5%，Spateo-Referee v2.1 主力模型达 <strong>76.9%（含 Flag 96.9%）</strong>，同时保持 <strong>99.5%</strong> 硬负例特异性。</div>
+            <div class="case-box" style="background:var(--soft-blue);border-left-color:var(--blue)"><strong style="color:#1e3a8a">千片不足 1 例邻片连带误伤：</strong>精准双参考池隔离将邻片连带误删压低至 <strong>0.085%</strong>（朴素邻片法的 1/6），且 Stage 5 错层 vs 污染区分率达 <strong>83.3%–87.8%</strong>。</div>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>评测方法</th>
+                <th class="num">复合删 Recall</th>
+                <th class="num">复合含 Flag</th>
+                <th class="num">硬负例特异 ↑</th>
+                <th class="num">邻片连带误伤 ↓</th>
+                <th class="num">Pool B 3D 净收益 ΔU</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>单切片 2D（Scater）</td><td class="num">3.1%</td><td class="num">38.5%</td><td class="num">100.0%</td><td class="num">0.003%</td><td class="num">+0.012</td></tr>
+              <tr><td>全序列 MAD（B1）</td><td class="num">49.2%</td><td class="num">66.2%</td><td class="num">92.6%</td><td class="num">0.391%</td><td class="num">+0.131</td></tr>
+              <tr><td>朴素邻片差值（B2）</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num" style="color:var(--red);font-weight:700">44.7% (不可用)</td><td class="num">0.525%</td><td class="num">+0.222*</td></tr>
+              <tr><td>零训练统计标尺（Head A v2.1）</td><td class="num">21.5%</td><td class="num">69.2%</td><td class="num">99.5%</td><td class="num">0.113%</td><td class="num">+0.179</td></tr>
+              <tr><td>浅层单调树对照（Head B2 v2.1）</td><td class="num">73.9%</td><td class="num">98.5%</td><td class="num">95.8%</td><td class="num">0.182%</td><td class="num">+0.180</td></tr>
+              <tr class="hl"><td>Spateo-Referee v2.1 主力（Head B1）</td><td class="num">76.9%</td><td class="num">96.9%</td><td class="num">99.5%</td><td class="num">0.085%</td><td class="num">+0.205</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: POOL C -->
+      <div id="pane-poolc" class="tab-pane">
+        <div class="grid2" style="margin-bottom:14px">
+          <div class="svg-box" id="poolcChart"></div>
+          <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:13.5px;color:var(--ink2)">
+            <div class="case-box"><strong>三大零接触未见平台全线第一：</strong>在所有硬负例特异性 ≥ 90% 的安全方法中，Head B1 v2.1 以 <strong>+0.241</strong> 斩获综合第 1（超 Head A +25.1%、超 SelfNull +9.6%）。</div>
+            <div class="case-box" style="background:var(--soft-blue);border-left-color:var(--blue)"><strong style="color:#1e3a8a">极短序列与 log_norm 跨平台稳健：</strong>通过三视角模态增强 + 物理单位配对补齐，在 4 片 DLPFC Visium 获 <strong>+0.267（100% 特异）</strong>，在 Allen ABCA-2 MERFISH（log_norm 跳过捕获）获 <strong>100% 复合检出 / 100% 特异</strong>，在 110 万细胞 Open-ST 获全场最高 <strong>+0.298</strong>。</div>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>方法</th>
+                <th class="num">Open-ST (1.10M 细胞)</th>
+                <th class="num">DLPFC Visium (4 片短卷)</th>
+                <th class="num">ABCA-2 MERFISH (log_norm)</th>
+                <th class="num">Pool C 特异性</th>
+                <th class="num">Pool C 综合 ΔU</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>单切片 2D（Scater）</td><td class="num">−0.013</td><td class="num">−0.009</td><td class="num">0.000</td><td class="num">100.0%</td><td class="num">−0.008</td></tr>
+              <tr><td>全序列 MAD</td><td class="num">+0.107</td><td class="num">+0.344 (特异 44%)</td><td class="num">+0.030</td><td class="num" style="color:var(--red)">64.3%</td><td class="num">+0.243*</td></tr>
+              <tr><td>零训练统计标尺（Head A v2.1）</td><td class="num">+0.284</td><td class="num">+0.193</td><td class="num">+0.070</td><td class="num">100.0%</td><td class="num">+0.192</td></tr>
+              <tr><td>浅层单调树（Head B2 v2.1）</td><td class="num">+0.244</td><td class="num">+0.237</td><td class="num">+0.030 (复合 0%)</td><td class="num">85.7%</td><td class="num">+0.205</td></tr>
+              <tr class="hl"><td>Spateo-Referee v2.1 主力（Head B1）</td><td class="num">+0.298</td><td class="num">+0.267</td><td class="num">+0.063 (复合 100%)</td><td class="num">92.9%</td><td class="num">+0.241</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: WILD 3D -->
+      <div id="pane-wild" class="tab-pane">
+        <div class="grid2">
+          <div>
+            <h3 style="margin:0 0 8px">留出集小鼠心脏 E11.5 专家真值（n = 15）</h3>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>方法</th><th class="num">TP / FP / FN / TN</th><th class="num">准确率 Acc</th><th class="num">Cohen κ</th></tr></thead>
+                <tbody>
+                  <tr><td>全序列 MAD / 朴素邻片</td><td class="num">2 / 5–6 / 0 / 7–8</td><td class="num">60.0%–66.7%</td><td class="num">≤ 0.30</td></tr>
+                  <tr><td>零训练统计标尺（Head A v2.1）</td><td class="num">1 / 2 / 1 / 11</td><td class="num">80.0%</td><td class="num">+0.286</td></tr>
+                  <tr class="hl"><td>Spateo-Referee v2.1 主力（Head B1）</td><td class="num">2 / 3 / 0 / 10</td><td class="num">80.0%</td><td class="num">+0.471</td></tr>
+                  <tr><td>浅层单调树对照（Head B2 v2.1）</td><td class="num">2 / 1 / 0 / 12</td><td class="num">93.3%</td><td class="num">+0.762</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted" style="font-size:12.5px;margin-top:8px">另有 90 例跨物种盲态人工复核中，v2.0 曾误删的 16 例自然极区端片/正常片（绒猴小脑、涡虫、果蝇、心脏）在 v2.1 零调参全部自动救回。</p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 8px">纯野生卷真实 Spateo <code>morpho_align</code> 前后对比</h3>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>真实野生卷</th><th>质控后 3D 重建实测改善</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>小鼠心脏 E11.5</strong> (14 片)</td><td>邻层配准距离误差 <strong>−15.2%</strong>；最差层细胞类型一致率 <strong>+3.1 ~ +4.8 pp</strong>；主体 27 层剔除 #31/#34/#51 后断裂峰下降 82.3%</td></tr>
+                  <tr><td><strong>斑马鱼 zf10</strong> (14 片未对齐)</td><td>薄弱层 P10 一致率跃升 <strong>+11.0 pp</strong>；配准距离误差 <strong>−12.4%</strong>；中段剔除连续坏片 #4–#5 后一致率翻倍（23.9% → 52.0%）</td></tr>
+                  <tr><td><strong>绒猴小脑 Marmoset1</strong></td><td>Siegel 斜率彻底消除端片误删，<strong>14/14 零误删</strong></td></tr>
+                  <tr><td><strong>人胚 CS13</strong> (跨多芯片)</td><td>跨芯片台阶补偿 + 坐标无关降级 <strong>14/14 零误删</strong>；原生倒转片 #17 纯刚体旋正 −100.4°</td></tr>
+                  <tr><td><strong>极短疏卷 zf18</strong> (边界保护)</td><td>诚实记录过疏删片拉大 Δz 风险，已在 <code>apply_referee_actions</code> 内置 <code>protect_short_sparse=True</code> 自动保护</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: FIGURES GALLERY -->
+      <div id="pane-figures" class="tab-pane">
+        <div class="fig-card" style="margin-bottom:16px">
+          <img src="technicals/spateo_referee_v21/fig_main_spateo_referee_v3.png" alt="Spateo-Referee v2.1 Main Figure v3" class="zoomable">
+          <div class="fig-cap">
+            <span><strong>Figure Main (v3)</strong> · 4 行 8 子图（a–h）Nature 级发表主图：流水线、CS13 3D 刚体旋正、真实 Spateo 崩塌曲线、Pool B/C 盲测与野生心脏/斑马鱼 3D 重构对比</span>
+            <a class="btn btn-light" href="technicals/spateo_referee_v21/fig_main_spateo_referee_v3.pdf" target="_blank">下载矢量 PDF</a>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="fig-card">
+            <img src="technicals/spateo_referee_v21/fig3_v21_spateo_route3.png" alt="Real Spateo 3D Utility Collapse Curves" class="zoomable">
+            <div class="fig-cap">
+              <span><strong>Fig 3 · 真实 Spateo 3D 崩塌曲线与单调权重</strong></span>
+              <span class="muted">点击图片放大</span>
+            </div>
+          </div>
+          <div class="fig-card">
+            <img src="technicals/spateo_referee_v21/fig1_v21_pool_bc.png" alt="Pool B and Pool C Benchmark" class="zoomable">
+            <div class="fig-cap">
+              <span><strong>Fig 1 · Pool B (71) &amp; Pool C 跨平台盲测汇总</strong></span>
+              <span class="muted">点击图片放大</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: ENGINEERING WORKFLOW & CODE -->
+  <section id="workflow" class="block">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">06 · End-to-End Engineering Integration</div>
+        <h2>一键运行与 Spateo 主线工程集成</h2>
+        <p class="sec-desc">核心引擎位于 <code>spateo/preprocessing/referee/</code>，主线门面位于 <code>spateo/preprocessing/slice_quality.py</code>，旧版 <code>bilateral-v3</code> 独立归档于 <code>_legacy_slice_quality.py</code>，配套交互式 HTML 报告生成器位于 <code>skills/spateo-referee-qc/</code>。</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="tabs" id="codeTabs">
+          <button class="tab-btn active" data-code="py">Python 主线 API</button>
+          <button class="tab-btn" data-code="cli">一键 CLI + 交互 HTML</button>
+          <button class="tab-btn" data-code="legacy">历史兼容模式</button>
+        </div>
+        <div class="code-wrap">
+          <button class="copy-btn" id="copyCodeBtn">复制代码</button>
+          <pre id="codeDisplay"></pre>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 10px">仓库模块契约速查</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>路径</th><th>定位与职责</th></tr></thead>
+            <tbody>
+              <tr><td><code>spateo/preprocessing/slice_quality.py</code></td><td>主线入口（~330 行），默认 <code>engine="referee_v21"</code></td></tr>
+              <tr><td><code>spateo/preprocessing/referee/</code></td><td>Stage 0–5 纯 CPU 引擎 + 内置冻结权重（SHA-256）</td></tr>
+              <tr><td><code>.../referee/actions.py</code></td><td><code>apply_referee_actions</code>（含短/疏卷保护 + <code>morpho_align</code> 衔接）</td></tr>
+              <tr><td><code>.../referee/__main__.py</code></td><td>一键 CLI：<code>python -m spateo.preprocessing.referee</code></td></tr>
+              <tr><td><code>skills/spateo-referee-qc/</code></td><td>通用单文件离线交互式 HTML 质控报告 Skill（5 页签）</td></tr>
+              <tr><td><code>.../_legacy_slice_quality.py</code></td><td>历史 <code>bilateral-v3</code> 完整归档（75/75 测试全绿）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox"><img id="lightboxImg" src="" alt="Zoomed Figure"></div>
+
+<footer>
+  <div class="foot-in">
+    <div>
+      <strong>Spateo-Referee v2.1</strong> · Hosted on GitHub Pages from
+      <a href="https://github.com/zfginucas/spateo-release" target="_blank" rel="noopener">zfginucas/spateo-release</a>
+      (forked from <a href="https://github.com/gmhhhhhh-929/spateo-release" target="_blank" rel="noopener">gmhhhhhh-929/spateo-release</a>)
+    </div>
+    <div>
+      Frozen Model SHA-256: <code>360012904d9ecb93...</code> · Pool Split SHA-256: <code>6842ae1e59f53422...</code>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---------- 1. 6-STAGE INTERACTIVE STEPPER ---------- */
+  const STAGES = [
+    {
+      num: "Stage 0", title: "模态自动体检",
+      heading: "Stage 0 · 8 维物理模态探针（profile_series）",
+      desc: "输入任意平台的 3D 连续切片序列（无需手动告知是否为原始计数或是否对齐），1 秒内确定性探测 8 项物理能力标签，不适用通道显式置灰并输出结构化状态码（SKIP_LOG_NORM / SKIP_NO_EXPR / SKIP_SINGLE_LABEL），杜绝静默 NaN 误判。",
+      formula: "expr_scale_mode:\n  non-neg ∧ int_frac ≥ 99.9% ∧ max(X) ≥ 2.0  ⇒ raw_counts\n  else (n_vars > 0)                           ⇒ log_norm\n  n_vars == 0 / annotation one-hot            ⇒ missing\n\nis_aligned_raw:  IoU_med ≥ 0.70 ∧ centroid_spread ≤ 2.0·R_med\nis_lattice:      CV(NN1) < 0.12  (Visium / 小脑整数晶格自动抗饱和)",
+      caseTxt: "<strong>实测验证：</strong>在 89 套主序列中自动检出 5 套名为 count 实为 log_norm 的果蝇文件、拦截非连续伪 3D MERFISH Spinal Cord，并在 157 万细胞纯几何 ABCA-3 上 100% 干净走 SKIP_NO_EXPR（3.82s）。",
+      tags: ["零细胞过滤", "0 静默 NaN", "自动 3D 堆叠轴识别", "跨芯片边界探测"]
+    },
+    {
+      num: "Stage 1–2", title: "粗筛与纯刚体 O(2)",
+      heading: "Stage 1–2 · 坐标无关排雷 + 零形变 O(2) 刚体旋正",
+      desc: "先用坐标无关指标隔离空片（N<5）、极端测序崩盘（E_floor）、严重碎裂与强错序尖刺，防止废片卡断刚体链；再对存活切片执行 72 姿态粗扫（10°×双镜像）+ 截断 ICP / Kabsch SVD 纯刚体旋正。即使整卷已对齐，也会检测并救回孤立旋转的完好切片。",
+      formula: "刚体等距硬约束：  ||RᵀR − I₂||_F < 1e-5   (零缩放 / 零错切 / 面积 100% 守恒)\n孤立旋转片救回：  IoU_L,R < 0.45 ∧ IoU_skip ≥ 0.55\n                  ∧ IoU_after ≥ max(0.65, IoU_before + 0.25)\n2D 安全门控：     IoU_med ≥ 0.70 ⇒ 完整 2D 残差场；否则安全降级坐标无关模式",
+      caseTxt: "<strong>实景案例 · Human CS13 #17：</strong>原始倒转 −100.4°（IoU=0.201），经 O(2) 刚体旋正（正交误差 < 2.1×10⁻¹⁵），避免误判大面积缺失；16 套未对齐主序列全部严格零形变。",
+      tags: ["面积/孔洞 100% 守恒", "正交误差 < 2.1e-15", "孤立旋转片救回", "未对齐自动降级"]
+    },
+    {
+      num: "Stage 3A", title: "双池与 Siegel 趋势",
+      heading: "Stage 3A · 双参考池解耦剥离 + Siegel 50% 崩溃点趋势线",
+      desc: "将几何参考池（pool_geom，2 轮冻结，保留轮廓完整的暗片）与表达参考池（pool_expr，最多 6 轮由外向内剥洋葱）彻底解耦，根除邻片连带误伤；采用 50% 崩溃点 Siegel 重复中位数局部线性斜率 + 非对称 Tukey 降权，彻底解决器官首尾极区自然收窄被误删的难题。",
+      formula: "Siegel 局部线性斜率（带宽 max(11, 0.40·S)，极区 ≤ 7）：\n  β̂_i = median_j median_{k≠j} (y_k − y_j) / (z_k − z_j)\n  α̂_i = median_j (y_j − β̂_i·z_j)\n非对称 IRLS（坏块权重归 0，单调极区保底权 ≥ 0.45）：\n  dip_i = max(0, ŷ_i − y_i)    |P| ≥ max(3, ⌈0.40·S⌉)",
+      caseTxt: "<strong>实景案例：</strong>绒猴小脑 Marmoset1 #1（细胞数仅中位数 4.6% 的自然尖端片）由旧版误删转为安全 Keep；Open-ST #5–#6 连续半缺坏块精准剥离，紧邻好片 #4/#7 零误伤（Pool B 连带仅 0.085%）。",
+      tags: ["双池解耦防连坐", "连续 3–5 片坏块检出", "自然极区保护", "跨芯片台阶补偿"]
+    },
+    {
+      num: "Stage 3B", title: "12 维物理残差场",
+      heading: "Stage 3B · 三正交预测场 → 12 维无量纲物理残差 & SpatialMask",
+      desc: "基于 O(N) 自适应光栅（48²–256²，45 万细胞单片 < 30 ms）同步计算几何密度场、细胞类型对齐捕获亮度场与 Δz 归一化生物连续谱，导出 12 维无量纲非负残差 r_1..12 ≥ 0，并原生定位局部暗斑/穿孔/稀疏的细胞级 SpatialMask（过 ±5 邻片持久解剖护盾）。",
+      formula: "M 形态 (5 维)：r_miss_or_area, r_area_trend, r_hole_iso*, r_frag, r_hole_tot\nD 密度 (3 维)：r_dens_glob, r_dens_trend, r_thin_loc*\nE 捕获 (3 维)：r_cap_glob, r_cap_trend, r_cap_loc* (±5 邻片持久盾)\nC 连续 (1 维)：r_cont_spike = max(d_JS, d_cos)/√(Δz/Δz_med)  (LR ≥ 3.0 门控)\n* 触发即输出细胞级 SpatialMask 索引，避免局部小洞连坐删整片",
+      caseTxt: "<strong>实景案例 · Marmoset1 #17 破洞：</strong>SpatialMask 精准圈出仅占 1.84% 的局部病灶红区，完整保留 98.16% 正常细胞参与三维重构。",
+      tags: ["O(N) 向量化光栅", "类型对齐 UMI 残差", "±5 持久解剖护盾", "细胞级 SpatialMask"]
+    },
+    {
+      num: "Stage 4", title: "单调逻辑回归裁决",
+      heading: "Stage 4 · 真实 Spateo 3D 损益驱动的 16 参数单调逻辑回归（Head B1 v2.1）",
+      desc: "坚决不用黑盒深度学习！仅吃 12 维物理残差 + 3 个上下文开关，由 Pool A 644 轮真实 morpho_align 3D 损益标签以盒约束凸优化（L-BFGS-B, w_j ≥ 0）求得全局唯一最优解。物理保证：任一缺陷加重，风险分严格不减，且同片恒有 p_flag ≥ p_excl。",
+      formula: "c = 0.75·I_aligned − 0.75·I_edge − 0.75·I_small\np_excl = σ( Σ w_excl[j]·clip(r_j, 0, 6) + c − 2.0837 )   闸门 τ_excl = 0.5508\np_flag = max(p_excl, σ( Σ w_flag[j]·clip(r_j, 0, 6) + c − 2.6039 ))   τ_flag = 0.4379\n短序列 S<7 配对补齐：r_area_trend ← −log2(1 − d)（严格单调）",
+      caseTxt: "<strong>实景案例 · Heart E11.5 #34：</strong>单项均未破统计红线（零训练标尺漏判 Keep），但 5 维轻中度偏离合力将 p_excl 推升至 0.648 > 0.551，精准拦截隐蔽复合坏片！",
+      tags: ["16 参数全透明", "严格单调 w_j ≥ 0", "三视角模态增强", "可切 stat_calib / self_null"]
+    },
+    {
+      num: "Stage 5+", title: "重排与下游衔接",
+      heading: "Stage 5 · 错层分诊 + 交互审阅 Skill + apply_referee_actions 下游交接",
+      desc: "C-Flag 切片绝不误删（w_excl[12] ≡ 0），交由 O(S) 路径能量优化器区分错序好片（给出建议槽位）与外来污染；配合 skills/spateo-referee-qc 离线 HTML 审阅与 apply_referee_actions（内置极短/过疏卷安全保护），一键输出可直接喂给 st.align.morpho_align 的切片列表。",
+      formula: "路径总能量：E(π) = Σ D(π_k, π_{k+1})\n  heal = D(l, r) / (0.5·(D(i,l) + D(i,r))) ≤ 0.55\n  ΔE_rel = (E_orig − E_best) / E_orig ≥ 15%  ⇒ LIKELY_MISORDERED (给建议槽位 k*)\n短疏卷护栏：S ≤ 16 或未对齐时自动限制非灾难删片 ≤ 25% 且保留 ≥ 8 片",
+      caseTxt: "<strong>实测指标：</strong>Pool B 盲测错层 vs 污染区分准确率 <strong>83.3%–87.8%</strong>；Marmoset2 #1 野生连续性突跳从旧版误删保护为 C-Flag 交人工复核。",
+      tags: ["错层不误删", "83.3%–87.8% 区分率", "离线交互 HTML Skill", "短疏卷自动保护"]
+    }
+  ];
+
+  const stTabs = document.getElementById("stageTabs");
+  const stDetail = document.getElementById("stageDetail");
+  function showStage(idx){
+    stTabs.querySelectorAll(".stage-btn").forEach((b,i)=>b.classList.toggle("active", i===idx));
+    const s = STAGES[idx];
+    stDetail.innerHTML = `
+      <div>
+        <h3 style="margin:0 0 8px;font-size:18px">${s.heading}</h3>
+        <p style="margin:0 0 12px;color:var(--ink2);font-size:14px">${s.desc}</p>
+        <div class="formula-box">${s.formula.replace(/</g,"&lt;")}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+        <div class="case-box">${s.caseTxt}</div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">核心物理与工程不变量</div>
+          <div class="tag-list">${s.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+        </div>
+      </div>
+    `;
+  }
+  stTabs.innerHTML = STAGES.map((s,i)=>`
+    <button class="stage-btn ${i===0?'active':''}" data-i="${i}">
+      <div class="st-num">${s.num}</div>
+      <div class="st-title">${s.title}</div>
+    </button>
+  `).join("");
+  stTabs.querySelectorAll(".stage-btn").forEach(b=>b.addEventListener("click",()=>showStage(Number(b.dataset.i))));
+  showStage(0);
+
+  /* ---------- 2. LIVE FROZEN v2.1 SIMULATOR ---------- */
+  const W_EXCL = [0.0, 0.326753, 0.475906, 0.0, 0.956322, 0.0, 4.669788, 0.221998, 0.745966, 2.126758, 0.0, 0.0];
+  const W_FLAG = [0.0, 0.602371, 0.531110, 0.100812, 1.139399, 0.0, 3.609138, 3.032617, 0.703374, 2.596395, 0.012196, 1.506730];
+  const B_EXCL = -2.083710, B_FLAG = -2.603919, THR_EXCL = 0.5508, THR_FLAG = 0.4379;
+
+  const SLIDERS = [
+    {idx:6, key:"r_miss_or_area", label:"[M] 组织缺损 / 面积降", max:1.0, step:0.01, we:4.67},
+    {idx:9, key:"r_frag",         label:"[M] 组织碎裂度增量",   max:1.5, step:0.02, we:2.13},
+    {idx:4, key:"r_dens_trend",   label:"[D] 全局密度趋势掉坑", max:3.5, step:0.05, we:0.96},
+    {idx:8, key:"r_hole_iso",     label:"[M] 新增孤立穿孔",     max:0.8, step:0.01, we:0.75},
+    {idx:2, key:"r_cap_loc",      label:"[E] 局部低捕获暗斑",   max:1.0, step:0.02, we:0.48},
+    {idx:1, key:"r_cap_trend",    label:"[E] 全局捕获趋势掉坑", max:4.5, step:0.05, we:0.33},
+    {idx:7, key:"r_area_trend",   label:"[M] 全局面积趋势掉坑", max:3.5, step:0.05, we:0.22},
+    {idx:11,key:"r_cont_spike",   label:"[C] 生物连续性尖刺",   max:2.5, step:0.05, we:0.00}
+  ];
+  const PRESETS = [
+    {name:"健康心脏 #30 (Keep)", al:true, ed:false, sm:false, vals:{6:0.02,9:0.0,4:0.05,8:0.0,2:0.0,1:0.05,7:0.02,11:0.0}},
+    {name:"隐蔽复合坏片 #34 (Exclude)", al:true, ed:false, sm:false, vals:{6:0.24,9:0.08,4:1.10,8:0.0,2:0.12,1:1.30,7:0.35,11:0.0}},
+    {name:"撕裂坏片 #31 (Exclude)", al:true, ed:false, sm:false, vals:{6:0.55,9:0.35,4:1.40,8:0.12,2:0.0,1:1.50,7:0.90,11:0.0}},
+    {name:"自然极区端片 Marmoset1 #1 (Keep)", al:true, ed:true, sm:false, vals:{6:0.0,9:0.0,4:0.35,8:0.0,2:0.0,1:1.80,7:0.40,11:0.0}},
+    {name:"错层好片 C-Flag (禁删转重排)", al:true, ed:false, sm:false, vals:{6:0.02,9:0.0,4:0.05,8:0.0,2:0.0,1:0.0,7:0.02,11:1.40}}
+  ];
+
+  const slList = document.getElementById("sliderList");
+  slList.innerHTML = SLIDERS.map(s=>`
+    <div class="sl-row">
+      <label for="sl_${s.idx}"><strong>${s.label}</strong></label>
+      <input type="range" id="sl_${s.idx}" min="0" max="${s.max}" step="${s.step}" value="0">
+      <span class="sl-val" id="sv_${s.idx}">0.00</span>
+      <span class="sl-wt">w=${s.we.toFixed(2)}</span>
+    </div>
+  `).join("");
+
+  const presetRow = document.getElementById("presetRow");
+  presetRow.innerHTML = PRESETS.map((p,i)=>`<button class="preset-btn" data-p="${i}">${p.name}</button>`).join("");
+
+  function sig(z){ return 1 / (1 + Math.exp(-Math.max(-30, Math.min(30, z)))); }
+  function updateSim(){
+    const r = new Array(12).fill(0);
+    SLIDERS.forEach(s => {
+      const v = Number(document.getElementById("sl_"+s.idx).value);
+      r[s.idx] = v;
+      document.getElementById("sv_"+s.idx).textContent = v.toFixed(2);
+    });
+    const c = (document.getElementById("ctxAligned").checked ? 0.75 : 0)
+            + (document.getElementById("ctxEdge").checked ? -0.75 : 0)
+            + (document.getElementById("ctxSmall").checked ? -0.75 : 0);
+    let ze = B_EXCL + c, zf = B_FLAG + c;
+    for (let j=0; j<12; j++){
+      const x = Math.min(6, Math.max(0, r[j]));
+      ze += W_EXCL[j] * x;
+      zf += W_FLAG[j] * x;
+    }
+    const pe = sig(ze);
+    const pf = Math.max(pe, sig(zf));
+    const isCOnly = pe < THR_EXCL && r[11] >= 0.8 && pf >= THR_FLAG;
+    const verdict = pe >= THR_EXCL ? "Exclude" : (pf >= THR_FLAG ? "Flag" : "Keep");
+
+    const vEl = document.getElementById("simVerdict");
+    vEl.textContent = isCOnly ? "Flag (C-Flag → Stage 5 重排)" : verdict;
+    vEl.className = "verdict-big v-" + verdict;
+    document.getElementById("valPexcl").textContent = pe.toFixed(3);
+    document.getElementById("valPflag").textContent = pf.toFixed(3);
+    document.getElementById("barPexcl").style.width = (pe*100).toFixed(1) + "%";
+    document.getElementById("barPflag").style.width = (pf*100).toFixed(1) + "%";
+
+    let msg = "";
+    if (verdict === "Exclude") {
+      msg = `p_excl (${pe.toFixed(3)}) ≥ 0.551：预测留片将显著损害下游 Spateo 3D 配准与重建，建议 <strong>Exclude</strong> 由健康邻片跨层桥接。`;
+    } else if (isCOnly) {
+      msg = `由于 <code>w_excl[r_cont_spike] ≡ 0</code>，纯生物连续性尖刺绝不触发误删（p_excl=${pe.toFixed(3)} < 0.551），安全转入 <strong>Stage 5 重排建议器</strong> 区分错序好片与外来污染。`;
+    } else if (verdict === "Flag") {
+      msg = `p_flag (${pf.toFixed(3)}) ≥ 0.438 且未达删片闸门：保留整片 3D 骨架，对触发局部通道（破洞/暗斑）输出细胞级 <strong>SpatialMask</strong> 降权或提醒表达归一化。`;
+    } else {
+      msg = `p_flag (${pf.toFixed(3)}) < 0.438：处于健康安全区间（极区端片开关 I_edge 提供 −0.75 自然保护），直接 <strong>Keep</strong> 原片送入 Spateo 3D 重建。`;
+    }
+    document.getElementById("simExplain").innerHTML = msg;
+  }
+
+  function applyPreset(i){
+    const p = PRESETS[i];
+    document.getElementById("ctxAligned").checked = p.al;
+    document.getElementById("ctxEdge").checked = p.ed;
+    document.getElementById("ctxSmall").checked = p.sm;
+    SLIDERS.forEach(s => { document.getElementById("sl_"+s.idx).value = p.vals[s.idx] ?? 0; });
+    updateSim();
+  }
+  SLIDERS.forEach(s => document.getElementById("sl_"+s.idx).addEventListener("input", updateSim));
+  ["ctxAligned","ctxEdge","ctxSmall"].forEach(id => document.getElementById(id).addEventListener("change", updateSim));
+  presetRow.querySelectorAll(".preset-btn").forEach(b => b.addEventListener("click", ()=>applyPreset(Number(b.dataset.p))));
+  applyPreset(1); // Start with compelling Compound Hidden Defect #34!
+
+  /* ---------- 3. REAL SPATEO COLLAPSE CURVE & WEIGHTS SVGs ---------- */
+  const COLLAPSE = [
+    ["自然端片 POLE_CLEAN (n=104)", -0.105, "#15803d"],
+    ["健康原片 CLEAN (1×)",         -0.075, "#15803d"],
+    ["均匀偏暗 2× (50% UMI)",       -0.043, "#15803d"],
+    ["均匀偏暗 3.3× (临界点)",       +0.019, "#d97706"],
+    ["均匀偏暗 6.7× (过渡区)",       +0.052, "#d97706"],
+    ["孤立穿孔 M_hole (34%)",        +0.054, "#d97706"],
+    ["局域暗斑 E_local (25%)",       +0.067, "#d97706"],
+    ["边缘缺损 M_miss (20%)",        +0.096, "#2563eb"],
+    ["极暗崩盘 20× (5% UMI)",        +0.205, "#dc2626"],
+    ["全局极稀 D_global (18%)",      +0.226, "#dc2626"],
+    ["多维复合 COMPOUND",            +0.248, "#dc2626"],
+    ["半缺损 M_miss (48%)",          +0.284, "#dc2626"],
+    ["严重碎裂 M_frag",              +0.285, "#dc2626"],
+    ["连续 3 片坏块 CONSEC_3",       +0.286, "#dc2626"],
+    ["错层 C_swap (禁删转重排)",     +0.367, "#7c3aed"]
+  ];
+  (function renderCollapse(){
+    const W=560, H=345, PL=182, PR=56, PT=18, PB=24, rowH=(H-PT-PB)/COLLAPSE.length;
+    const minX=-0.12, maxX=0.40, span=maxX-minX;
+    const xOf = v => PL + ((v - minX)/span)*(W-PL-PR);
+    const x0 = xOf(0), xThr = xOf(0.025);
+    let rows = "";
+    COLLAPSE.forEach(([lbl, v, col], i) => {
+      const y = PT + i*rowH + 3, bh = rowH - 6;
+      const bx = v >= 0 ? x0 : xOf(v), bw = Math.abs(xOf(v) - x0);
+      const tx = v >= 0 ? xOf(v)+5 : xOf(v)-5, anch = v >= 0 ? "start" : "end";
+      rows += `<text x="${PL-8}" y="${y+bh*0.76}" text-anchor="end" font-size="11" fill="#334155">${lbl}</text>`;
+      rows += `<rect x="${bx.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1.5,bw).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${col}" opacity="0.9"/>`;
+      rows += `<text x="${tx.toFixed(1)}" y="${y+bh*0.76}" text-anchor="${anch}" font-size="10.5" font-weight="700" fill="${col}">${v>=0?'+':''}${v.toFixed(3)}</text>`;
+    });
+    document.getElementById("collapseSvg").innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+      <line x1="${x0.toFixed(1)}" y1="${PT-4}" x2="${x0.toFixed(1)}" y2="${H-PB}" stroke="#64748b" stroke-width="1.2"/>
+      <line x1="${xThr.toFixed(1)}" y1="${PT-4}" x2="${xThr.toFixed(1)}" y2="${H-PB}" stroke="#dc2626" stroke-dasharray="3 3" stroke-width="1.1"/>
+      <text x="${xThr.toFixed(1)}" y="11" text-anchor="middle" font-size="9.5" fill="#dc2626">删片门槛 ΔU=+0.025</text>
+      ${rows}
+      <text x="${x0.toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="10" fill="#64748b">0 (留删持平)</text>
+    </svg>`;
+  })();
+
+  const WEIGHTS_VIS = [
+    ["r_miss_or_area [M]", 4.67, 3.61],
+    ["r_frag [M]",         2.13, 2.60],
+    ["r_dens_trend [D]",   0.96, 1.14],
+    ["r_hole_iso [M]",     0.75, 0.70],
+    ["r_cap_loc [E]",      0.48, 0.53],
+    ["r_cap_trend [E]",    0.33, 0.60],
+    ["r_area_trend [M]",   0.22, 3.03],
+    ["r_cont_spike [C]",   0.00, 1.51],
+    ["r_dens_glob [D]",    0.00, 0.10],
+    ["r_hole_tot [M]",     0.00, 0.01],
+    ["r_thin_loc [D]",     0.00, 0.00],
+    ["r_cap_glob [E]",     0.00, 0.00]
+  ];
+  (function renderWeights(){
+    const W=560, H=345, PL=142, PR=46, PT=24, PB=18, rowH=(H-PT-PB)/WEIGHTS_VIS.length;
+    const maxW = 5.0;
+    const wOf = v => (v / maxW)*(W-PL-PR);
+    let rows = "";
+    WEIGHTS_VIS.forEach(([lbl, we, wf], i) => {
+      const y = PT + i*rowH + 2, bh = (rowH - 6)/2;
+      rows += `<text x="${PL-8}" y="${y+bh*1.5}" text-anchor="end" font-size="11" fill="#334155">${lbl}</text>`;
+      rows += `<rect x="${PL}" y="${y.toFixed(1)}" width="${Math.max(1,wOf(we)).toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="#dc2626"/>`;
+      rows += `<rect x="${PL}" y="${(y+bh+1).toFixed(1)}" width="${Math.max(1,wOf(wf)).toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="#f59e0b"/>`;
+      rows += `<text x="${(PL+wOf(Math.max(we,wf))+6).toFixed(1)}" y="${y+bh*1.5}" font-size="10" fill="#475569">${we.toFixed(2)} / ${wf.toFixed(2)}</text>`;
+    });
+    document.getElementById("weightsSvg").innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+      <rect x="${PL}" y="6" width="10" height="8" rx="2" fill="#dc2626"/><text x="${PL+14}" y="14" font-size="10.5" fill="#334155">w_excl (删片权重)</text>
+      <rect x="${PL+120}" y="6" width="10" height="8" rx="2" fill="#f59e0b"/><text x="${PL+134}" y="14" font-size="10.5" fill="#334155">w_flag (警告权重)</text>
+      <line x1="${PL}" y1="${PT}" x2="${PL}" y2="${H-PB}" stroke="#cbd5e1"/>
+      ${rows}
+    </svg>`;
+  })();
+
+  /* ---------- 4. POOL B & POOL C BAR CHARTS ---------- */
+  function renderSimpleBar(elId, title, items, maxVal, unit, fmt){
+    const W=520, H=220, PL=160, PR=56, PT=28, PB=16, rowH=(H-PT-PB)/items.length;
+    let body = "";
+    items.forEach(([lbl, val, col], i) => {
+      const y = PT + i*rowH + 4, bh = rowH - 8;
+      const bw = Math.max(0, (val / maxVal)*(W-PL-PR));
+      body += `<text x="${PL-8}" y="${y+bh*0.75}" text-anchor="end" font-size="11.5" font-weight="${col==='#2563eb'?'700':'500'}" fill="#1e293b">${lbl}</text>`;
+      body += `<rect x="${PL}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${col}"/>`;
+      body += `<text x="${(PL+bw+6).toFixed(1)}" y="${y+bh*0.75}" font-size="11" font-weight="700" fill="${col}">${fmt(val)}${unit}</text>`;
+    });
+    document.getElementById(elId).innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+      <text x="4" y="16" font-size="12.5" font-weight="700" fill="#0f172a">${title}</text>
+      <line x1="${PL}" y1="${PT}" x2="${PL}" y2="${H-PB}" stroke="#cbd5e1"/>
+      ${body}
+    </svg>`;
+  }
+  renderSimpleBar("poolbChart", "Pool B (71 套) · 隐蔽复合坏片 Exclude 检出率 (Spec ≥ 90%)", [
+    ["Spateo-Referee v2.1 (B1)", 76.9, "#2563eb"],
+    ["浅层单调树 (Head B2)",      73.9, "#0d9488"],
+    ["全序列 MAD",                49.2, "#94a3b8"],
+    ["零训练统计 (Head A)",       21.5, "#64748b"],
+    ["单切片 2D (Scater)",         3.1, "#cbd5e1"]
+  ], 100, "%", v=>v.toFixed(1));
+
+  renderSimpleBar("poolcChart", "Pool C (3 大外部平台) · 安全方法 3D 净收益 ΔU (Spec ≥ 90%)", [
+    ["Spateo-Referee v2.1 (B1)", 0.241, "#2563eb"],
+    ["SelfNull (纯路线 2 零参考)", 0.220, "#0891b2"],
+    ["零训练统计 (Head A)",       0.192, "#64748b"],
+    ["单切片 2D (Scater)",        0.000, "#cbd5e1"]
+  ], 0.28, "", v=>"+"+v.toFixed(3));
+
+  /* ---------- 5. RESULTS TABS & LIGHTBOX ---------- */
+  document.querySelectorAll("#resTabs .tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#resTabs .tab-btn").forEach(b=>b.classList.toggle("active", b===btn));
+      document.querySelectorAll(".tab-pane").forEach(p=>p.classList.toggle("active", p.id==="pane-"+btn.dataset.pane));
+    });
+  });
+
+  const lb = document.getElementById("lightbox"), lbImg = document.getElementById("lightboxImg");
+  document.querySelectorAll(".zoomable").forEach(img => {
+    img.addEventListener("click", () => { lbImg.src = img.src; lb.classList.add("open"); });
+  });
+  lb.addEventListener("click", () => lb.classList.remove("open"));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+
+  /* ---------- 6. CODE TABS & COPY ---------- */
+  const SNIPPETS = {
+    py: `import spateo as st
+
+# 1. 运行 Spateo-Referee v2.1（默认自动加载内置冻结真实 Spateo 单调模型）
+qc = st.pp.run_slice_referee(
+    adata, slice_key="slice_id", spatial_key="spatial", layer="counts"
+)
+st.pp.write_referee_outputs(qc, "referee_qc_out", write_display_payload=True)
+
+# 2. 安全衔接下游 Spateo 3D 配准（内置极短/过疏卷保护 + 非破坏性 Mask 标注）
+applied = st.pp.apply_referee_actions(
+    adata, qc,
+    slice_key="slice_id",
+    protect_short_sparse=True,
+    mask_mode="obs_flag",
+    apply_reordering=False,
+    split_slices=True,
+)
+# aligned_slices, pis = st.align.morpho_align(models=applied.slices, ...)`,
+    cli: `# 一行命令完成 6 阶段质控 + 生成离线 5 页签交互式 HTML 报告 + 输出清洗后 H5AD
+python -m spateo.preprocessing.referee stack.h5ad \\
+  -o referee_qc_out \\
+  --head utility_ml \\
+  --html \\
+  --apply-actions
+
+# 也可从既有质控目录单独生成交互式 HTML 报告（skills/spateo-referee-qc）
+python skills/spateo-referee-qc/scripts/build_referee_viewer.py \\
+  --input-dir referee_qc_out \\
+  --output referee_qc_out/spateo_referee_report.html`,
+    legacy: `import spateo as st
+
+# 兼容原版 calculate_slice_quality（现默认运行 Spateo-Referee v2.1 主线）
+metrics = st.pp.calculate_slice_quality(
+    adata, slice_key="slice_id", spatial_key="spatial", layer="counts"
+)
+
+# 如需原样复现历史 bilateral-v3 版本（归档于 _legacy_slice_quality.py）：
+legacy_metrics = st.pp.calculate_slice_quality(
+    adata, slice_key="slice_id", spatial_key="spatial", layer="counts",
+    config=st.pp.SliceQCConfig(engine="legacy_v3"),
+)`
+  };
+  const codeDisp = document.getElementById("codeDisplay");
+  let curCode = "py";
+  function setCode(k){
+    curCode = k;
+    codeDisp.textContent = SNIPPETS[k];
+    document.querySelectorAll("#codeTabs .tab-btn").forEach(b=>b.classList.toggle("active", b.dataset.code===k));
+  }
+  document.querySelectorAll("#codeTabs .tab-btn").forEach(b=>b.addEventListener("click", ()=>setCode(b.dataset.code)));
+  setCode("py");
+
+  const copyBtn = document.getElementById("copyCodeBtn");
+  copyBtn.addEventListener("click", () => {
+    navigator.clipboard.writeText(SNIPPETS[curCode]).then(() => {
+      copyBtn.textContent = "已复制 ✓";
+      setTimeout(() => { copyBtn.textContent = "复制代码"; }, 1400);
+    });
+  });
+})();
+</script>
+</body>
+</html>
