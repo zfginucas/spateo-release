@@ -35,65 +35,57 @@ a:hover{text-decoration:underline}
   background:
     radial-gradient(circle at 80% 20%, rgba(56,189,248,.22), transparent 44%),
     linear-gradient(135deg, #09172e 0%, #153460 100%);
-  color:#fff; padding:42px 20px 36px; text-align:center;
+  color:#fff; padding:38px 20px 32px; text-align:center;
 }
 .hero-in{max-width:960px; margin:auto}
-.hero h1{margin:0 0 10px; font-size:clamp(28px,4vw,42px); line-height:1.18; letter-spacing:-.02em}
-.hero p{margin:0 auto 22px; max-width:680px; color:#cbd5e1; font-size:16.5px}
-.hero-stats{display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-bottom:24px}
-.hstat{
-  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15);
-  border-radius:12px; padding:10px 18px; min-width:155px;
-}
-.hstat b{display:block; font-size:24px; color:#38bdf8; line-height:1.15}
+.hero h1{margin:0 0 10px; font-size:clamp(28px,4vw,40px); line-height:1.18; letter-spacing:-.02em}
+.hero p{margin:0 auto 20px; max-width:680px; color:#cbd5e1; font-size:16px}
+.hero-stats{display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-bottom:22px}
+.hstat{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:12px; padding:9px 16px; min-width:150px}
+.hstat b{display:block; font-size:23px; color:#38bdf8; line-height:1.15}
 .hstat.mint b{color:#4ade80}
 .hstat span{font-size:12px; color:#cbd5e1}
 .hero-btns{display:flex; justify-content:center; flex-wrap:wrap; gap:10px}
-.btn{display:inline-flex; align-items:center; gap:6px; padding:10px 18px; border-radius:10px; font-weight:600; font-size:14px; cursor:pointer; border:1px solid transparent; transition:.15s}
+.btn{display:inline-flex; align-items:center; gap:6px; padding:9px 17px; border-radius:10px; font-weight:600; font-size:14px; cursor:pointer; border:1px solid transparent; transition:.15s}
 .btn-primary{background:#38bdf8; color:#08203a}
 .btn-primary:hover{background:#7dd3fc; text-decoration:none}
 .btn-ghost{background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.22)}
 .btn-ghost:hover{background:rgba(255,255,255,.18); text-decoration:none}
 
-/* Main Layout */
-main{max-width:1180px; margin:auto; padding:30px 20px 64px}
-section.block{margin-bottom:52px; scroll-margin-top:70px}
-.sec-title{text-align:center; margin-bottom:20px}
+/* Main */
+main{max-width:1180px; margin:auto; padding:28px 20px 64px}
+section.block{margin-bottom:50px; scroll-margin-top:68px}
+.sec-title{text-align:center; margin-bottom:18px}
 .sec-title h2{margin:0 0 6px; font-size:clamp(21px,2.6vw,27px); letter-spacing:-.01em}
 .sec-title p{margin:0; color:var(--muted); font-size:14.5px}
 
 /* Animation Theater */
 .theater{background:#071121; color:#e2e8f0; border-radius:18px; border:1px solid #1e293b; overflow:hidden; box-shadow:0 18px 46px rgba(8,18,36,.22)}
-.theater-top{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 16px; background:rgba(15,23,42,.92); border-bottom:1px solid rgba(148,163,184,.16)}
+.theater-top{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 16px; background:rgba(15,23,42,.94); border-bottom:1px solid rgba(148,163,184,.16)}
 .anim-tabs{display:flex; flex-wrap:wrap; gap:6px}
-.anim-tab{padding:8px 14px; border-radius:10px; border:1px solid rgba(148,163,184,.25); background:rgba(30,41,59,.55); color:#cbd5e1; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer; transition:.15s}
+.anim-tab{padding:8px 13px; border-radius:10px; border:1px solid rgba(148,163,184,.25); background:rgba(30,41,59,.55); color:#cbd5e1; font:inherit; font-size:13px; font-weight:700; cursor:pointer; transition:.15s}
 .anim-tab:hover{border-color:#38bdf8; color:#fff}
-.anim-tab.active{background:#2563eb; border-color:#3b82f6; color:#fff}
+.anim-tab.active{background:#2563eb; border-color:#3b82f6; color:#fff; box-shadow:0 0 16px rgba(37,99,235,.4)}
 .ctrl-bar{display:flex; gap:8px}
 .ctrl-btn{padding:6px 12px; border-radius:8px; border:1px solid rgba(148,163,184,.3); background:rgba(30,41,59,.8); color:#f8fafc; font:inherit; font-size:12.5px; font-weight:600; cursor:pointer}
 .ctrl-btn.on{background:#0284c7; border-color:#38bdf8}
-.theater-subbar{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:9px 16px; background:rgba(15,23,42,.55); border-bottom:1px solid rgba(148,163,184,.12)}
+.theater-subbar{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:9px 16px; background:rgba(15,23,42,.58); border-bottom:1px solid rgba(148,163,184,.12)}
 .sub-pills{display:flex; flex-wrap:wrap; gap:6px}
 .sub-pill{padding:5px 11px; border-radius:999px; border:1px solid rgba(148,163,184,.28); background:transparent; color:#cbd5e1; font:inherit; font-size:12.5px; font-weight:600; cursor:pointer}
 .sub-pill.active{background:rgba(56,189,248,.22); border-color:#38bdf8; color:#7dd3fc}
-.scrubber{display:flex; align-items:center; gap:8px; min-width:200px; flex:0 1 250px; font-size:12px; color:#94a3b8}
+.scrubber{display:flex; align-items:center; gap:8px; min-width:190px; flex:0 1 240px; font-size:12px; color:#94a3b8}
 .scrubber input[type=range]{width:100%; accent-color:#38bdf8; cursor:pointer}
-.canvas-wrap canvas{display:block; width:100%; height:455px}
+.canvas-wrap canvas{display:block; width:100%; height:470px}
 .hud-strip{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; padding:12px 16px; background:rgba(15,23,42,.95); border-top:1px solid rgba(148,163,184,.16)}
 .hud-item{background:rgba(30,41,59,.62); border:1px solid rgba(148,163,184,.15); border-radius:10px; padding:9px 12px}
 .hud-k{font-size:11.5px; color:#94a3b8}
-.hud-v{font-size:16px; font-weight:800; color:#f8fafc; margin-top:2px}
+.hud-v{font-size:15.5px; font-weight:800; color:#f8fafc; margin-top:2px}
 .hud-v.good{color:#4ade80} .hud-v.bad{color:#f87171} .hud-v.warn{color:#fbbf24} .hud-v.info{color:#38bdf8}
 
 /* 4 Traffic-Light Action Cards */
 .cards4{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px}
-.acard{
-  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-  padding:18px; box-shadow:var(--shadow); text-align:center; border-top:4px solid var(--green);
-}
-.acard.flag{border-top-color:var(--amber)}
-.acard.cflag{border-top-color:var(--purple)}
-.acard.excl{border-top-color:var(--red)}
+.acard{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); text-align:center; border-top:4px solid var(--green)}
+.acard.flag{border-top-color:var(--amber)} .acard.cflag{border-top-color:var(--purple)} .acard.excl{border-top-color:var(--red)}
 .acard svg{width:130px; height:84px; margin:0 auto 10px; display:block}
 .acard .tag{display:inline-block; font-size:12px; font-weight:800; padding:2px 10px; border-radius:999px; color:#fff; background:var(--green); margin-bottom:6px}
 .acard.flag .tag{background:var(--amber)} .acard.cflag .tag{background:var(--purple)} .acard.excl .tag{background:var(--red)}
@@ -101,17 +93,11 @@ section.block{margin-bottom:52px; scroll-margin-top:70px}
 .acard p{margin:0; color:var(--muted); font-size:13px}
 
 /* Visual 6-Step Flow Strip */
-.flow-strip{
-  margin-top:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-  padding:16px; box-shadow:var(--shadow);
-}
+.flow-strip{margin-top:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow)}
 .flow-nodes{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px}
-.fnode{
-  padding:12px; border-radius:11px; border:1px solid var(--line); background:#f8fafc;
-  cursor:pointer; text-align:center; transition:.15s;
-}
-.fnode:hover{border-color:#93c5fd; background:#eff6ff}
-.fnode.active{border-color:var(--blue); background:#eff6ff; box-shadow:0 0 0 2px rgba(37,99,235,.15)}
+.fnode{padding:12px; border-radius:11px; border:1px solid var(--line); background:#f8fafc; cursor:pointer; text-align:center; transition:.15s}
+.fnode:hover,.fnode.active{border-color:var(--blue); background:#eff6ff}
+.fnode.active{box-shadow:0 0 0 2px rgba(37,99,235,.15)}
 .fnode .ico{font-size:22px; line-height:1.2}
 .fnode b{display:block; font-size:13.5px; margin-top:4px; color:var(--ink)}
 .fnode span{font-size:11.5px; color:var(--muted)}
@@ -153,7 +139,7 @@ section.block{margin-bottom:52px; scroll-margin-top:70px}
 .fig-stage img{width:100%; display:block; cursor:zoom-in}
 .fig-foot{padding:11px 16px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:13px; color:var(--ink2)}
 
-/* Collapsible details */
+/* Collapsible details & Code */
 details.more{margin-top:16px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 16px}
 details.more summary{cursor:pointer; font-weight:700; color:var(--ink2); font-size:14px}
 .tbl-wrap{overflow-x:auto; margin-top:12px}
@@ -163,7 +149,6 @@ th{background:#f1f5f9; font-weight:700}
 td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
 tr.hl{background:#eff6ff; font-weight:700}
 
-/* Code */
 .code-tabs{display:flex; gap:6px; margin-bottom:10px}
 .ctab{padding:6px 13px; border-radius:8px; border:1px solid var(--line); background:#fff; font:inherit; font-size:13px; font-weight:600; cursor:pointer}
 .ctab.active{background:var(--navy); color:#fff; border-color:var(--navy)}
@@ -179,7 +164,7 @@ footer a{color:#7dd3fc}
 
 @media(max-width:820px){
   .sim-grid{grid-template-columns:1fr}
-  .canvas-wrap canvas{height:380px}
+  .canvas-wrap canvas{height:390px}
 }
 </style>
 </head>
@@ -189,8 +174,8 @@ footer a{color:#7dd3fc}
   <div class="nav-in">
     <div class="brand">Spateo-Referee <span class="ver">v2.1</span></div>
     <div class="nav-links">
-      <a href="#theater">动态演示</a>
-      <a href="#how">怎么工作</a>
+      <a href="#theater">算法原理动画</a>
+      <a href="#how">4 档处置</a>
       <a href="#sandbox">动手试算</a>
       <a href="#results">实测效果</a>
       <a href="#code">一行调用</a>
@@ -202,7 +187,7 @@ footer a{color:#7dd3fc}
 <header class="hero">
   <div class="hero-in">
     <h1>Spateo-Referee v2.1</h1>
-    <p>三维空间转录组重建前的自动“切片质检员”——<br>先无损旋正，再揪出坏片与局部病灶，不误杀好片，让 3D 重建稳如泰山。</p>
+    <p>三维空间转录组重建前的自动“切片质检员”——<br>用<strong>三维预测残差场</strong>找真坏片，用<strong>真实 3D 重建损益</strong>定留删，不误杀好片。</p>
     <div class="hero-stats">
       <div class="hstat mint"><b>99.5%</b><span>不误杀正常好片</span></div>
       <div class="hstat"><b>36×</b><span>降低 3D 链式漂移</span></div>
@@ -210,7 +195,7 @@ footer a{color:#7dd3fc}
       <div class="hstat"><b>0.96 秒</b><span>处理 45 万细胞单片</span></div>
     </div>
     <div class="hero-btns">
-      <a class="btn btn-primary" href="#theater">🎬 看动态配准动画</a>
+      <a class="btn btn-primary" href="#theater">🎬 看算法原理动画</a>
       <a class="btn btn-ghost" href="technicals/spateo_referee_v21/Spateo_Referee_%E7%AE%97%E6%B3%95%E5%8E%9F%E7%90%86%E4%B8%8E%E7%BB%93%E6%9E%9C.pdf" target="_blank">📄 17 页完整汇报 PDF</a>
       <a class="btn btn-ghost" href="https://github.com/zfginucas/spateo-release" target="_blank" rel="noopener">💻 源码仓库</a>
     </div>
@@ -218,19 +203,20 @@ footer a{color:#7dd3fc}
 </header>
 
 <main>
-  <!-- 1. LIVE ANIMATION THEATER -->
+  <!-- 1. LIVE ALGORITHM PRINCIPLE & ALIGNMENT ANIMATION THEATER -->
   <section id="theater" class="block">
     <div class="sec-title">
-      <h2>🎬 看动画，10 秒懂核心</h2>
-      <p>三大核心机制实时演算：点击切换动画与故障场景，也可拖动进度条慢慢看</p>
+      <h2>🎬 动画看懂核心算法原理</h2>
+      <p>前 3 个动画拆解我们的<strong>核心算法机制</strong>，第 4 个展示<strong>下游 3D 配准效果</strong>（支持暂停、重播与手拖进度条）</p>
     </div>
 
     <div class="theater">
       <div class="theater-top">
         <div class="anim-tabs" id="animTabs">
-          <button class="anim-tab active" data-anim="chain3d">① 坏片怎么把 3D 拽歪？（对比）</button>
-          <button class="anim-tab" data-anim="rigid">② 歪片怎么无损旋正？（O(2) 刚体）</button>
-          <button class="anim-tab" data-anim="peel">③ 连续坏 3 片怎么抓？（剥洋葱）</button>
+          <button class="anim-tab active" data-anim="residual">① 核心原理：3D 预测残差场找坏片</button>
+          <button class="anim-tab" data-anim="utility">② 打分原理：真实 3D 损益 + 单调曲线</button>
+          <button class="anim-tab" data-anim="peel">③ 防连坏与护端片：双池剥洋葱</button>
+          <button class="anim-tab" data-anim="align">④ 配准实战：3D 桥接 &amp; O(2) 旋正</button>
         </div>
         <div class="ctrl-bar">
           <button class="ctrl-btn on" id="btnPlayPause">⏸ 暂停</button>
@@ -255,7 +241,7 @@ footer a{color:#7dd3fc}
   <section id="how" class="block">
     <div class="sec-title">
       <h2>绝不一刀切：4 种精准处置方式</h2>
-      <p>不是所有异常都要删片——根据“留着还是删掉对 3D 重建更划算”自动分级</p>
+      <p>根据“留着还是删掉对 3D 重建更划算”自动分级，点击下方步骤可查看每一步分工</p>
     </div>
 
     <div class="cards4">
@@ -314,8 +300,8 @@ footer a{color:#7dd3fc}
   <!-- 3. SIMPLE 4-SLIDER SANDBOX -->
   <section id="sandbox" class="block">
     <div class="sec-title">
-      <h2>⚡ 动手拖一拖：真实模型实时打分</h2>
-      <p>拖动 4 个直观滑块，体验背后冻结的 16 参数单调逻辑回归（缺陷越重，风险分严格越高）</p>
+      <h2>⚡ 动手拖一拖：真实冻结模型实时打分</h2>
+      <p>拖动 4 个直观滑块，体验背后冻结的 16 参数严格单调逻辑回归（缺陷越重，风险分严格不减）</p>
     </div>
 
     <div class="card">
@@ -422,7 +408,7 @@ footer a{color:#7dd3fc}
       </div>
       <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">
         冻结模型文件：<code>spateo/preprocessing/referee/models/head_b1_v21_spateo_logistic.json</code>（SHA-256: <code>360012904d9ecb93...</code>） ·
-        完整 17 页公式与实验推导见 <a href="technicals/spateo_referee_v21/Spateo_Referee_%E7%AE%97%E6%B3%95%E5%8E%9F%E7%90%86%E4%B8%8E%E7%BB%93%E6%9E%9C.pdf" target="_blank">Spateo_Referee_算法原理与结果.pdf</a> ·
+        完整 17 页原理推导见 <a href="technicals/spateo_referee_v21/Spateo_Referee_%E7%AE%97%E6%B3%95%E5%8E%9F%E7%90%86%E4%B8%8E%E7%BB%93%E6%9E%9C.pdf" target="_blank">Spateo_Referee_算法原理与结果.pdf</a> ·
         工程契约见 <a href="https://github.com/zfginucas/spateo-release/blob/main/docs/technicals/spateo_referee_workflow_contract_zh.md" target="_blank" rel="noopener">端到端流程契约总览</a>。
       </p>
     </details>
@@ -459,7 +445,7 @@ footer a{color:#7dd3fc}
 <script>
 (function(){
   /* ==============================================================
-     1. 60 FPS INTERACTIVE ANIMATION THEATER
+     1. 60 FPS INTERACTIVE PRINCIPLE & ALIGNMENT ANIMATION THEATER
      ============================================================== */
   const cv = document.getElementById("theaterCanvas");
   const ctx = cv.getContext("2d");
@@ -469,12 +455,27 @@ footer a{color:#7dd3fc}
   const subPills = document.getElementById("subPills");
   const btnPlay = document.getElementById("btnPlayPause");
 
-  let activeAnim = "chain3d", subMode = 0, playing = true, prog = 0, lastTs = 0;
-  const LOOP_DUR = { chain3d: 9.0, rigid: 8.0, peel: 8.5 };
+  let activeAnim = "residual", subMode = 0, playing = true, prog = 0, lastTs = 0;
+  const LOOP_DUR = { residual: 9.5, utility: 9.5, peel: 9.0, align: 9.0 };
   const SUB_OPTIONS = {
-    chain3d: ["坏片半缺 → 剔除桥接", "局部小洞 → 只遮红区", "放错顺序 → 飞回原位"],
-    rigid:   ["单张倒转 −100.4° 救回 (CS13 #17)", "整卷歪斜 7 层无损摆正 (斑马鱼)"],
-    peel:    ["中段连续 3 片坏块剥离 + 首尾端片保护"]
+    residual: [
+      "① 真破洞 vs 天然心腔（为什么心腔不误报？）",
+      "② 局部暗斑 + ±5 邻片持久护盾（区分正常暗区）",
+      "③ 隐蔽复合损伤（3 项轻伤叠加被精准揪出）"
+    ],
+    utility: [
+      "① 真实 Spateo 留删天平：5 大典型场景实时轮播",
+      "② 双门限单调性原理：缺损越重越删 vs 错层锁零绝不误删"
+    ],
+    peel: [
+      "① 几何池 vs 表达池解耦 + 连续 3 片坏块剥洋葱 + 极区保护"
+    ],
+    align: [
+      "① 坏片多米诺漂移 vs 剔除桥接 (−36×)",
+      "② 局部小洞 → SpatialMask 只遮红区",
+      "③ 错层好片 → 飞回原槽位",
+      "④ O(2) 纯刚体旋正 (−100.4° 零形变)"
+    ]
   };
 
   function clamp01(x){ return Math.max(0, Math.min(1, x)); }
@@ -482,6 +483,549 @@ footer a{color:#7dd3fc}
   function easeInOut(t){ t = clamp01(t); return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2; }
   function lerp(a, b, t){ return a + (b - a) * t; }
 
+  function setHud(items){
+    hudStrip.innerHTML = items.map(([k, v, c]) =>
+      `<div class="hud-item"><div class="hud-k">${k}</div><div class="hud-v ${c||''}">${v}</div></div>`
+    ).join("");
+  }
+
+  function roundRect(x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x+r, y); ctx.lineTo(x+w-r, y); ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+    ctx.lineTo(x+w, y+h-r); ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+    ctx.lineTo(x+r, y+h); ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+    ctx.lineTo(x, y+r); ctx.quadraticCurveTo(x, y, x+r, y);
+    ctx.closePath();
+  }
+
+  /* ==============================================================
+     PRINCIPLE ANIMATION 1: 3D PREDICTION RESIDUAL FIELD (Stage 3B!)
+     Shows t-1 & t+1 -> Interpolated Expected t^ -> Laser Subtract (t^ - t) ->
+     Natural lumen cancels to 0 while TRUE defect lights up RED + SpatialMask!
+     ============================================================== */
+  const G = 18; // 18x18 raster grid for crisp visual fields
+  function inOrgan(u, v){
+    const nx = (u - 0.5) / 0.42, ny = (v - 0.5) / 0.36;
+    return (nx*nx + Math.pow(ny - 0.14*Math.cos(nx*2.2), 2)) <= 1.0;
+  }
+  function inNaturalLumen(u, v){
+    return Math.pow((u - 0.37)/0.11, 2) + Math.pow((v - 0.49)/0.10, 2) <= 1.0;
+  }
+  function inTrueHole(u, v){
+    return Math.pow((u - 0.67)/0.11, 2) + Math.pow((v - 0.53)/0.10, 2) <= 1.0;
+  }
+  function inDarkPatch(u, v){
+    return Math.pow((u - 0.64)/0.14, 2) + Math.pow((v - 0.46)/0.13, 2) <= 1.0;
+  }
+  function inPersistentDark(u, v){
+    return Math.pow((u - 0.36)/0.12, 2) + Math.pow((v - 0.54)/0.11, 2) <= 1.0;
+  }
+
+  function cellVal(u, v, which, mode){
+    if (!inOrgan(u, v)) return {inOrg:false, val:0, tag:"bg"};
+    if (mode === 0) {
+      // Natural lumen in ALL slices (t-1, t, t+1); isolated tear hole ONLY in t!
+      if (inNaturalLumen(u, v)) return {inOrg:true, val:0.0, tag:"lumen"};
+      if (which === "obs" && inTrueHole(u, v)) return {inOrg:true, val:0.0, tag:"hole"};
+      return {inOrg:true, val:0.86, tag:"ok"};
+    }
+    if (mode === 1) {
+      // Persistent anatomical low-UMI region in ALL slices vs sudden local dark patch ONLY in t!
+      if (inPersistentDark(u, v)) return {inOrg:true, val:0.30, tag:"persist_dark"};
+      if (which === "obs" && inDarkPatch(u, v)) return {inOrg:true, val:0.18, tag:"bad_dark"};
+      return {inOrg:true, val:0.88, tag:"ok"};
+    }
+    // Mode 2: Compound mild (slight right-edge miss + mild global dimming + mild thinning)
+    if (inNaturalLumen(u, v)) return {inOrg:true, val:0.0, tag:"lumen"};
+    if (which === "obs") {
+      if (u > 0.72) return {inOrg:true, val:0.0, tag:"miss"};
+      return {inOrg:true, val:0.54, tag:"dim_thin"};
+    }
+    return {inOrg:true, val:0.88, tag:"ok"};
+  }
+
+  function drawGridCard(x, y, size, title, subtitle, fnColor, borderCol, scanFrac){
+    ctx.save();
+    roundRect(x - 10, y - 34, size + 20, size + 62, 12);
+    ctx.fillStyle = "rgba(15,23,42,0.78)"; ctx.fill();
+    ctx.strokeStyle = borderCol || "rgba(148,163,184,0.28)"; ctx.lineWidth = 1.6; ctx.stroke();
+
+    ctx.font = "700 13px -apple-system,sans-serif"; ctx.fillStyle = "#f8fafc"; ctx.textAlign = "center";
+    ctx.fillText(title, x + size/2, y - 14);
+    ctx.font = "11px -apple-system,sans-serif"; ctx.fillStyle = "#94a3b8";
+    ctx.fillText(subtitle, x + size/2, y + size + 18);
+
+    const cs = size / G;
+    for (let gy = 0; gy < G; gy++) {
+      if (scanFrac !== undefined && (gy / G) > scanFrac) continue;
+      for (let gx = 0; gx < G; gx++) {
+        const u = (gx + 0.5)/G, v = (gy + 0.5)/G;
+        const c = fnColor(u, v, gx, gy);
+        if (!c) continue;
+        ctx.fillStyle = c;
+        ctx.fillRect(x + gx*cs + 0.7, y + gy*cs + 0.7, cs - 1.4, cs - 1.4);
+      }
+    }
+    if (scanFrac !== undefined && scanFrac > 0 && scanFrac < 1) {
+      const sy = y + scanFrac * size;
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(x - 4, sy); ctx.lineTo(x + size + 4, sy); ctx.stroke();
+      ctx.fillStyle = "rgba(56,189,248,0.16)";
+      ctx.fillRect(x, Math.max(y, sy - 14), size, 14);
+    }
+    ctx.restore();
+  }
+
+  function renderResidualPrinciple(W, H, p){
+    ctx.font = "700 15px -apple-system,sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#e2e8f0";
+    const titles = [
+      "核心原理：用前后健康邻片预测“它应该长啥样”，逐格相减，天然腔室自动归零！",
+      "±5 邻片持久解剖护盾：跨多片都暗 = 正常结构（放行）；唯独本片突暗 = 真病灶（标 Mask）",
+      "隐蔽复合坏片原理：边缘轻缺 + 轻稀疏 + 轻偏暗，三维残差场同时点亮多个通道！"
+    ];
+    ctx.fillText(titles[subMode], W * 0.5, 28);
+
+    // 4 phases:
+    // [0..0.24] Neighbors t-1 & t+1 glow -> beams project to Predicted t^
+    // [0.24..0.52] Predicted t^ materializes & Observed t slides in
+    // [0.52..0.78] Laser scanner sweeps Residual = (t^ - t)
+    // [0.78..1.00] SpatialMask locks onto RED defect + Natural lumen gets GREEN "0 抵消" shield!
+    const beamT = easeInOut(p / 0.28);
+    const predT = easeOut((p - 0.14) / 0.22);
+    const scanT = clamp01((p - 0.42) / 0.34);
+    const maskT = easeOut((p - 0.74) / 0.16);
+
+    const cardS = Math.min(180, Math.floor((W - 210) / 3.9), Math.floor(H * 0.42));
+    const smallS = Math.max(66, Math.min(110, Math.floor((H - 208) / 2)));
+    const stackGap = 14;
+    const totalStackH = 2 * (smallS + 62) + stackGap;
+    const cy = H * 0.53;
+    const yTop = cy - totalStackH * 0.5 + 34;
+    const yBot = yTop + smallS + 62 + stackGap;
+    const yMid = cy - cardS * 0.5;
+    const x1 = W * 0.10 - smallS * 0.5;
+    const x2 = W * 0.34 - cardS * 0.5;
+    const x3 = W * 0.60 - cardS * 0.5;
+    const x4 = W * 0.86 - cardS * 0.5;
+
+    // Helper colorizer for clean/obs fields
+    function fieldColor(val, tag){
+      if (tag === "bg") return null;
+      if (tag === "lumen") return "rgba(15,23,42,0.92)";
+      if (tag === "hole" || tag === "miss") return "rgba(239,68,68,0.12)";
+      if (tag === "persist_dark") return "#1e40af";
+      if (tag === "bad_dark") return "#7f1d1d";
+      if (tag === "dim_thin") return "#0e7490";
+      return "#22d3ee";
+    }
+
+    // 1. Left column: flanking neighbors t-1 (top) and t+1 (bottom) — strictly non-overlapping!
+    drawGridCard(x1, yTop, smallS, "前邻片 t−1", "健康参考", (u,v)=>{ const c=cellVal(u,v,"prev",subMode); return fieldColor(c.val,c.tag); }, "rgba(56,189,248,0.5)");
+    drawGridCard(x1, yBot, smallS, "后邻片 t+1", "健康参考", (u,v)=>{ const c=cellVal(u,v,"next",subMode); return fieldColor(c.val,c.tag); }, "rgba(56,189,248,0.5)");
+
+    // Animated interpolation beams from t-1 & t+1 into Predicted t^
+    ctx.save();
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]);
+    ctx.lineDashOffset = -p * 140;
+    const bEndX = lerp(x1 + smallS + 14, x2 - 14, beamT);
+    ctx.beginPath(); ctx.moveTo(x1 + smallS + 12, yTop + smallS*0.5); ctx.lineTo(bEndX, yMid + cardS*0.42); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x1 + smallS + 12, yBot + smallS*0.5); ctx.lineTo(bEndX, yMid + cardS*0.58); ctx.stroke();
+    ctx.restore();
+
+    // 2. Predicted Expected Slice t^
+    ctx.save(); ctx.globalAlpha = Math.max(0.18, predT);
+    drawGridCard(x2, yMid, cardS, "① 预测健康场 t̂", "双邻片插值（含天然腔室）", (u,v)=>{
+      const c = cellVal(u,v,"prev",subMode);
+      return fieldColor(c.val, c.tag);
+    }, "#38bdf8");
+    ctx.restore();
+
+    // Minus symbol between t^ and obs t
+    ctx.font = "800 24px sans-serif"; ctx.fillStyle = "#94a3b8"; ctx.textAlign = "center";
+    ctx.fillText("−", (x2 + cardS + x3) * 0.5, yMid + cardS * 0.52);
+
+    // 3. Observed Slice t
+    drawGridCard(x3, yMid, cardS, "② 实测切片 t", subMode===0?"含天然心腔 + 孤立真破洞":(subMode===1?"含正常暗区 + 突暗病灶":"缺角 + 稀疏 + 偏暗"), (u,v)=>{
+      const c = cellVal(u,v,"obs",subMode);
+      return fieldColor(c.val, c.tag);
+    }, "#fbbf24");
+
+    // Equals arrow into Residual Field
+    ctx.font = "800 24px sans-serif"; ctx.fillStyle = "#38bdf8"; ctx.textAlign = "center";
+    ctx.fillText("=", (x3 + cardS + x4) * 0.5, yMid + cardS * 0.52);
+
+    // 4. Residual Field Δ = max(0, t^ - t) with LASER SCAN!
+    drawGridCard(x4, yMid, cardS, "③ 三维预测残差场 Δ", "Δ = max(0, t̂ − t) 激光做差", (u,v)=>{
+      const pr = cellVal(u,v,"prev",subMode), ob = cellVal(u,v,"obs",subMode);
+      if (!pr.inOrg) return null;
+      const diff = Math.max(0, pr.val - ob.val);
+      if (pr.tag === "lumen" || pr.tag === "persist_dark") {
+        // CANCELS TO ZERO! Glows calm emerald/slate!
+        return "rgba(34,197,94,0.22)";
+      }
+      if (diff > 0.45) return "#ef4444";
+      if (diff > 0.20) return "#f59e0b";
+      return "rgba(30,41,59,0.75)";
+    }, scanT > 0.9 ? "#ef4444" : "#38bdf8", scanT);
+
+    // Annotations after laser scan completes
+    if (maskT > 0.1) {
+      ctx.save(); ctx.globalAlpha = maskT;
+      // Green shield on natural lumen / persistent dark zone (cancels to 0!)
+      const lx = x4 + cardS * 0.36, ly = yMid + cardS * 0.50;
+      ctx.strokeStyle = "#4ade80"; ctx.lineWidth = 2.2; ctx.setLineDash([3,3]);
+      ctx.beginPath(); ctx.arc(lx, ly, cardS * 0.13, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.font = "700 11.5px -apple-system,sans-serif"; ctx.fillStyle = "#4ade80"; ctx.textAlign = "center";
+      ctx.fillText(subMode===1 ? "±5 持久护盾: 归 0 ✓" : "天然腔室: 抵消为 0 ✓", lx, yMid - 42);
+
+      // Red SpatialMask bounding box around TRUE defect!
+      if (subMode === 0 || subMode === 1) {
+        const bx = x4 + cardS * 0.66, by = yMid + cardS * 0.50;
+        ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(bx, by, cardS * 0.16, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "#f87171";
+        ctx.fillText("真病灶 → SpatialMask!", bx, yMid + cardS + 42);
+      } else {
+        ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2.4;
+        ctx.strokeRect(x4 + cardS * 0.72, yMid + cardS * 0.18, cardS * 0.22, cardS * 0.64);
+        ctx.fillStyle = "#f87171";
+        ctx.fillText("缺损+变稀+偏暗 合力超阈 → Exclude!", x4 + cardS * 0.5, yMid + cardS + 42);
+      }
+      ctx.restore();
+    }
+
+    const stepTxt = p < 0.26 ? "步骤 1：由健康邻片 t−1, t+1 插值合成预测场 t̂"
+      : (p < 0.44 ? "步骤 2：将实测切片 t 对齐到同一 2D 物理光栅"
+      : (p < 0.76 ? "步骤 3：激光逐格做差 Δ = max(0, t̂ − t)"
+      : (subMode===2 ? "步骤 4：3 项残差合力超标 → Exclude ✓" : "步骤 4：天然结构归零豁免，仅锁定红区 SpatialMask ✓")));
+    setHud([
+      ["当前计算步骤", stepTxt, maskT > 0.5 ? "good" : "info"],
+      ["天然结构（心腔 / 正常暗区）", scanT > 0.6 ? "差值 Δ = 0.00（自动抵消不误报 ✓）" : "对比中...", "good"],
+      ["检出真病灶输出", maskT > 0.5 ? (subMode===0?"孤立破洞 → Flag + Mask (1.8%)":(subMode===1?"局部暗斑 → Flag + Mask":"复合损伤 → Exclude (p=0.65)")) : "扫描残差场...", maskT > 0.5 ? (subMode===2?"bad":"warn") : "info"]
+    ]);
+  }
+
+  /* ==============================================================
+     PRINCIPLE ANIMATION 2: REAL-SPATEO 3D UTILITY & MONOTONE S-CURVE
+     Left: Real Spateo Keep vs Exclude balance bars across severities
+     Right: Non-negative weights (w_j >= 0) feeding a live monotone S-curve!
+     ============================================================== */
+  const UTIL_CASES = [
+    {name:"2× 均匀偏暗 (50% UMI)", lKeep:0.214, lExcl:0.257, du:-0.043, pe:0.22, pf:0.31, verd:"Keep · 留片更赚!", vCol:"#4ade80", r:[0.05,0.0,0.4,0.8,0.0]},
+    {name:"局部小破洞 (M_hole)",   lKeep:0.310, lExcl:0.257, du:+0.054, pe:0.36, pf:0.56, verd:"Flag + Mask · 局部遮罩", vCol:"#fbbf24", r:[0.10,0.05,0.3,0.1,0.0]},
+    {name:"隐蔽复合坏片 (#34)",    lKeep:0.505, lExcl:0.257, du:+0.248, pe:0.65, pf:0.78, verd:"Exclude · 删片大赚!", vCol:"#ef4444", r:[0.24,0.08,1.1,1.3,0.0]},
+    {name:"半缺 / 碎裂 (48%)",     lKeep:0.542, lExcl:0.257, du:+0.285, pe:0.93, pf:0.97, verd:"Exclude · 果断剔除!", vCol:"#ef4444", r:[0.52,0.45,1.2,0.5,0.0]},
+    {name:"放错顺序 (C_swap)",     lKeep:0.624, lExcl:0.257, du:+0.367, pe:0.14, pf:0.74, verd:"C-Flag · w_excl≡0 绝不误删!", vCol:"#c084fc", r:[0.02,0.0,0.05,0.0,1.5]}
+  ];
+
+  function renderUtilityPrinciple(W, H, p){
+    if (subMode === 1) {
+      // Sub-mode 1: Dual Monotonicity & Structural C-Swap Lockout (exact frozen Head B1 v2.1 equations!)
+      const half = W * 0.5;
+      ctx.strokeStyle = "rgba(148,163,184,0.18)"; ctx.beginPath(); ctx.moveTo(half, 46); ctx.lineTo(half, H - 16); ctx.stroke();
+      ctx.font = "700 15px -apple-system,sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#e2e8f0";
+      ctx.fillText("单调性 & 防误删铁律：缺陷越重风险严格不降（w_j ≥ 0），唯独错层对删片锁零（w_excl ≡ 0）", W * 0.5, 28);
+
+      const sFn = z => 1 / (1 + Math.exp(-z));
+      const tSweep = easeInOut(clamp01(p / 0.86));
+
+      function drawCurvePanel(ox, pw, title, xLabel, maxX, fnFlag, fnExcl, curX, curLabel, rightNote, colFlag){
+        const px0 = ox + 46, py0 = 86, cw = pw - 74, ch = H - 172;
+        ctx.font = "700 13.5px -apple-system,sans-serif"; ctx.fillStyle = "#7dd3fc"; ctx.textAlign = "left";
+        ctx.fillText(title, ox + 22, 66);
+
+        // Decision zone shading
+        const yExcl = py0 + (1 - 0.5508) * ch, yFlag = py0 + (1 - 0.4379) * ch;
+        ctx.fillStyle = "rgba(239,68,68,0.09)"; ctx.fillRect(px0, py0, cw, yExcl - py0);
+        ctx.fillStyle = "rgba(245,158,11,0.07)"; ctx.fillRect(px0, yExcl, cw, yFlag - yExcl);
+        ctx.fillStyle = "rgba(34,197,94,0.06)"; ctx.fillRect(px0, yFlag, cw, py0 + ch - yFlag);
+
+        // Axes & threshold dashed lines
+        ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(px0, py0); ctx.lineTo(px0, py0 + ch); ctx.lineTo(px0 + cw, py0 + ch); ctx.stroke();
+        ctx.save(); ctx.setLineDash([4,4]);
+        ctx.strokeStyle = "#ef4444"; ctx.beginPath(); ctx.moveTo(px0, yExcl); ctx.lineTo(px0 + cw, yExcl); ctx.stroke();
+        ctx.strokeStyle = "#f59e0b"; ctx.beginPath(); ctx.moveTo(px0, yFlag); ctx.lineTo(px0 + cw, yFlag); ctx.stroke();
+        ctx.restore();
+        ctx.font = "700 10.5px sans-serif"; ctx.textAlign = "right";
+        ctx.fillStyle = "#f87171"; ctx.fillText("τ_excl = 0.551 (删片线)", px0 + cw - 4, yExcl - 4);
+        ctx.fillStyle = "#fbbf24"; ctx.fillText("τ_flag = 0.438 (提醒线)", px0 + cw - 4, yFlag + 12);
+
+        // Y-axis ticks & X-axis label
+        ctx.font = "10.5px sans-serif"; ctx.fillStyle = "#94a3b8"; ctx.textAlign = "right";
+        ctx.fillText("1.0", px0 - 6, py0 + 4); ctx.fillText("0.5", px0 - 6, py0 + ch*0.5 + 4); ctx.fillText("0.0", px0 - 6, py0 + ch + 4);
+        ctx.textAlign = "center"; ctx.fillText(xLabel, px0 + cw*0.5, py0 + ch + 20);
+
+        // Plot curves up to curX (faint full curve + bright traced curve)
+        [[fnFlag, colFlag, false], [fnExcl, "#ef4444", true]].forEach(([fn, col, isEx]) => {
+          ctx.save(); ctx.strokeStyle = col + "38"; ctx.lineWidth = 2;
+          if (isEx) ctx.setLineDash([6,4]);
+          ctx.beginPath();
+          for (let k=0; k<=60; k++) {
+            const x = (k/60)*maxX, y = fn(x);
+            const sx = px0 + (x/maxX)*cw, sy = py0 + (1-y)*ch;
+            k===0 ? ctx.moveTo(sx,sy) : ctx.lineTo(sx,sy);
+          }
+          ctx.stroke(); ctx.restore();
+
+          ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 3;
+          ctx.beginPath();
+          const steps = Math.max(1, Math.round(60 * (curX/maxX)));
+          for (let k=0; k<=steps; k++) {
+            const x = (k/60)*maxX, y = fn(x);
+            const sx = px0 + (x/maxX)*cw, sy = py0 + (1-y)*ch;
+            k===0 ? ctx.moveTo(sx,sy) : ctx.lineTo(sx,sy);
+          }
+          ctx.stroke(); ctx.restore();
+        });
+
+        // Glowing tracer balls at curX
+        const cx = px0 + (curX/maxX)*cw;
+        const pf = fnFlag(curX), pe = fnExcl(curX);
+        ctx.save(); ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.setLineDash([3,3]);
+        ctx.beginPath(); ctx.moveTo(cx, py0); ctx.lineTo(cx, py0 + ch); ctx.stroke(); ctx.restore();
+        [[pf, colFlag], [pe, "#ef4444"]].forEach(([yv, col]) => {
+          const cy2 = py0 + (1 - yv)*ch;
+          ctx.beginPath(); ctx.arc(cx, cy2, 10, 0, Math.PI*2); ctx.fillStyle = col + "40"; ctx.fill();
+          ctx.beginPath(); ctx.arc(cx, cy2, 5.5, 0, Math.PI*2); ctx.fillStyle = col; ctx.fill();
+          ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.8; ctx.stroke();
+        });
+
+        // Bottom verdict capsule
+        roundRect(ox + 22, H - 58, pw - 44, 38, 9);
+        ctx.fillStyle = "rgba(30,41,59,0.8)"; ctx.fill();
+        ctx.strokeStyle = pe >= 0.5508 ? "#ef4444" : (pf >= 0.4379 ? colFlag : "#4ade80"); ctx.lineWidth = 1.4; ctx.stroke();
+        ctx.font = "700 12px -apple-system,sans-serif"; ctx.fillStyle = "#f8fafc"; ctx.textAlign = "center";
+        ctx.fillText(`${curLabel} · p_flag=${pf.toFixed(2)}, p_excl=${pe.toFixed(2)}  →  ${rightNote(pf, pe)}`, ox + pw*0.5, H - 34);
+        return {pf, pe};
+      }
+
+      // Left: M_miss sweeps 0 -> 0.55 (strictly monotone rise!)
+      const mVal = tSweep * 0.55;
+      const fnMExcl = x => sFn(-2.08371 + 0.75 + 4.66979 * x);
+      const fnMFlag = x => Math.max(fnMExcl(x), sFn(-2.60392 + 0.75 + 3.60914 * x));
+      const resM = drawCurvePanel(0, half, "① 扫描组织缺损 M_miss（0% → 55%）：严格单调上升", "组织缺损比例 M_miss", 0.55,
+        fnMFlag, fnMExcl, mVal, `缺损 ${Math.round(mVal*100)}%`,
+        (pf, pe) => pe >= 0.5508 ? "Exclude 剔除!" : (pf >= 0.4379 ? "Flag 标黄" : "Keep 保留"), "#fbbf24");
+
+      // Right: C_swap sweeps 0 -> 2.2 (w_excl === 0 -> red curve stays FLAT!)
+      const cVal = tSweep * 2.2;
+      const fnCExcl = () => sFn(-2.08371 + 0.75); // w_excl(C) === 0.000!
+      const fnCFlag = x => Math.max(fnCExcl(), sFn(-2.60392 + 0.75 + 1.50673 * x));
+      const resC = drawCurvePanel(half, half, "② 扫描错层突跳 C_swap（0 → 2.2）：红线躺平绝不误删！", "基因谱跨层突跳 C_swap", 2.2,
+        fnCFlag, fnCExcl, cVal, `突跳 ${cVal.toFixed(2)}`,
+        (pf) => pf >= 0.4379 ? "C-Flag 重排（绝不删!）" : "Keep 正常顺序", "#c084fc");
+
+      setHud([
+        ["左图 · 缺损单调上升 (w=+4.67)", `缺损 ${Math.round(mVal*100)}% → p_excl=${resM.pe.toFixed(2)} (${resM.pe>=0.5508?"触发 Exclude":"未达删片线"})`, resM.pe>=0.5508?"bad":"info"],
+        ["右图 · 错层删片权重锁定 (w≡0.00)", `突跳 ${cVal.toFixed(2)} → p_excl 恒定 ${resC.pe.toFixed(2)}（永不越红线 ✓）`, "good"],
+        ["右图 · 错层重排提醒 (w=+1.51)", `p_flag=${resC.pf.toFixed(2)} (${resC.pf>=0.4379?"触发 C-Flag 推荐重排 ✓":"正常"})`, resC.pf>=0.4379?"warn":"info"]
+      ]);
+      return;
+    }
+
+    const half = W * 0.48;
+    ctx.strokeStyle = "rgba(148,163,184,0.18)"; ctx.beginPath(); ctx.moveTo(half, 42); ctx.lineTo(half, H - 16); ctx.stroke();
+
+    // Cycle smoothly through 5 real Spateo cases
+    const nC = UTIL_CASES.length;
+    const rawIdx = p * nC;
+    const ci = Math.min(nC - 1, Math.floor(rawIdx));
+    const localT = clamp01((rawIdx - ci) / 0.35);
+    const prevC = UTIL_CASES[(ci + nC - 1) % nC];
+    const curC  = UTIL_CASES[ci];
+    const et = easeInOut(localT);
+
+    const lKeep = lerp(prevC.lKeep, curC.lKeep, et);
+    const lExcl = curC.lExcl;
+    const du    = lerp(prevC.du, curC.du, et);
+    const pe    = lerp(prevC.pe, curC.pe, et);
+    const pf    = lerp(prevC.pf, curC.pf, et);
+
+    ctx.font = "700 15px -apple-system,sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#e2e8f0";
+    ctx.fillText(`真实 Spateo 3D 损益定阈值 + 严格单调 S 曲线（当前演示：${curC.name}）`, W * 0.5, 28);
+
+    // --- LEFT HALF: REAL SPATEO KEEP vs EXCLUDE 3D ERROR BALANCE ---
+    const lx = 34, lw = half - 68, ly = 72;
+    ctx.font = "700 13.5px -apple-system,sans-serif"; ctx.fillStyle = "#7dd3fc"; ctx.textAlign = "left";
+    ctx.fillText("① 离线 644 次真实 Spateo 实测：留片 vs 删片桥接", lx, ly);
+
+    // Two side-by-side animated vertical error bars
+    const barBase = H - 115, maxH = H - 220, bw = 72;
+    const bx1 = lx + lw * 0.25 - bw/2, bx2 = lx + lw * 0.72 - bw/2;
+    const hKeep = (lKeep / 0.68) * maxH, hExcl = (lExcl / 0.68) * maxH;
+
+    // Reference dashed line at Excl baseline
+    ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle = "rgba(74,222,128,0.45)";
+    ctx.beginPath(); ctx.moveTo(lx, barBase - hExcl); ctx.lineTo(lx + lw, barBase - hExcl); ctx.stroke(); ctx.restore();
+
+    // Keep bar
+    const keepCol = lKeep > lExcl + 0.025 ? "#ef4444" : "#4ade80";
+    ctx.fillStyle = keepCol; roundRect(bx1, barBase - hKeep, bw, hKeep, 7); ctx.fill();
+    ctx.font = "800 14px sans-serif"; ctx.fillStyle = "#fff"; ctx.textAlign = "center";
+    ctx.fillText(lKeep.toFixed(3), bx1 + bw/2, barBase - hKeep - 8);
+    ctx.font = "700 12.5px sans-serif"; ctx.fillStyle = "#cbd5e1";
+    ctx.fillText("强留原片误差", bx1 + bw/2, barBase + 20);
+    ctx.font = "11px sans-serif"; ctx.fillStyle = "#94a3b8"; ctx.fillText("L_Keep", bx1 + bw/2, barBase + 36);
+
+    // Exclude bridge bar
+    ctx.fillStyle = "#38bdf8"; roundRect(bx2, barBase - hExcl, bw, hExcl, 7); ctx.fill();
+    ctx.font = "800 14px sans-serif"; ctx.fillStyle = "#fff";
+    ctx.fillText(lExcl.toFixed(3), bx2 + bw/2, barBase - hExcl - 8);
+    ctx.font = "700 12.5px sans-serif"; ctx.fillStyle = "#cbd5e1";
+    ctx.fillText("删片桥接误差", bx2 + bw/2, barBase + 20);
+    ctx.font = "11px sans-serif"; ctx.fillStyle = "#94a3b8"; ctx.fillText("L_Excl (基准)", bx2 + bw/2, barBase + 36);
+
+    // Delta U verdict box on bottom left
+    roundRect(lx, H - 64, lw, 42, 10);
+    ctx.fillStyle = du < 0 ? "rgba(21,128,61,0.28)" : "rgba(220,38,38,0.22)"; ctx.fill();
+    ctx.strokeStyle = du < 0 ? "#4ade80" : "#f87171"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.font = "700 12.5px -apple-system,sans-serif"; ctx.fillStyle = "#f8fafc"; ctx.textAlign = "center";
+    ctx.fillText(`ΔU = ${du>=0?'+':''}${du.toFixed(3)} → ${du < 0 ? "留片更稳（Spateo 归一化可修复）" : (curC.name.includes("C_swap") ? "错层破坏大，应重排绝不误删！" : "删片显著降低 3D 总误差！")}`, lx + lw/2, H - 38);
+
+    // --- RIGHT HALF: MONOTONE WEIGHT FLOW -> LIVE SIGMOID S-CURVE ---
+    const rx = half + 28, rw = W - half - 54;
+    ctx.font = "700 13.5px -apple-system,sans-serif"; ctx.fillStyle = "#7dd3fc"; ctx.textAlign = "left";
+    ctx.fillText("② 16 参数严格单调逻辑回归（w_j ≥ 0，绝不黑盒）", rx, ly);
+
+    // Animated weight contribution bars (top right)
+    const chNames = [
+      ["M 组织缺损", 4.67, curC.r[0], "#ef4444"],
+      ["M 碎裂度",   2.13, curC.r[1], "#f97316"],
+      ["D 密度掉坑", 0.96, curC.r[2], "#fbbf24"],
+      ["E 亮度掉坑", 0.48, curC.r[3], "#38bdf8"],
+      ["C 错层突跳", 0.00, curC.r[4], "#c084fc"]
+    ];
+    const barX = rx + 124, maxBarW = Math.max(80, rw - 132);
+    chNames.forEach(([nm, wt, rv, col], idx) => {
+      const y = ly + 18 + idx * 24;
+      const contrib = (idx === 4 ? rv * 1.51 : rv * wt);
+      const barW = Math.min(maxBarW, contrib * 42);
+      ctx.font = "11.5px -apple-system,sans-serif"; ctx.fillStyle = "#cbd5e1"; ctx.textAlign = "left";
+      ctx.fillText(`${nm} (${wt.toFixed(2)})`, rx, y + 10);
+      ctx.fillStyle = "rgba(148,163,184,0.16)"; ctx.fillRect(barX, y, maxBarW, 12);
+      ctx.fillStyle = col; ctx.fillRect(barX, y, Math.max(2, barW), 12);
+      if (idx === 4 && rv > 0.5) {
+        ctx.font = "700 10.5px sans-serif"; ctx.fillStyle = "#e879f9"; ctx.textAlign = "right";
+        ctx.fillText("删片锁零 → 转 C-Flag!", barX + maxBarW, y + 10);
+      }
+    });
+
+    // Live Sigmoid S-Curve (bottom right)
+    const sx0 = rx + 24, sy0 = ly + 156, sw = rw - 38, sh = H - sy0 - 54;
+    ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.lineTo(sx0, sy0 + sh); ctx.lineTo(sx0 + sw, sy0 + sh); ctx.stroke();
+
+    // Threshold horizontal lines (0.438 Flag, 0.551 Exclude)
+    const yFlag = sy0 + (1 - 0.438) * sh, yExcl = sy0 + (1 - 0.551) * sh;
+    ctx.save(); ctx.setLineDash([4,4]);
+    ctx.strokeStyle = "#f59e0b"; ctx.beginPath(); ctx.moveTo(sx0, yFlag); ctx.lineTo(sx0 + sw, yFlag); ctx.stroke();
+    ctx.strokeStyle = "#ef4444"; ctx.beginPath(); ctx.moveTo(sx0, yExcl); ctx.lineTo(sx0 + sw, yExcl); ctx.stroke();
+    ctx.restore();
+    ctx.font = "700 10.5px sans-serif"; ctx.textAlign = "right";
+    ctx.fillStyle = "#f87171"; ctx.fillText("τ_excl = 0.551", sx0 + sw, yExcl - 4);
+    ctx.fillStyle = "#fbbf24"; ctx.fillText("τ_flag = 0.438", sx0 + sw, yFlag + 12);
+
+    // Draw smooth S-curve
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.6; ctx.beginPath();
+    for (let k = 0; k <= 60; k++) {
+      const z = -4.5 + (k / 60) * 9.0;
+      const py = 1 / (1 + Math.exp(-z));
+      const px = sx0 + (k / 60) * sw, ppy = sy0 + (1 - py) * sh;
+      if (k === 0) ctx.moveTo(px, ppy); else ctx.lineTo(px, ppy);
+    }
+    ctx.stroke();
+
+    // Rolling glowing ball on the S-curve at current p_excl
+    const zCur = Math.log(Math.max(0.01, pe) / Math.max(0.01, 1 - pe));
+    const bx = sx0 + clamp01((zCur + 4.5) / 9.0) * sw;
+    const by = sy0 + (1 - pe) * sh;
+    ctx.beginPath(); ctx.arc(bx, by, 12, 0, Math.PI * 2); ctx.fillStyle = curC.vCol + "44"; ctx.fill();
+    ctx.beginPath(); ctx.arc(bx, by, 6.5, 0, Math.PI * 2); ctx.fillStyle = curC.vCol; ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+
+    ctx.font = "700 12.5px -apple-system,sans-serif"; ctx.fillStyle = curC.vCol; ctx.textAlign = "center";
+    ctx.fillText(`p_excl=${pe.toFixed(2)} · p_flag=${pf.toFixed(2)}  ⇒  ${curC.verd}`, sx0 + sw/2, sy0 + sh + 28);
+
+    setHud([
+      ["正在演示场景", curC.name, "info"],
+      ["真实 Spateo 删片净收益 ΔU", (du>=0?"+":"") + du.toFixed(3) + (du<0?" (保留更赚)":" (删片更赚)"), du<0?"good":"bad"],
+      ["单调逻辑回归实时输出", `${curC.verd} (p_excl=${pe.toFixed(2)}, p_flag=${pf.toFixed(2)})`, pe>=0.551?"bad":(pf>=0.438?"warn":"good")]
+    ]);
+  }
+
+  /* ==============================================================
+     PRINCIPLE ANIMATION 3: DUAL-POOL DECOUPLING + SIEGEL PEELING
+     ============================================================== */
+  function renderPeel(W, H, p){
+    // Top banner: Dual-Pool Decoupling schematic (Geometry Pool vs Expression Pool!)
+    ctx.font="700 14.5px -apple-system,sans-serif"; ctx.textAlign="center"; ctx.fillStyle="#e2e8f0";
+    ctx.fillText("双参考池解耦（防邻片连坐）+ Siegel 50% 趋势线剥离连续 3 片坏块", W*0.5, 26);
+
+    // Compact dual-pool diagram strip at y=42..98
+    const boxW = Math.min(460, W*0.42), bY = 42, bH = 48;
+    const gX = W*0.5 - boxW - 14, eX = W*0.5 + 14;
+    roundRect(gX, bY, boxW, bH, 9); ctx.fillStyle="rgba(56,189,248,0.12)"; ctx.fill(); ctx.strokeStyle="#38bdf8"; ctx.lineWidth=1.4; ctx.stroke();
+    roundRect(eX, bY, boxW, bH, 9); ctx.fillStyle="rgba(251,191,36,0.12)"; ctx.fill(); ctx.strokeStyle="#fbbf24"; ctx.lineWidth=1.4; ctx.stroke();
+    ctx.font="700 12px -apple-system,sans-serif"; ctx.textAlign="left";
+    ctx.fillStyle="#7dd3fc"; ctx.fillText("🔵 几何参考池 pool_geom（2 轮冻结）", gX+12, bY+19);
+    ctx.font="11px -apple-system,sans-serif"; ctx.fillStyle="#cbd5e1"; ctx.fillText("只剔缺损/碎裂片，留住好轮廓暗片 → 不连坐邻片", gX+12, bY+38);
+    ctx.font="700 12px -apple-system,sans-serif"; ctx.fillStyle="#fbbf24"; ctx.fillText("🟠 表达参考池 pool_expr（最多 6 轮剥洋葱）", eX+12, bY+19);
+    ctx.font="11px -apple-system,sans-serif"; ctx.fillStyle="#cbd5e1"; ctx.fillText("由外向内剥离连续暗/坏块 → 内部隐藏坏片全暴露", eX+12, bY+38);
+
+    // Main Siegel curve plot below (y=112..H-52)
+    const pL=62, pR=32, pT=112, pB=48, pW=W-pL-pR, pH=H-pT-pB, S=20;
+    const trueY=[], obsY=[], naiveY=[];
+    for (let i=0; i<S; i++) {
+      const v = 0.30 + 0.60*Math.pow(Math.sin(Math.PI*(0.08 + 0.84*i/(S-1))), 0.75);
+      trueY.push(v); obsY.push(i>=8&&i<=10 ? [0.26,0.22,0.28][i-8] : v);
+      naiveY.push(i<=2 ? 0.76 : (i>=7&&i<=11 ? lerp(v, 0.31, i===9?0.85:0.45) : v));
+    }
+    const xOf = i => pL + (i/(S-1))*pW, yOf = v => pT + (1-v)*pH;
+
+    ctx.strokeStyle="#475569"; ctx.beginPath(); ctx.moveTo(pL,pT); ctx.lineTo(pL,H-pB); ctx.lineTo(W-pR,H-pB); ctx.stroke();
+    ctx.fillStyle="#94a3b8"; ctx.font="11px sans-serif"; ctx.textAlign="center";
+    for (let i=0; i<S; i+=2) ctx.fillText("#"+(i+1), xOf(i), H-pB+16);
+
+    ctx.fillStyle="rgba(34,197,94,0.09)"; ctx.fillRect(xOf(0)-10, pT, xOf(2)-xOf(0)+20, pH);
+    ctx.fillStyle="rgba(239,68,68,0.09)"; ctx.fillRect(xOf(8)-14, pT, xOf(10)-xOf(8)+28, pH);
+
+    const sT = easeInOut((p-0.20)/0.24), p1 = easeOut((p-0.46)/0.18), p2 = easeOut((p-0.68)/0.18);
+    ctx.save(); ctx.strokeStyle="rgba(148,163,184,0.5)"; ctx.lineWidth=1.8; ctx.setLineDash([6,4]);
+    ctx.beginPath(); naiveY.forEach((v,i)=>i?ctx.lineTo(xOf(i),yOf(v)):ctx.moveTo(xOf(i),yOf(v))); ctx.stroke(); ctx.restore();
+
+    ctx.save(); ctx.strokeStyle="#38bdf8"; ctx.lineWidth=3.2; ctx.beginPath();
+    for (let i=0; i<S; i++) { const v=lerp(naiveY[i], trueY[i], sT); i?ctx.lineTo(xOf(i),yOf(v)):ctx.moveTo(xOf(i),yOf(v)); }
+    ctx.stroke(); ctx.restore();
+
+    ctx.save(); ctx.strokeStyle="rgba(226,232,240,0.38)"; ctx.lineWidth=1.4; ctx.beginPath();
+    obsY.forEach((v,i)=>i?ctx.lineTo(xOf(i),yOf(v)):ctx.moveTo(xOf(i),yOf(v))); ctx.stroke(); ctx.restore();
+
+    for (let i=0; i<S; i++) {
+      let col="#4ade80", r=5.2, glow=null;
+      if (i<=2) { col=sT>0.6?"#4ade80":"#fbbf24"; if(sT>0.6) glow="rgba(74,222,128,0.4)"; }
+      else if (i===8||i===10) { col=p1>0.35?"#ef4444":"#fbbf24"; r=p1>0.35?7:5.5; if(p1>0.35) glow="rgba(239,68,68,0.5)"; }
+      else if (i===9) { col=p2>0.35?"#ef4444":"#fbbf24"; r=p2>0.35?7.5:5.5; if(p2>0.35) glow="rgba(239,68,68,0.6)"; }
+      if (glow) { ctx.beginPath(); ctx.arc(xOf(i),yOf(obsY[i]),r+5,0,Math.PI*2); ctx.fillStyle=glow; ctx.fill(); }
+      ctx.beginPath(); ctx.arc(xOf(i),yOf(obsY[i]),r,0,Math.PI*2); ctx.fillStyle=col; ctx.fill();
+    }
+    ctx.font="700 12px sans-serif"; ctx.textAlign="left";
+    ctx.fillStyle=sT>0.6?"#4ade80":"#fbbf24"; ctx.fillText(sT>0.6?"✓ Siegel 斜率贴合端片 (0 误删)":"旧方法误判端片!", xOf(0)-4, pT+18);
+    ctx.textAlign="center";
+    ctx.fillStyle=p2>0.4?"#f87171":(p1>0.4?"#fbbf24":"#94a3b8");
+    ctx.fillText(p2>0.4?"第 2 轮收割中间 #10 → 3/3 全抓!":(p1>0.4?"第 1 轮先剥外缘 #9 & #11":"连续 3 片一起塌陷 (#9–#11)"), xOf(9), pT+18);
+
+    setHud([
+      ["迭代进度", p<0.22?"旧版窄窗被连续坏块拉低":(p<0.46?"Siegel 50% 斜率锁定大趋势":(p<0.68?"Pass 1 剥除坏块两端 #9 & #11":"Pass 2 暴露并收割中间 #10 ✓")), p2>0.35?"good":"warn"],
+      ["连续 3 片坏块检出", p2>0.35?"3 / 3（100% 检出）":(p1>0.35?"2 / 3（剥离中）":"0 / 3"), p2>0.35?"good":"warn"],
+      ["双池解耦效果", "Pool B 邻片连带误伤仅 0.085%", "info"]
+    ]);
+  }
+
+  /* ==============================================================
+     ANIMATION 4: 3D ALIGNMENT IMPACT & O(2) RIGID RESCUE
+     ============================================================== */
   function makeOrgan(seed, nPts, rx, ry, kind){
     let s = seed >>> 0;
     const rnd = () => { s = (1664525 * s + 1013904223) >>> 0; return s / 4294967296; };
@@ -511,8 +1055,7 @@ footer a{color:#7dd3fc}
   function drawSlice(cx, cy, zOff, pts, o={}){
     const ang = o.rot || 0, ca = Math.cos(ang), sa = Math.sin(ang);
     const sx = o.sx || 1, sy = o.sy || 0.50, dx = o.dx || 0, dy = o.dy || 0, flip = o.flip ? -1 : 1;
-    ctx.save();
-    ctx.globalAlpha = o.alpha !== undefined ? o.alpha : 1;
+    ctx.save(); ctx.globalAlpha = o.alpha !== undefined ? o.alpha : 1;
     ctx.translate(cx + dx, cy - zOff + dy);
     ctx.beginPath();
     const rx = 56 * sx, ry = 38;
@@ -537,28 +1080,54 @@ footer a{color:#7dd3fc}
     ctx.restore();
   }
 
-  function setHud(items){
-    hudStrip.innerHTML = items.map(([k, v, c]) => `<div class="hud-item"><div class="hud-k">${k}</div><div class="hud-v ${c||''}">${v}</div></div>`).join("");
-  }
+  function renderAlign(W, H, p){
+    if (subMode === 3) {
+      // O(2) Rigid rescue of -100.4° rotated slice #17
+      const half = W*0.52;
+      ctx.strokeStyle="rgba(148,163,184,0.2)"; ctx.beginPath(); ctx.moveTo(half,14); ctx.lineTo(half,H-14); ctx.stroke();
+      ctx.font="700 14.5px -apple-system,sans-serif"; ctx.textAlign="center";
+      ctx.fillStyle="#7dd3fc"; ctx.fillText("3D 视角：把倒转 −100.4° 的孤立片无损旋正 (CS13 #17)", half*0.5, 28);
+      ctx.fillStyle="#cbd5e1"; ctx.fillText("俯视重合检验（只旋转平移，零拉伸变形）", half+(W-half)*0.5, 28);
+      const inSweep = p>=0.18 && p<0.42, sweepT = clamp01((p-0.18)/0.24), snapT = easeInOut((p-0.42)/0.32);
+      const cx3 = half*0.5, baseY = H*0.79, cx2 = half+(W-half)*0.5, cy2 = H*0.54;
+      const deg = inSweep ? -100.4 + Math.sin(sweepT*Math.PI*6)*28 : lerp(-100.4, 0, snapT);
+      const rad = deg*Math.PI/180, dx = lerp(24, 0, snapT), iou = lerp(0.201, 0.842, snapT);
+      drawSlice(cx3, baseY, 30, ORG_OK, {sx:1.15, stroke:"#38bdf8"});
+      drawSlice(cx3, baseY, 125, ORG_OK, {rot:rad, dx, sx:1.15, fill:snapT>0.8?"rgba(74,222,128,0.18)":"rgba(251,191,36,0.2)", stroke:snapT>0.8?"#4ade80":"#fbbf24", pal:snapT>0.8?["#4ade80","#2dd4bf","#38bdf8"]:["#fbbf24","#fb923c","#f87171"]});
+      drawSlice(cx3, baseY, 220, ORG_OK, {sx:1.15, stroke:"#38bdf8"});
+      ctx.font="700 12px sans-serif"; ctx.textAlign="left"; ctx.fillStyle=snapT>0.8?"#4ade80":"#fbbf24";
+      ctx.fillText(`#17 偏角 ${deg.toFixed(1)}°`, cx3+dx+80, baseY-120);
+      drawSlice(cx2, cy2, 0, ORG_OK, {sx:1.65, sy:1.65, stroke:"#38bdf8", sw:2, alpha:0.65});
+      if (inSweep) {
+        ctx.save(); ctx.strokeStyle="rgba(251,191,36,0.35)"; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.arc(cx2,cy2,118,0,Math.PI*2); ctx.stroke();
+        const a = sweepT*Math.PI*4; ctx.strokeStyle="#fbbf24"; ctx.lineWidth=2.2; ctx.setLineDash([]);
+        ctx.beginPath(); ctx.moveTo(cx2,cy2); ctx.lineTo(cx2+Math.cos(a)*118, cy2+Math.sin(a)*118); ctx.stroke(); ctx.restore();
+      }
+      drawSlice(cx2, cy2, 0, ORG_OK, {rot:rad, dx:dx*1.4, sx:1.65, sy:1.65, fill:snapT>0.8?"rgba(74,222,128,0.18)":"rgba(251,191,36,0.18)", stroke:snapT>0.8?"#4ade80":"#fbbf24", sw:2.3, pal:snapT>0.8?["#4ade80","#2dd4bf","#38bdf8"]:["#fbbf24","#f97316","#facc15"]});
+      setHud([
+        ["Stage 2 O(2) 进度", p<0.18?"原始倒转片":(inSweep?"72 姿态粗扫...":(snapT<0.99?"Kabsch SVD 旋正中...":"无损对齐完成 ✓")), snapT>0.9?"good":"warn"],
+        ["剩余偏角 / 重合度", `${deg.toFixed(1)}° · IoU ${iou.toFixed(2)}`, iou>=0.7?"good":"warn"],
+        ["正交误差 / 面积变化", "1.4×10⁻¹⁵（严格零形变）", "info"]
+      ]);
+      return;
+    }
 
-  function renderChain3D(W, H, p){
+    // Dual 3D Chain Alignment Comparison (subMode 0: Exclude bridge, 1: Mask, 2: Reorder)
     const half = W/2, N = 10, bad = 4, baseY = H*0.81, stepZ = Math.min(31, H*0.068);
     const lx = half*0.50, rx = half + half*0.50;
     ctx.strokeStyle = "rgba(148,163,184,0.2)"; ctx.beginPath(); ctx.moveTo(half, 14); ctx.lineTo(half, H-14); ctx.stroke();
     ctx.font = "700 14.5px -apple-system,sans-serif"; ctx.textAlign = "center";
     ctx.fillStyle = "#fca5a5"; ctx.fillText("✕ 不做质控：坏片把上方全部拽歪", lx, 28);
     ctx.fillStyle = "#86efac";
-    ctx.fillText(["✓ Referee：剔除坏片，上下好片直接桥接","✓ Referee：只遮住红区小洞，好细胞全留","✓ Referee：不误删，把错层片送回原位"][subMode], rx, 28);
+    ctx.fillText(["✓ Referee：剔除坏片，上下好片桥接","✓ Referee：只遮住红区小洞，好细胞全留","✓ Referee：不误删，把错层片送回原位"][subMode], rx, 28);
 
     const cur = clamp01(p/0.72) * N, yaw = Math.sin(p*Math.PI*2)*0.08;
     ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle = "rgba(74,222,128,0.3)";
     ctx.beginPath(); ctx.moveTo(rx, baseY+14); ctx.lineTo(rx, baseY - N*stepZ); ctx.stroke(); ctx.restore();
-
     const lAxis = [];
     for (let i = 0; i < N; i++) {
       const a = easeOut(cur - i); if (a <= 0.01) continue;
       const z = i*stepZ, tap = 0.76 + 0.24*Math.sin((i/(N-1))*Math.PI);
-
       let ldx = 0, lrot = yaw, lpts = ORG_OK, ltint = null, lfill = "rgba(56,189,248,0.10)", lstr = "rgba(56,189,248,0.42)", lclip = false;
       if (i === bad) {
         if (subMode === 0) { lpts=ORG_TORN; ldx=-26*a; lrot=yaw-0.32*a; lclip=true; lfill="rgba(239,68,68,0.22)"; lstr="#ef4444"; ltint="#f87171"; }
@@ -601,125 +1170,27 @@ footer a{color:#7dd3fc}
     }
     const dNow = cur > bad ? lerp(0.09, subMode===0?0.746:(subMode===1?0.231:0.597), clamp01((cur-bad)/4)) : 0.093;
     setHud([
-      ["不做质控 · 整体歪斜误差", dNow.toFixed(3) + (dNow>0.2?" (越叠越歪!)":""), dNow>0.2?"bad":"info"],
+      ["不做质控 · 链式漂移误差", dNow.toFixed(3) + (dNow>0.2?" (越叠越歪!)":""), dNow>0.2?"bad":"info"],
       ["Referee 处理后 · 误差", subMode===0?"0.021（直降 36 倍！）":(subMode===1?"0.048（保留 98% 好细胞）":"0.032（好片不浪费）"), "good"],
-      ["实际处置方式", ["红灯 Exclude → 剔除桥接","黄灯 Flag → 局部遮红区","紫灯 C-Flag → 自动重排"][subMode], subMode===0?"bad":"warn"]
-    ]);
-  }
-
-  function renderRigid(W, H, p){
-    const half = W*0.52;
-    ctx.strokeStyle="rgba(148,163,184,0.2)"; ctx.beginPath(); ctx.moveTo(half,14); ctx.lineTo(half,H-14); ctx.stroke();
-    ctx.font="700 14.5px -apple-system,sans-serif"; ctx.textAlign="center";
-    ctx.fillStyle="#7dd3fc"; ctx.fillText(subMode===0?"3D 视角：把倒转 −100.4° 的单张片转正":"3D 视角：整卷歪斜 7 层自动摆正", half*0.5, 28);
-    ctx.fillStyle="#cbd5e1"; ctx.fillText("俯视重合效果（只旋转平移，绝不拉伸变形）", half+(W-half)*0.5, 28);
-
-    const inSweep = p>=0.18 && p<0.42, sweepT = clamp01((p-0.18)/0.24), snapT = easeInOut((p-0.42)/0.32);
-    const cx3 = half*0.5, baseY = H*0.79, cx2 = half+(W-half)*0.5, cy2 = H*0.54;
-
-    if (subMode === 0) {
-      const deg = inSweep ? -100.4 + Math.sin(sweepT*Math.PI*6)*28 : lerp(-100.4, 0, snapT);
-      const rad = deg*Math.PI/180, dx = lerp(24, 0, snapT), iou = lerp(0.201, 0.842, snapT);
-      drawSlice(cx3, baseY, 30, ORG_OK, {sx:1.15, stroke:"#38bdf8"});
-      drawSlice(cx3, baseY, 125, ORG_OK, {rot:rad, dx, sx:1.15, fill:snapT>0.8?"rgba(74,222,128,0.18)":"rgba(251,191,36,0.2)", stroke:snapT>0.8?"#4ade80":"#fbbf24", pal:snapT>0.8?["#4ade80","#2dd4bf","#38bdf8"]:["#fbbf24","#fb923c","#f87171"]});
-      drawSlice(cx3, baseY, 220, ORG_OK, {sx:1.15, stroke:"#38bdf8"});
-      ctx.font="700 12px sans-serif"; ctx.textAlign="left";
-      ctx.fillStyle=snapT>0.8?"#4ade80":"#fbbf24"; ctx.fillText(`#17 偏角 ${deg.toFixed(1)}°`, cx3+dx+80, baseY-120);
-
-      drawSlice(cx2, cy2, 0, ORG_OK, {sx:1.65, sy:1.65, stroke:"#38bdf8", sw:2, alpha:0.65});
-      if (inSweep) {
-        ctx.save(); ctx.strokeStyle="rgba(251,191,36,0.35)"; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.arc(cx2,cy2,118,0,Math.PI*2); ctx.stroke();
-        const a = sweepT*Math.PI*4; ctx.strokeStyle="#fbbf24"; ctx.lineWidth=2.2; ctx.setLineDash([]);
-        ctx.beginPath(); ctx.moveTo(cx2,cy2); ctx.lineTo(cx2+Math.cos(a)*118, cy2+Math.sin(a)*118); ctx.stroke(); ctx.restore();
-      }
-      drawSlice(cx2, cy2, 0, ORG_OK, {rot:rad, dx:dx*1.4, sx:1.65, sy:1.65, fill:snapT>0.8?"rgba(74,222,128,0.18)":"rgba(251,191,36,0.18)", stroke:snapT>0.8?"#4ade80":"#fbbf24", sw:2.3, pal:snapT>0.8?["#4ade80","#2dd4bf","#38bdf8"]:["#fbbf24","#f97316","#facc15"]});
-      setHud([
-        ["当前步骤", p<0.18?"发现单张倒转片":(inSweep?"72 角度快速搜寻...":(snapT<0.99?"精准刚体旋正中...":"已完美对齐，避免误删 ✓")), snapT>0.9?"good":"warn"],
-        ["剩余偏角 / 重合度", `${deg.toFixed(1)}°  ·  IoU ${iou.toFixed(2)}`, iou>=0.7?"good":"warn"],
-        ["物理形变 / 面积变化", "0.000%（严格纯刚体）", "info"]
-      ]);
-    } else {
-      const angs=[0,48,-62,135,-35,82,-110], shs=[0,38,-42,46,-34,40,-28], fls=[0,0,1,0,1,0,0];
-      for (let i=0; i<7; i++) {
-        const s = easeInOut((p-0.15-i*0.06)/0.30);
-        drawSlice(cx3, baseY, i*38, ORG_OK, {rot:lerp(angs[i],0,s)*Math.PI/180, dx:lerp(shs[i],0,s), flip:fls[i]&&s<0.5, fill:s>0.8?"rgba(74,222,128,0.14)":"rgba(251,191,36,0.15)", stroke:s>0.8?"#4ade80":"#fbbf24"});
-      }
-      [0,2,4].forEach((i,k)=>{
-        const s = easeInOut((p-0.15-i*0.06)/0.30);
-        drawSlice(cx2, cy2, 0, ORG_OK, {rot:lerp(angs[i],0,s)*Math.PI/180, dx:lerp(shs[i],0,s)*1.1, sx:1.5, sy:1.5, stroke:s>0.8?"#4ade80":["#38bdf8","#fbbf24","#c084fc"][k], sw:2, alpha:0.75});
-      });
-      const avg = easeInOut((p-0.25)/0.50);
-      setHud([
-        ["整卷进度", avg<0.9?"逐层自动旋转 + 翻面中...":"7/7 全部摆正完成 ✓", avg>0.9?"good":"warn"],
-        ["相邻重合度 IoU", lerp(0,0.79,avg).toFixed(2) + "（过 0.70 门控）", avg>0.75?"good":"warn"],
-        ["物理形变 / 面积变化", "0.000%（不把坏片拉好）", "info"]
-      ]);
-    }
-  }
-
-  function renderPeel(W, H, p){
-    const pL=62, pR=32, pT=54, pB=56, pW=W-pL-pR, pH=H-pT-pB, S=20;
-    const trueY=[], obsY=[], naiveY=[];
-    for (let i=0; i<S; i++) {
-      const v = 0.32 + 0.58*Math.pow(Math.sin(Math.PI*(0.08 + 0.84*i/(S-1))), 0.75);
-      trueY.push(v); obsY.push(i>=8&&i<=10 ? [0.28,0.24,0.30][i-8] : v);
-      naiveY.push(i<=2 ? 0.76 : (i>=7&&i<=11 ? lerp(v, 0.33, i===9?0.85:0.45) : v));
-    }
-    const xOf = i => pL + (i/(S-1))*pW, yOf = v => pT + (1-v)*pH;
-    ctx.font="700 14.5px -apple-system,sans-serif"; ctx.textAlign="center"; ctx.fillStyle="#e2e8f0";
-    ctx.fillText("连续 3 片一起坏怎么抓？—— 先画稳大趋势，再由外向内“剥洋葱”", W*0.5, 28);
-
-    ctx.strokeStyle="#475569"; ctx.beginPath(); ctx.moveTo(pL,pT); ctx.lineTo(pL,H-pB); ctx.lineTo(W-pR,H-pB); ctx.stroke();
-    ctx.fillStyle="#94a3b8"; ctx.font="11.5px sans-serif";
-    for (let i=0; i<S; i+=2) ctx.fillText("#"+(i+1), xOf(i), H-pB+18);
-
-    ctx.fillStyle="rgba(34,197,94,0.09)"; ctx.fillRect(xOf(0)-10, pT, xOf(2)-xOf(0)+20, pH);
-    ctx.fillStyle="rgba(239,68,68,0.09)"; ctx.fillRect(xOf(8)-14, pT, xOf(10)-xOf(8)+28, pH);
-
-    const sT = easeInOut((p-0.22)/0.24), p1 = easeOut((p-0.48)/0.18), p2 = easeOut((p-0.70)/0.18);
-    ctx.save(); ctx.strokeStyle="rgba(148,163,184,0.5)"; ctx.lineWidth=1.8; ctx.setLineDash([6,4]);
-    ctx.beginPath(); naiveY.forEach((v,i)=>i?ctx.lineTo(xOf(i),yOf(v)):ctx.moveTo(xOf(i),yOf(v))); ctx.stroke(); ctx.restore();
-
-    ctx.save(); ctx.strokeStyle="#38bdf8"; ctx.lineWidth=3.2; ctx.beginPath();
-    for (let i=0; i<S; i++) { const v=lerp(naiveY[i], trueY[i], sT); i?ctx.lineTo(xOf(i),yOf(v)):ctx.moveTo(xOf(i),yOf(v)); }
-    ctx.stroke(); ctx.restore();
-
-    ctx.save(); ctx.strokeStyle="rgba(226,232,240,0.38)"; ctx.lineWidth=1.4; ctx.beginPath();
-    obsY.forEach((v,i)=>i?ctx.lineTo(xOf(i),yOf(v)):ctx.moveTo(xOf(i),yOf(v))); ctx.stroke(); ctx.restore();
-
-    for (let i=0; i<S; i++) {
-      let col="#4ade80", r=5.2, glow=null;
-      if (i<=2) { col=sT>0.6?"#4ade80":"#fbbf24"; if(sT>0.6) glow="rgba(74,222,128,0.4)"; }
-      else if (i===8||i===10) { col=p1>0.35?"#ef4444":"#fbbf24"; r=p1>0.35?7:5.5; if(p1>0.35) glow="rgba(239,68,68,0.5)"; }
-      else if (i===9) { col=p2>0.35?"#ef4444":"#fbbf24"; r=p2>0.35?7.5:5.5; if(p2>0.35) glow="rgba(239,68,68,0.6)"; }
-      if (glow) { ctx.beginPath(); ctx.arc(xOf(i),yOf(obsY[i]),r+5,0,Math.PI*2); ctx.fillStyle=glow; ctx.fill(); }
-      ctx.beginPath(); ctx.arc(xOf(i),yOf(obsY[i]),r,0,Math.PI*2); ctx.fillStyle=col; ctx.fill();
-    }
-    ctx.font="700 12px sans-serif"; ctx.textAlign="left";
-    ctx.fillStyle=sT>0.6?"#4ade80":"#fbbf24"; ctx.fillText(sT>0.6?"✓ 顺着边缘斜率走，端片零误删":"旧方法误把边缘变窄当坏片!", xOf(0)-4, pT+18);
-    ctx.textAlign="center";
-    ctx.fillStyle=p2>0.4?"#f87171":(p1>0.4?"#fbbf24":"#94a3b8");
-    ctx.fillText(p2>0.4?"第 2 轮收割中间 #10 → 3/3 全抓!":(p1>0.4?"第 1 轮先剥掉外缘 #9 & #11":"连续 3 片一起塌陷 (#9–#11)"), xOf(9), pT+18);
-
-    setHud([
-      ["正在做什么", p<0.25?"旧版窄窗被坏块带偏":(p<0.48?"画出不受坏块干扰的大趋势线":(p<0.70?"第 1 轮剥离坏块两端":"第 2 轮收割隐藏在中间的坏片 ✓")), p2>0.35?"good":"warn"],
-      ["连续 3 片坏块抓出", p2>0.35?"3 / 3（100% 检出）":(p1>0.35?"2 / 3（继续向内剥）":"0 / 3"), p2>0.35?"good":"warn"],
-      ["自然端片 & 周围好片", sT>0.6?"全部安全保留（误伤 0.085%）":"校准中...", "info"]
+      ["下游实测验证", subMode===0?"心脏 E11.5 距离 −15.2%":(subMode===1?"Marmoset1 保留 98.2%":"Pool B 错层区分 87.8%"), "info"]
     ]);
   }
 
   function draw(){
     const dpr = Math.min(window.devicePixelRatio || 1, 2), rect = cv.getBoundingClientRect();
-    const W = Math.max(320, Math.floor(rect.width)), H = Math.max(320, Math.floor(rect.height));
+    const W = Math.max(320, Math.floor(rect.width)), H = Math.max(340, Math.floor(rect.height));
     if (cv.width !== W*dpr || cv.height !== H*dpr) { cv.width = W*dpr; cv.height = H*dpr; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = "#060f1d"; ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = "rgba(148,163,184,0.045)"; ctx.lineWidth = 1;
     for (let x=0; x<W; x+=36){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
     for (let y=0; y<H; y+=36){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
-    if (activeAnim === "chain3d") renderChain3D(W, H, prog);
-    else if (activeAnim === "rigid") renderRigid(W, H, prog);
-    else renderPeel(W, H, prog);
+
+    if (activeAnim === "residual") renderResidualPrinciple(W, H, prog);
+    else if (activeAnim === "utility") renderUtilityPrinciple(W, H, prog);
+    else if (activeAnim === "peel") renderPeel(W, H, prog);
+    else renderAlign(W, H, prog);
+
     scrub.value = String(Math.round(prog * 1000));
     phaseLabel.textContent = Math.round(prog * 100) + "%";
   }
@@ -741,14 +1212,14 @@ footer a{color:#7dd3fc}
   renderPills(); requestAnimationFrame(tick);
 
   /* ==============================================================
-     2. VISUAL 6-STEP FLOW STRIP (CLICK FOR 1-LINE PLAIN TIP)
+     2. VISUAL 6-STEP FLOW STRIP
      ============================================================== */
   const STEPS = [
     ["🔍","① 摸清数据","1秒识别模态","自动判断原始计数/log归一化/纯几何、是否对齐、芯片批次，不适用项自动跳过零报错。"],
     ["🚧","② 隔离废片","先排雷再对齐","先隔绝空片和极端碎屑，防止废片夹在中间把后续刚体对齐链条卡断。"],
     ["🔄","③ 无损旋正","纯刚体 O(2)","只做旋转、平移和翻面（面积 100% 守恒），能把单张倒转 −100.4° 的好片救回来。"],
-    ["📐","④ 3D 体检","双池 + 趋势","几何池与表达池分开剥洋葱，顺着自然趋势找异常，同时精准圈出局部病灶红区 Mask。"],
-    ["⚖️","⑤ 智能打分","真实 3D 损益","用 644 次真实 Spateo 3D 重建学出 16 个单调权重，越坏分越高，彻底杜绝黑盒乱判。"],
+    ["📐","④ 3D 残差场","双池 + 趋势","几何池与表达池分开剥洋葱，前后邻片插值做差，天然腔室抵消为 0，真病灶输出 Mask。"],
+    ["⚖️","⑤ 损益打分","真实 3D 标定","用 644 次真实 Spateo 3D 重建学出 16 个单调权重，越坏分越高，彻底杜绝黑盒乱判。"],
     ["🚀","⑥ 衔接重建","输出切片列表","错层片给重排建议、极短疏卷自动保护，一键输出直接喂给 Spateo morpho_align。"]
   ];
   const fnEl = document.getElementById("flowNodes"), ftEl = document.getElementById("flowTip");
@@ -758,7 +1229,7 @@ footer a{color:#7dd3fc}
   }
   fnEl.innerHTML = STEPS.map((s,i)=>`<div class="fnode ${i===0?'active':''}" data-i="${i}"><div class="ico">${s[0]}</div><b>${s[1]}</b><span>${s[2]}</span></div>`).join("");
   fnEl.querySelectorAll(".fnode").forEach(n=>n.addEventListener("click",()=>selStep(Number(n.dataset.i))));
-  selStep(0);
+  selStep(3);
 
   /* ==============================================================
      3. SIMPLIFIED 4-SLIDER SANDBOX (EXACT FROZEN v2.1 WEIGHTS)
@@ -783,17 +1254,16 @@ footer a{color:#7dd3fc}
     document.getElementById("sv_dim").textContent  = dim.toFixed(2);
     document.getElementById("sv_swap").textContent = swap.toFixed(2);
 
-    // Exact frozen Head B1 v2.1 weights (aligned=1, small=0)
     const c = 0.75 + (edge ? -0.75 : 0);
     const ze = -2.08371 + c + 4.66979*miss + 2.12676*frag + (0.95632 + 0.32675)*dim;
     const zf = -2.60392 + c + 3.60914*miss + 2.59640*frag + (1.13940 + 0.60237)*dim + 1.50673*swap;
     const pe = sig(ze), pf = Math.max(pe, sig(zf));
     const isC = pe < 0.5508 && swap >= 0.8 && pf >= 0.4379;
     const pill = document.getElementById("simPill");
-    if (pe >= 0.5508) { pill.textContent = "红灯 Exclude · 剔除桥接"; pill.className = "verdict-pill v-Exclude"; }
-    else if (isC)     { pill.textContent = "紫灯 C-Flag · 推荐重排"; pill.className = "verdict-pill v-CFlag"; }
+    if (pe >= 0.5508)      { pill.textContent = "红灯 Exclude · 剔除桥接"; pill.className = "verdict-pill v-Exclude"; }
+    else if (isC)          { pill.textContent = "紫灯 C-Flag · 推荐重排"; pill.className = "verdict-pill v-CFlag"; }
     else if (pf >= 0.4379) { pill.textContent = "黄灯 Flag · 标出局部遮罩"; pill.className = "verdict-pill v-Flag"; }
-    else              { pill.textContent = "绿灯 Keep · 安全保留"; pill.className = "verdict-pill v-Keep"; }
+    else                   { pill.textContent = "绿灯 Keep · 安全保留"; pill.className = "verdict-pill v-Keep"; }
 
     document.getElementById("valExcl").textContent = pe.toFixed(2);
     document.getElementById("valFlag").textContent = pf.toFixed(2);
